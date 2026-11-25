@@ -548,6 +548,9 @@ final class WS_Form {
 		$this->loader->add_action('init', $this->plugin_public, 'init');
 		$this->loader->add_action('wp', $this->plugin_public, 'wp');
 
+		// Publish from the unpublished notice (logged-in only)
+		$this->loader->add_action('admin_post_wsf_publish_form', $this->plugin_public, 'admin_post_publish_form');
+
 		// Enqueuing
 		$this->loader->add_action('wp_enqueue_scripts', $this->plugin_public, 'enqueue');
 

@@ -144,23 +144,27 @@
 ?>
 <ul class="wsf-settings wsf-settings-form">
 <?php
-	// Export (DOM first → visual last with row-reverse)
+	// DOM order matches the screen: undo, redo, import, export
 	// Tooltips open left so they stay in the header and are not covered by the sidebar
-	if(WS_Form_Common::can_user('export_form')) {
 ?>
-<li data-action="wsf-form-download"<?php WS_Form_Common::echo_esc_attr_tooltip(__('Export Form', 'ws-form'), 'left'); ?>><?php WS_Form_Common::render_icon_16_svg('download'); ?></li>
+<li><button type="button" class="wsf-undo-inactive" data-action="wsf-undo" aria-disabled="true" aria-label="<?php esc_attr_e('Undo', 'ws-form'); ?>"<?php WS_Form_Common::echo_esc_attr_tooltip(__('Undo', 'ws-form'), 'left'); ?>><?php WS_Form_Common::render_icon_16_svg('undo'); ?></button></li>
+<li><button type="button" class="wsf-redo-inactive" data-action="wsf-redo" aria-disabled="true" aria-label="<?php esc_attr_e('Redo', 'ws-form'); ?>"<?php WS_Form_Common::echo_esc_attr_tooltip(__('Redo', 'ws-form'), 'left'); ?>><?php WS_Form_Common::render_icon_16_svg('redo'); ?></button></li>
 <?php
-	}
 
 	// Import
 	if(WS_Form_Common::can_user('import_form')) {
 ?>
-<li data-action="wsf-form-upload"<?php WS_Form_Common::echo_esc_attr_tooltip(__('Import Form', 'ws-form'), 'left'); ?>><?php WS_Form_Common::render_icon_16_svg('upload'); ?></li>
+<li><button type="button" data-action="wsf-form-upload" aria-label="<?php esc_attr_e('Import Form', 'ws-form'); ?>"<?php WS_Form_Common::echo_esc_attr_tooltip(__('Import Form', 'ws-form'), 'left'); ?>><?php WS_Form_Common::render_icon_16_svg('upload'); ?></button></li>
+<?php
+	}
+
+	// Export
+	if(WS_Form_Common::can_user('export_form')) {
+?>
+<li><button type="button" data-action="wsf-form-download" aria-label="<?php esc_attr_e('Export Form', 'ws-form'); ?>"<?php WS_Form_Common::echo_esc_attr_tooltip(__('Export Form', 'ws-form'), 'left'); ?>><?php WS_Form_Common::render_icon_16_svg('download'); ?></button></li>
 <?php
 	}
 ?>
-<li data-action="wsf-redo"<?php WS_Form_Common::echo_esc_attr_tooltip(__('Redo', 'ws-form'), 'left'); ?> class="wsf-redo-inactive"><?php WS_Form_Common::render_icon_16_svg('redo'); ?></li>
-<li data-action="wsf-undo"<?php WS_Form_Common::echo_esc_attr_tooltip(__('Undo', 'ws-form'), 'left'); ?> class="wsf-undo-inactive"><?php WS_Form_Common::render_icon_16_svg('undo'); ?></li>
 </ul>
 <?php
 

@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: WS Form\n"
 "Report-Msgid-Bugs-To: https://wsform.com/support\n"
 "POT-Creation-Date: 2026-10-13T03:43:56+00:00\n"
-"PO-Revision-Date: 2026-10-30T17:17:26-04:00\n"
+"PO-Revision-Date: 2026-11-19T22:45:00-05:00\n"
 "Last-Translator: WS Form\n"
 "Language-Team: WS Form\n"
 "Language: uk\n"
@@ -24495,10 +24495,6 @@ msgstr "%s — Попередній перегляд"
 msgid "%s Preview"
 msgstr "%s Попередній перегляд"
 
-#: public/class-ws-form-public.php:2563
-msgid "Unpublished form"
-msgstr "Неопублікована форма"
-
 #: public/class-ws-form-public.php:2564 public/class-ws-form-public.php:2565
 msgid "Invalid form data"
 msgstr "Недійсні дані форми"
@@ -26889,3 +26885,60 @@ msgstr "Виявлення випадкового тексту"
 #: includes/class-ws-form-config.php:8456
 msgid "Detects suspicious text patterns associated with spam."
 msgstr "Виявляє підозрілі текстові шаблони, пов’язані зі спамом."
+
+#: includes/config/class-ws-form-config-admin.php:782
+msgid "Change type to"
+msgstr "Змінити тип на"
+
+#: includes/config/class-ws-form-config-admin.php:785
+msgid "Change this field type to %s? The field ID stays the same. Settings and conditional logic that does not apply to the new field type will be removed."
+msgstr "Змінити тип цього поля на %s? ID поля залишається тим самим. Налаштування та умовна логіка, які не застосовуються до нового типу поля, будуть видалені."
+
+#: includes/core/class-ws-form-field-type.php:46
+#: includes/core/class-ws-form-field-type.php:53
+msgid "This field type cannot be changed to the selected type."
+msgstr "Цей тип поля не можна змінити на вибраний тип."
+
+#: includes/config/class-ws-form-config-admin.php:786
+msgid "Confirm Field Type Change"
+msgstr "Підтвердити зміну типу поля"
+
+#: includes/config/class-ws-form-config-admin.php:786
+msgid "Change"
+msgstr "Змінити"
+
+#: includes/config/class-ws-form-config-admin.php:784
+msgid "Change field type (%s)"
+msgstr "Змінити тип поля (%s)"
+
+#. translators: %s: Form label
+#: public/class-ws-form-public.php:2615
+#, php-format
+msgid "%s is locked, so it cannot be published. Unlock it in WS Form, then publish it."
+msgstr "%s заблоковано, тому цю форму не можна опублікувати. Розблокуйте її в WS Form, а потім опублікуйте."
+
+#: public/class-ws-form-public.php:2608
+msgid "This Form Is Not Published"
+msgstr "Ця форма не опублікована"
+
+#. translators: %s: Form label
+#: public/class-ws-form-public.php:2624
+#, php-format
+msgid "%s is currently a draft and is not visible to visitors yet."
+msgstr "%s наразі є чернеткою і ще не видима для відвідувачів."
+
+#: public/class-ws-form-public.php:2685
+msgid "Only you can see this because you are logged in and can edit this form."
+msgstr "Лише ви бачите це, тому що ви увійшли і можете редагувати цю форму."
+
+#: public/class-ws-form-public.php:2696
+msgid "This form is not available."
+msgstr "Ця форма недоступна."
+
+#: public/class-ws-form-public.php:2668
+msgid "Publish Form"
+msgstr "Опублікувати форму"
+
+#: includes/config/class-ws-form-config-admin.php:1058
+msgid "Click or drag a field"
+msgstr "Натисніть або перетягніть поле"

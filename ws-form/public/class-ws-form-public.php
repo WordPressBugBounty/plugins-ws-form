@@ -26,6 +26,9 @@
 		// Form index (Incremented for each rendered with a shortcode)
 		public $form_instance = 1;
 
+		// Unpublished notice CSS (printed once per page)
+		private static $unpublished_notice_css = false;
+
 		// Error index
 		public $error_index = 0;
 
@@ -415,7 +418,19 @@
 							$form_object = $ws_form_form->db_read(true, true, false, true, false, $preview);
 						}
 
-					} catch(Exception $e) { return $e->getMessage(); }
+					} catch(Exception $e) {
+
+						// Trash still has a row. A missing id does not.
+						if($published && (self::unpublished_form_row($form_id) !== null)) {
+
+							$return_value = ($form_html ? self::unpublished_notice($form_id) : '');
+
+							// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- All hooks prefixed with wsf_
+							return apply_filters('wsf_shortcode', $return_value, $atts, $content);
+						}
+
+						return $e->getMessage();
+					}
 				}
 
 				if($form_object !== false) {
@@ -450,6 +465,15 @@
 
 					// Change form so it is public ready
 					$ws_form_form->form_public($form_object);
+				}
+
+				// Published shortcode with no live copy
+				if($published && ($form_object === false) && ($form_id > 0)) {
+
+					$return_value = ($form_html ? self::unpublished_notice($form_id) : '');
+
+					// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- All hooks prefixed with wsf_
+					return apply_filters('wsf_shortcode', $return_value, $atts, $content);
 				}
 
 				// Get form HTML
@@ -1541,10 +1565,245 @@
 			wp_die();
 		}
 
+		// Notice when the published copy is missing
+		public static function unpublished_notice($form_id) {
+
+			$form_id = absint($form_id);
+
+			if(!WS_Form_Common::can_user('edit_form')) {
+
+				return self::unpublished_notice_public();
+			}
+
+			$row = self::unpublished_form_row($form_id);
+
+			if($row === null) {
+
+				return self::unpublished_notice_public();
+			}
+
+			$locked = WS_Form_Form::db_is_locked_id($form_id);
+			$label = isset($row->label) ? trim((string) $row->label) : '';
+
+			if($label === '') { $label = '#' . $form_id; }
+
+			$label_html = '<strong>' . esc_html($label) . '</strong>';
+
+			$title = __('This Form Is Not Published', 'ws-form');
+
+			if($locked) {
+
+				$body = sprintf(
+
+					/* translators: %s: Form label */
+					__('%s is locked, so it cannot be published. Unlock it in WS Form, then publish it.', 'ws-form'),
+					$label_html
+				);
+
+			} else {
+
+				$body = sprintf(
+
+					/* translators: %s: Form label */
+					__('%s is currently a draft and is not visible to visitors yet.', 'ws-form'),
+					$label_html
+				);
+			}
+
+			$mark = str_replace('id="wsf_logo"', 'class="wsf-u-mark"', WS_Form_Config::get_logo_svg());
+
+			$can_publish = (!$locked && WS_Form_Common::can_user('publish_form'));
+			$edit_url = WS_Form_Common::get_admin_url('ws-form-edit', $form_id);
+			$icon = '<svg class="wsf-u-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>';
+
+			ob_start();
+
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS printed once, no user input
+			echo self::unpublished_notice_css();
+
+?>
+<div class="wsf-unpublished" role="note">
+<?php
+
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG escaped
+			echo WS_Form_Common::esc_svg($mark);
+
+?>
+<p class="wsf-u-title"><?php echo esc_html($title); ?></p>
+<p class="wsf-u-desc"><?php echo wp_kses($body, array('strong' => array())); ?></p>
+<div class="wsf-u-actions">
+<?php
+
+			if($can_publish) {
+
+?>
+<form class="wsf-u-publish" method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+<input type="hidden" name="action" value="wsf_publish_form" />
+<input type="hidden" name="<?php echo esc_attr(WS_FORM_POST_NONCE_FIELD_NAME); ?>" value="<?php echo esc_attr(wp_create_nonce(WS_FORM_POST_NONCE_ACTION_NAME)); ?>" />
+<input type="hidden" name="form_id" value="<?php echo esc_attr($form_id); ?>" />
+<input type="hidden" name="redirect_to" value="<?php echo esc_url(self::unpublished_notice_redirect()); ?>" />
+<button type="submit" class="wsf-u-btn wsf-u-btn-primary"><?php esc_html_e('Publish Form', 'ws-form'); ?></button>
+</form>
+<?php
+
+			}
+
+?>
+<a class="wsf-u-btn wsf-u-btn-secondary" href="<?php echo esc_url($edit_url); ?>"><?php esc_html_e('Edit Form', 'ws-form'); ?></a>
+</div>
+<p class="wsf-u-foot">
+<?php
+
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG escaped
+			echo WS_Form_Common::esc_svg($icon);
+
+?>
+<span><?php esc_html_e('Only you can see this because you are logged in and can edit this form.', 'ws-form'); ?></span>
+</p>
+</div>
+<?php
+
+			return ob_get_clean();
+		}
+
+		// One line for visitors
+		private static function unpublished_notice_public() {
+
+			return '<p>' . esc_html__('This form is not available.', 'ws-form') . '</p>';
+		}
+
+		// Label from the form row, including trash
+		private static function unpublished_form_row($form_id) {
+
+			global $wpdb;
+
+			$form_id = absint($form_id);
+
+			if($form_id === 0) { return null; }
+
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom database table
+			$row = $wpdb->get_row($wpdb->prepare(
+
+				"SELECT label FROM {$wpdb->prefix}wsf_form WHERE id = %d LIMIT 1;",
+				$form_id
+			));
+
+			return is_object($row) ? $row : null;
+		}
+
+		// Page to return to after publish
+		private static function unpublished_notice_redirect() {
+
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized below
+			if(!isset($_SERVER['HTTP_HOST'], $_SERVER['REQUEST_URI'])) {
+
+				return home_url('/');
+			}
+
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized by esc_url_raw
+			$host = wp_unslash($_SERVER['HTTP_HOST']);
+
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized by esc_url_raw
+			$uri = wp_unslash($_SERVER['REQUEST_URI']);
+
+			$url = (is_ssl() ? 'https://' : 'http://') . $host . $uri;
+
+			return wp_validate_redirect(esc_url_raw($url), home_url('/'));
+		}
+
+		// Shared notice CSS, once per page
+		private static function unpublished_notice_css() {
+
+			if(self::$unpublished_notice_css) { return ''; }
+
+			self::$unpublished_notice_css = true;
+
+			return '<style>' . self::unpublished_notice_css_rules() . '</style>';
+		}
+
+		// Notice rules. all:initial and !important so theme element styles cannot restyle the card.
+		private static function unpublished_notice_css_rules() {
+
+			return <<<'CSS'
+.wsf-unpublished,.wsf-unpublished *:not(svg):not(path),.wsf-unpublished *::before,.wsf-unpublished *::after{all:initial !important;box-sizing:border-box !important;}
+.wsf-unpublished *:not(svg):not(path){font-family:"Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif !important;color:inherit !important;line-height:inherit !important;}
+.wsf-unpublished svg,.wsf-unpublished path{margin:0 !important;padding:0 !important;border:0 !important;background:none !important;transform:none !important;filter:none !important;opacity:1 !important;visibility:visible !important;}
+.wsf-unpublished *::before,.wsf-unpublished *::after{content:none !important;}
+.wsf-unpublished{display:flex !important;flex-direction:column !important;align-items:center !important;width:100% !important;max-width:100% !important;min-width:0 !important;box-sizing:border-box !important;container-type:inline-size !important;margin:24px 0 !important;padding:20px !important;background:#f8f8f9 !important;border:2px dotted #67686b !important;border-radius:8px !important;box-shadow:none !important;overflow:hidden !important;font-family:"Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif !important;font-size:14px !important;line-height:1.55 !important;color:#333335 !important;color-scheme:light !important;text-align:center !important;-webkit-font-smoothing:antialiased !important;}
+.wsf-unpublished .wsf-u-mark{display:block !important;height:32px !important;width:auto !important;max-width:100% !important;margin:0 0 16px !important;padding:0 !important;border:0 !important;}
+.wsf-unpublished .wsf-u-title{display:block !important;min-width:0 !important;max-width:100% !important;margin:0 0 8px !important;overflow-wrap:break-word !important;font-family:inherit !important;font-size:22px !important;font-weight:600 !important;line-height:1.3 !important;color:#1d2327 !important;text-align:center !important;}
+.wsf-unpublished .wsf-u-desc{display:block !important;min-width:0 !important;max-width:100% !important;margin:0 0 20px !important;overflow-wrap:break-word !important;font-family:inherit !important;font-size:14px !important;font-weight:400 !important;line-height:1.5 !important;color:#646970 !important;text-align:center !important;}
+.wsf-unpublished .wsf-u-desc strong{display:inline !important;font-family:inherit !important;font-size:inherit !important;line-height:inherit !important;font-weight:700 !important;color:#1d2327 !important;}
+.wsf-unpublished .wsf-u-actions{display:flex !important;flex-wrap:wrap !important;justify-content:center !important;gap:10px !important;min-width:0 !important;max-width:100% !important;}
+.wsf-unpublished .wsf-u-publish{display:inline-flex !important;min-width:0 !important;margin:0 !important;padding:0 !important;border:0 !important;background:none !important;}
+.wsf-unpublished .wsf-u-publish input{display:none !important;}
+.wsf-unpublished .wsf-u-btn{display:inline-flex !important;align-items:center !important;justify-content:center !important;box-sizing:border-box !important;height:32px !important;min-height:32px !important;min-width:0 !important;margin:0 !important;padding:0 12px !important;border:1px solid #002e5d !important;border-radius:2px !important;background:#f6f7f7 !important;color:#002e5d !important;font-family:inherit !important;font-size:13px !important;font-weight:400 !important;line-height:2.15384615 !important;text-decoration:none !important;text-align:center !important;white-space:nowrap !important;cursor:pointer !important;appearance:none !important;-webkit-appearance:none !important;box-shadow:none !important;}
+.wsf-unpublished .wsf-u-btn:hover,.wsf-unpublished .wsf-u-btn:focus{background:#f0f0f1 !important;border-color:#418fde !important;color:#418fde !important;}
+.wsf-unpublished .wsf-u-btn:focus{box-shadow:none !important;}
+.wsf-unpublished .wsf-u-btn:focus-visible{outline:none !important;box-shadow:0 0 0 1px #fff,0 0 0 3px #418fde !important;}
+.wsf-unpublished .wsf-u-btn-primary,.wsf-unpublished .wsf-u-btn-primary:visited{background:#002e5d !important;border-color:#002e5d !important;color:#ffffff !important;}
+.wsf-unpublished .wsf-u-btn-primary:hover,.wsf-unpublished .wsf-u-btn-primary:focus{background:#418fde !important;border-color:#418fde !important;color:#ffffff !important;}
+.wsf-unpublished .wsf-u-foot{display:flex !important;align-items:center !important;justify-content:center !important;gap:8px !important;min-width:0 !important;max-width:100% !important;margin:16px 0 0 !important;padding:0 !important;border:0 !important;overflow-wrap:break-word !important;font-family:inherit !important;font-size:12px !important;line-height:1.5 !important;color:#646970 !important;text-align:center !important;}
+.wsf-unpublished .wsf-u-foot span{display:inline !important;min-width:0 !important;font-family:inherit !important;font-size:inherit !important;line-height:inherit !important;color:inherit !important;overflow-wrap:break-word !important;}
+.wsf-unpublished .wsf-u-icon{display:block !important;flex:none !important;width:14px !important;height:14px !important;fill:none !important;}
+.wsf-unpublished .wsf-u-icon path{display:inline !important;fill:none !important;stroke:#828386 !important;stroke-width:2px !important;stroke-linecap:round !important;stroke-linejoin:round !important;}
+@media (prefers-color-scheme: dark){
+.wsf-unpublished{color-scheme:dark !important;background:#202125 !important;border-color:#8c8f94 !important;color:#c3c4c8 !important;}
+.wsf-unpublished .wsf-u-mark path{fill:#ffffff !important;}
+.wsf-unpublished .wsf-u-title{color:#ffffff !important;}
+.wsf-unpublished .wsf-u-desc{color:#c3c4c8 !important;}
+.wsf-unpublished .wsf-u-desc strong{color:#ffffff !important;}
+.wsf-unpublished .wsf-u-btn{background:transparent !important;border-color:#c3c4c7 !important;color:#f0f0f1 !important;}
+.wsf-unpublished .wsf-u-btn:hover,.wsf-unpublished .wsf-u-btn:focus{background:transparent !important;border-color:#418fde !important;color:#418fde !important;}
+.wsf-unpublished .wsf-u-btn:focus-visible{box-shadow:0 0 0 1px #202125,0 0 0 3px #418fde !important;}
+.wsf-unpublished .wsf-u-btn-primary,.wsf-unpublished .wsf-u-btn-primary:visited{background:#ffffff !important;border-color:#ffffff !important;color:#002e5d !important;}
+.wsf-unpublished .wsf-u-btn-primary:hover,.wsf-unpublished .wsf-u-btn-primary:focus{background:#418fde !important;border-color:#418fde !important;color:#ffffff !important;}
+.wsf-unpublished .wsf-u-foot{color:#97989c !important;}
+.wsf-unpublished .wsf-u-icon path{stroke:#97989c !important;}
+}
+@container (max-width: 360px){
+.wsf-unpublished{padding-left:16px !important;padding-right:16px !important;}
+.wsf-unpublished .wsf-u-actions{flex-direction:column !important;align-items:stretch !important;}
+.wsf-unpublished .wsf-u-publish,.wsf-unpublished .wsf-u-btn{width:100% !important;justify-content:center !important;}
+}
+CSS;
+		}
+
+		// Publish from the notice, then return to the page
+		public function admin_post_publish_form() {
+
+			check_admin_referer(WS_FORM_POST_NONCE_ACTION_NAME, WS_FORM_POST_NONCE_FIELD_NAME);
+
+			$form_id = isset($_POST['form_id']) ? absint(wp_unslash($_POST['form_id'])) : 0;
+
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized by esc_url_raw
+			$redirect = isset($_POST['redirect_to']) ? esc_url_raw(wp_unslash($_POST['redirect_to'])) : '';
+			$redirect = wp_validate_redirect($redirect, home_url('/'));
+
+			if(
+				($form_id > 0) &&
+				WS_Form_Common::can_user('publish_form') &&
+				!WS_Form_Form::db_is_locked_id($form_id)
+			) {
+
+				$ws_form_form = new WS_Form_Form();
+				$ws_form_form->id = $form_id;
+
+				try {
+
+					$ws_form_form->db_publish();
+
+				} catch(Exception $e) {}
+			}
+
+			wp_safe_redirect($redirect);
+			exit;
+		}
+
 		// Form - HTML
 		public function form_html($form_instance, $form_object, $element = 'form', $published = true, $preview = false, $element_id = false, $visual_builder = false, $class = false) {
 
-			if($form_object === false) { return __('Unpublished form', 'ws-form'); }
+			if($form_object === false) { return self::unpublished_notice(0); }
 			if(!is_object($form_object)) { return __('Invalid form data', 'ws-form'); }
 			if(!isset($form_object->id)) { return __('Invalid form data', 'ws-form'); }
 
@@ -1555,7 +1814,7 @@
 			switch($form_object->status) {
 				case 'draft' :
 				case 'trash' :
-					if($published) { return ''; };
+					if($published) { return self::unpublished_notice($form_id); }
 			}
 
 			// Init framework config

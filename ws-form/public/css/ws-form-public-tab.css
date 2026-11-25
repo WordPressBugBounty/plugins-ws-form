@@ -12,6 +12,7 @@
   margin: 0 0 var(--wsf-form-grid-gap) 0;
   padding: 0;
   position: relative;
+  z-index: 2;
 }
 .wsf-form ul.wsf-group-tabs > li {
   box-sizing: border-box;

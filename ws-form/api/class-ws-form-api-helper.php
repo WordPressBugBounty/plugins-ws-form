@@ -420,10 +420,6 @@
 			if(!isset($file['name'])) { wp_die(esc_html__('File name not found', 'ws-form')); }
 			$file_name = $file['name'];
 
-			// Get file type
-			if(!isset($file['type'])) { wp_die(esc_html__('File type not found', 'ws-form')); }
-			$file_type = $file['type'];
-
 			// Get file path
 			if(!isset($file['path'])) { wp_die(esc_html__('File path not found', 'ws-form')); }
 			$file_path = $file['path'];
@@ -431,29 +427,62 @@
 			// Get base upload_dir
 			$upload_dir = wp_upload_dir()['basedir'];
 
-			// Build file path
-			$file_path_full = $upload_dir . '/' . $file_path;
+			// realpath() does not resolve stream wrappers. Check the relative path instead.
+			if(wp_is_stream($upload_dir)) {
 
-			// Prevent path traversal: ensure the resolved file path stays within the uploads directory.
-			// realpath() resolves '..' and symlinks and returns false if the file does not exist.
-			$upload_dir_real = realpath($upload_dir);
-			$file_path_real = realpath($file_path_full);
-			if(
-				($upload_dir_real === false) ||
-				($file_path_real === false) ||
-				(strpos($file_path_real, $upload_dir_real . DIRECTORY_SEPARATOR) !== 0)
-			) {
-				wp_die(esc_html__('File not found', 'ws-form'));
+				$file_path_real = $this->api_file_download_stream_path($upload_dir, $file_path);
+				if($file_path_real === false) { wp_die(esc_html__('File not found', 'ws-form')); }
+
+			} else {
+
+				// Build file path
+				$file_path_full = $upload_dir . '/' . $file_path;
+
+				// Prevent path traversal: ensure the resolved file path stays within the uploads directory.
+				// realpath() resolves '..' and symlinks and returns false if the file does not exist.
+				$upload_dir_real = realpath($upload_dir);
+				$file_path_real = realpath($file_path_full);
+				if(
+					($upload_dir_real === false) ||
+					($file_path_real === false) ||
+					(strpos($file_path_real, $upload_dir_real . DIRECTORY_SEPARATOR) !== 0)
+				) {
+					wp_die(esc_html__('File not found', 'ws-form'));
+				}
 			}
 
-			// Set HTTP headers (strip CR/LF to prevent header injection via stored file metadata)
-			header('Content-Type: ' . str_replace(array("\r", "\n"), '', $file_type));
+			// Type from the filename and file contents, not the stored client Content-Type
+			$mime = WS_Form_File::file_mime_type($file_path_real, $file_name);
 
-			// Make browser download file instead of viewing it
-			if(WS_Form_Common::get_query_var_nonce('download', '', $parameters) !== '') {
+			$inline_types = array(
 
-				header("Content-Transfer-Encoding: Binary"); 
-				header('Content-disposition: attachment; filename="' . str_replace(array("\r", "\n", '"'), '', $file_name) . '"');
+				'image/gif',
+				'image/jpeg',
+				'image/png',
+				'image/webp',
+				'image/avif',
+				'image/bmp',
+				'image/tiff',
+				'image/heic',
+				'image/heif',
+				'application/pdf'
+			);
+
+			$inline = (false !== $mime) && in_array($mime, $inline_types, true);
+
+			header('X-Content-Type-Options: nosniff');
+			header('Content-Security-Policy: sandbox');
+
+			// Inline only images and PDF. Everything else downloads.
+			if($inline && (WS_Form_Common::get_query_var_nonce('download', '', $parameters) === '')) {
+
+				header('Content-Type: ' . $mime);
+
+			} else {
+
+				header('Content-Type: application/octet-stream');
+				header('Content-Transfer-Encoding: Binary');
+				header('Content-Disposition: attachment; filename="' . str_replace(array("\r", "\n", '"'), '', $file_name) . '"');
 			}
 
 			// Clear output buffer
@@ -552,5 +581,56 @@
 			WS_Form_Common::option_set('helper_styler', $parameters['helper_styler']);
 
 			return array('error' => false);
+		}
+
+		// Full stream path for a private upload, or false if the relative path is not safe.
+		private function api_file_download_stream_path($upload_dir, $file_path) {
+
+			if(!is_string($file_path) || ($file_path === '')) { return false; }
+
+			// Check the stored path, then one and two URL-decodes. Open the stored path only.
+			$check = $file_path;
+
+			for($pass = 0; $pass < 3; $pass++) {
+
+				if($pass > 0) { $check = rawurldecode($check); }
+
+				if(!$this->api_file_download_stream_path_valid($check)) { return false; }
+			}
+
+			$file_path_full = $upload_dir . '/' . $file_path;
+
+			if(!WS_Form_File::file_exists($file_path_full)) { return false; }
+
+			return $file_path_full;
+		}
+
+		// Relative private-upload path: under ws-form/, no traversal.
+		private function api_file_download_stream_path_valid($file_path) {
+
+			if(
+				!is_string($file_path) ||
+				($file_path === '') ||
+				(strpos($file_path, "\0") !== false) ||
+				($file_path[0] === '/') ||
+				($file_path[0] === '\\') ||
+				(strpos($file_path, '\\') !== false) ||
+				(strpos($file_path, '://') !== false) ||
+				(validate_file($file_path) !== 0)
+			) {
+				return false;
+			}
+
+			$prefix = WS_FORM_UPLOAD_DIR . '/';
+
+			if((strpos($file_path, $prefix) !== 0) || (strlen($file_path) <= strlen($prefix))) { return false; }
+
+			// validate_file() misses a trailing '..' segment.
+			foreach(explode('/', $file_path) as $segment) {
+
+				if(($segment === '') || ($segment === '.') || ($segment === '..')) { return false; }
+			}
+
+			return true;
 		}
 	}

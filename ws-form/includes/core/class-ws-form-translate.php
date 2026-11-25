@@ -1799,6 +1799,186 @@
 				$context
 			);
 		}
+
+		/**
+		 * Home URL for a search in the language of the page that submitted the form.
+		 *
+		 * Polylang does not rewrite home_url() outside its whitelist. Falls back to home_url('/').
+		 *
+		 * @return string
+		 */
+		public static function get_search_base_url() {
+
+			$home = self::get_polylang_search_home();
+			if($home === '') {
+
+				$home = self::get_wpml_search_home();
+			}
+
+			if($home === '') {
+
+				$home = home_url('/');
+			}
+
+			return $home;
+		}
+
+		/**
+		 * Polylang search root for the request language. Empty when Polylang is not active.
+		 *
+		 * @return string
+		 */
+		private static function get_polylang_search_home() {
+
+			if(!function_exists('pll_home_url') || !function_exists('PLL')) {
+
+				return '';
+			}
+
+			$pll = PLL();
+			if(
+				!is_object($pll) ||
+				!isset($pll->links_model) ||
+				!is_object($pll->links_model) ||
+				!method_exists($pll->links_model, 'get_language_from_url')
+			) {
+
+				return '';
+			}
+
+			if(!isset($pll->links) || !is_object($pll->links) || !method_exists($pll->links, 'get_home_url')) {
+
+				return '';
+			}
+
+			$lang = self::get_polylang_request_language($pll);
+			if($lang === '') {
+
+				return '';
+			}
+
+			// true = search root (/de/), not the static front page
+			$home = $pll->links->get_home_url($lang, true);
+
+			return is_string($home) ? $home : '';
+		}
+
+		/**
+		 * Language of the page that submitted the form.
+		 *
+		 * @param object $pll Polylang instance.
+		 * @return string
+		 */
+		private static function get_polylang_request_language($pll) {
+
+			$referrer = WS_Form_Common::get_referrer();
+			if($referrer !== '') {
+
+				$from_url = $pll->links_model->get_language_from_url($referrer);
+				if(is_object($from_url) && isset($from_url->slug)) {
+
+					$from_url = $from_url->slug;
+				}
+
+				if(is_string($from_url) && ($from_url !== '')) {
+
+					return sanitize_key($from_url);
+				}
+
+				// Same-site page with no language in the URL is the default language
+				$referrer_host = wp_parse_url($referrer, PHP_URL_HOST);
+				$home_host = wp_parse_url(home_url('/'), PHP_URL_HOST);
+				if(
+					is_string($referrer_host) &&
+					is_string($home_host) &&
+					(strcasecmp($referrer_host, $home_host) === 0) &&
+					function_exists('pll_default_language')
+				) {
+
+					$default = pll_default_language();
+					if(is_string($default) && ($default !== '')) {
+
+						return sanitize_key($default);
+					}
+				}
+			}
+
+			if(function_exists('pll_current_language')) {
+
+				$current = pll_current_language('slug');
+				if(is_string($current) && ($current !== '')) {
+
+					return sanitize_key($current);
+				}
+			}
+
+			$cookie = WS_Form_Common::cookie_get_raw('pll_language', '');
+			if($cookie !== '') {
+
+				$candidate = sanitize_key($cookie);
+				if(
+					isset($pll->model) &&
+					is_object($pll->model) &&
+					$pll->model->get_language($candidate)
+				) {
+
+					return $candidate;
+				}
+			}
+
+			return '';
+		}
+
+		/**
+		 * WPML home URL for the language of the referring page. Empty when WPML is not active.
+		 *
+		 * @return string
+		 */
+		private static function get_wpml_search_home() {
+
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Third party (WPML)
+			if(!has_filter('wpml_permalink')) {
+
+				return '';
+			}
+
+			$lang = '';
+			$referrer = WS_Form_Common::get_referrer();
+
+			global $sitepress;
+			if(
+				($referrer !== '') &&
+				is_object($sitepress) &&
+				method_exists($sitepress, 'get_language_from_url')
+			) {
+
+				$from_url = $sitepress->get_language_from_url($referrer);
+				if(is_string($from_url) && ($from_url !== '')) {
+
+					$lang = $from_url;
+				}
+			}
+
+			if($lang === '') {
+
+				// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Third party (WPML)
+				$current = apply_filters('wpml_current_language', null);
+				if(is_string($current) && ($current !== '')) {
+
+					$lang = $current;
+				}
+			}
+
+			if($lang === '') {
+
+				return '';
+			}
+
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Third party (WPML)
+			$home = apply_filters('wpml_permalink', home_url('/'), $lang);
+
+			return is_string($home) ? $home : '';
+		}
 	}
 
 	new WS_Form_Translate();

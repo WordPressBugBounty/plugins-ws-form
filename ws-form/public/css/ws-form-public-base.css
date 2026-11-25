@@ -396,6 +396,22 @@
 .wsf-form .wsf-label-position-inside textarea.wsf-field[placeholder]::placeholder {
   color: transparent !important;
 }
+.wsf-form .wsf-label-position-inside input.wsf-field.wsf-inside-placeholder[placeholder]:focus::-webkit-input-placeholder,
+.wsf-form .wsf-label-position-inside textarea.wsf-field.wsf-inside-placeholder[placeholder]:focus::-webkit-input-placeholder {
+  color: var(--wsf-field-color-placeholder) !important;
+}
+.wsf-form .wsf-label-position-inside input.wsf-field.wsf-inside-placeholder[placeholder]:focus::-moz-placeholder,
+.wsf-form .wsf-label-position-inside textarea.wsf-field.wsf-inside-placeholder[placeholder]:focus::-moz-placeholder {
+  color: var(--wsf-field-color-placeholder) !important;
+}
+.wsf-form .wsf-label-position-inside input.wsf-field.wsf-inside-placeholder[placeholder]:focus::-ms-input-placeholder,
+.wsf-form .wsf-label-position-inside textarea.wsf-field.wsf-inside-placeholder[placeholder]:focus::-ms-input-placeholder {
+  color: var(--wsf-field-color-placeholder) !important;
+}
+.wsf-form .wsf-label-position-inside input.wsf-field.wsf-inside-placeholder[placeholder]:focus::placeholder,
+.wsf-form .wsf-label-position-inside textarea.wsf-field.wsf-inside-placeholder[placeholder]:focus::placeholder {
+  color: var(--wsf-field-color-placeholder) !important;
+}
 .wsf-form .wsf-label-position-inside select.wsf-field ~ label,
 .wsf-form .wsf-label-position-inside input.wsf-field[placeholder] + label,
 .wsf-form .wsf-label-position-inside textarea.wsf-field[placeholder] + label,
@@ -696,37 +712,63 @@
   left: auto;
   right: calc(var(--wsf-form-grid-gap) / 2 + var(--wsf-field-padding-horizontal) + var(--wsf-field-border-width));
 }
-.wsf-form.wsf-validated input[type=email].wsf-field:invalid,
+.wsf-form.wsf-validated input[type=email].wsf-field:invalid, .wsf-form.wsf-validated input[type=email].wsf-field.wsf-invalid,
 .wsf-form.wsf-validated input[type=number].wsf-field:invalid,
+.wsf-form.wsf-validated input[type=number].wsf-field.wsf-invalid,
 .wsf-form.wsf-validated input[type=tel].wsf-field:invalid,
+.wsf-form.wsf-validated input[type=tel].wsf-field.wsf-invalid,
 .wsf-form.wsf-validated input[type=text].wsf-field:invalid,
+.wsf-form.wsf-validated input[type=text].wsf-field.wsf-invalid,
 .wsf-form.wsf-validated input[type=url].wsf-field:invalid,
+.wsf-form.wsf-validated input[type=url].wsf-field.wsf-invalid,
 .wsf-form.wsf-validated select.wsf-field:invalid,
+.wsf-form.wsf-validated select.wsf-field.wsf-invalid,
 .wsf-form.wsf-validated textarea.wsf-field:invalid,
+.wsf-form.wsf-validated textarea.wsf-field.wsf-invalid,
 .wsf-form .wsf-validated input[type=email].wsf-field:invalid,
+.wsf-form .wsf-validated input[type=email].wsf-field.wsf-invalid,
 .wsf-form .wsf-validated input[type=number].wsf-field:invalid,
+.wsf-form .wsf-validated input[type=number].wsf-field.wsf-invalid,
 .wsf-form .wsf-validated input[type=tel].wsf-field:invalid,
+.wsf-form .wsf-validated input[type=tel].wsf-field.wsf-invalid,
 .wsf-form .wsf-validated input[type=text].wsf-field:invalid,
+.wsf-form .wsf-validated input[type=text].wsf-field.wsf-invalid,
 .wsf-form .wsf-validated input[type=url].wsf-field:invalid,
+.wsf-form .wsf-validated input[type=url].wsf-field.wsf-invalid,
 .wsf-form .wsf-validated select.wsf-field:invalid,
-.wsf-form .wsf-validated textarea.wsf-field:invalid {
+.wsf-form .wsf-validated select.wsf-field.wsf-invalid,
+.wsf-form .wsf-validated textarea.wsf-field:invalid,
+.wsf-form .wsf-validated textarea.wsf-field.wsf-invalid {
   background-color: var(--wsf-field-color-background-invalid);
   border-color: var(--wsf-field-border-color-invalid);
 }
-.wsf-form.wsf-validated input[type=email].wsf-field:invalid:focus:not(:hover),
+.wsf-form.wsf-validated input[type=email].wsf-field:invalid:focus:not(:hover), .wsf-form.wsf-validated input[type=email].wsf-field.wsf-invalid:focus:not(:hover),
 .wsf-form.wsf-validated input[type=number].wsf-field:invalid:focus:not(:hover),
+.wsf-form.wsf-validated input[type=number].wsf-field.wsf-invalid:focus:not(:hover),
 .wsf-form.wsf-validated input[type=tel].wsf-field:invalid:focus:not(:hover),
+.wsf-form.wsf-validated input[type=tel].wsf-field.wsf-invalid:focus:not(:hover),
 .wsf-form.wsf-validated input[type=text].wsf-field:invalid:focus:not(:hover),
+.wsf-form.wsf-validated input[type=text].wsf-field.wsf-invalid:focus:not(:hover),
 .wsf-form.wsf-validated input[type=url].wsf-field:invalid:focus:not(:hover),
+.wsf-form.wsf-validated input[type=url].wsf-field.wsf-invalid:focus:not(:hover),
 .wsf-form.wsf-validated select.wsf-field:invalid:focus:not(:hover),
+.wsf-form.wsf-validated select.wsf-field.wsf-invalid:focus:not(:hover),
 .wsf-form.wsf-validated textarea.wsf-field:invalid:focus:not(:hover),
+.wsf-form.wsf-validated textarea.wsf-field.wsf-invalid:focus:not(:hover),
 .wsf-form .wsf-validated input[type=email].wsf-field:invalid:focus:not(:hover),
+.wsf-form .wsf-validated input[type=email].wsf-field.wsf-invalid:focus:not(:hover),
 .wsf-form .wsf-validated input[type=number].wsf-field:invalid:focus:not(:hover),
+.wsf-form .wsf-validated input[type=number].wsf-field.wsf-invalid:focus:not(:hover),
 .wsf-form .wsf-validated input[type=tel].wsf-field:invalid:focus:not(:hover),
+.wsf-form .wsf-validated input[type=tel].wsf-field.wsf-invalid:focus:not(:hover),
 .wsf-form .wsf-validated input[type=text].wsf-field:invalid:focus:not(:hover),
+.wsf-form .wsf-validated input[type=text].wsf-field.wsf-invalid:focus:not(:hover),
 .wsf-form .wsf-validated input[type=url].wsf-field:invalid:focus:not(:hover),
+.wsf-form .wsf-validated input[type=url].wsf-field.wsf-invalid:focus:not(:hover),
 .wsf-form .wsf-validated select.wsf-field:invalid:focus:not(:hover),
-.wsf-form .wsf-validated textarea.wsf-field:invalid:focus:not(:hover) {
+.wsf-form .wsf-validated select.wsf-field.wsf-invalid:focus:not(:hover),
+.wsf-form .wsf-validated textarea.wsf-field:invalid:focus:not(:hover),
+.wsf-form .wsf-validated textarea.wsf-field.wsf-invalid:focus:not(:hover) {
   box-shadow: var(--wsf-field-box-shadow);
 }
 .wsf-form.wsf-validated input[type=email].wsf-field:-moz-ui-invalid,
@@ -963,6 +1005,22 @@ html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-label-position
 html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-label-position-inside textarea.wsf-field[placeholder]::placeholder {
   color: transparent !important;
 }
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-label-position-inside input.wsf-field.wsf-inside-placeholder[placeholder]:focus::-webkit-input-placeholder,
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-label-position-inside textarea.wsf-field.wsf-inside-placeholder[placeholder]:focus::-webkit-input-placeholder {
+  color: var(--wsf-field-color-placeholder-alt) !important;
+}
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-label-position-inside input.wsf-field.wsf-inside-placeholder[placeholder]:focus::-moz-placeholder,
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-label-position-inside textarea.wsf-field.wsf-inside-placeholder[placeholder]:focus::-moz-placeholder {
+  color: var(--wsf-field-color-placeholder-alt) !important;
+}
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-label-position-inside input.wsf-field.wsf-inside-placeholder[placeholder]:focus::-ms-input-placeholder,
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-label-position-inside textarea.wsf-field.wsf-inside-placeholder[placeholder]:focus::-ms-input-placeholder {
+  color: var(--wsf-field-color-placeholder-alt) !important;
+}
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-label-position-inside input.wsf-field.wsf-inside-placeholder[placeholder]:focus::placeholder,
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-label-position-inside textarea.wsf-field.wsf-inside-placeholder[placeholder]:focus::placeholder {
+  color: var(--wsf-field-color-placeholder-alt) !important;
+}
 html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-label-position-inside select.wsf-field + label,
 html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-label-position-inside input.wsf-field[placeholder]:focus + label,
 html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-label-position-inside input.wsf-field[placeholder]:not(:placeholder-shown) + label,
@@ -987,37 +1045,63 @@ html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-input-group-ap
   border: var(--wsf-field-border-alt);
   color: var(--wsf-field-prefix-suffix-color-alt);
 }
-html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt].wsf-validated input[type=email].wsf-field:invalid,
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt].wsf-validated input[type=email].wsf-field:invalid, html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt].wsf-validated input[type=email].wsf-field.wsf-invalid,
 html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt].wsf-validated input[type=number].wsf-field:invalid,
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt].wsf-validated input[type=number].wsf-field.wsf-invalid,
 html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt].wsf-validated input[type=tel].wsf-field:invalid,
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt].wsf-validated input[type=tel].wsf-field.wsf-invalid,
 html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt].wsf-validated input[type=text].wsf-field:invalid,
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt].wsf-validated input[type=text].wsf-field.wsf-invalid,
 html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt].wsf-validated input[type=url].wsf-field:invalid,
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt].wsf-validated input[type=url].wsf-field.wsf-invalid,
 html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt].wsf-validated select.wsf-field:invalid,
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt].wsf-validated select.wsf-field.wsf-invalid,
 html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt].wsf-validated textarea.wsf-field:invalid,
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt].wsf-validated textarea.wsf-field.wsf-invalid,
 html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-validated input[type=email].wsf-field:invalid,
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-validated input[type=email].wsf-field.wsf-invalid,
 html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-validated input[type=number].wsf-field:invalid,
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-validated input[type=number].wsf-field.wsf-invalid,
 html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-validated input[type=tel].wsf-field:invalid,
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-validated input[type=tel].wsf-field.wsf-invalid,
 html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-validated input[type=text].wsf-field:invalid,
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-validated input[type=text].wsf-field.wsf-invalid,
 html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-validated input[type=url].wsf-field:invalid,
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-validated input[type=url].wsf-field.wsf-invalid,
 html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-validated select.wsf-field:invalid,
-html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-validated textarea.wsf-field:invalid {
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-validated select.wsf-field.wsf-invalid,
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-validated textarea.wsf-field:invalid,
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-validated textarea.wsf-field.wsf-invalid {
   background-color: var(--wsf-field-color-background-invalid-alt);
   border-color: var(--wsf-field-border-color-invalid-alt);
 }
-html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt].wsf-validated input[type=email].wsf-field:invalid:focus:not(:hover),
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt].wsf-validated input[type=email].wsf-field:invalid:focus:not(:hover), html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt].wsf-validated input[type=email].wsf-field.wsf-invalid:focus:not(:hover),
 html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt].wsf-validated input[type=number].wsf-field:invalid:focus:not(:hover),
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt].wsf-validated input[type=number].wsf-field.wsf-invalid:focus:not(:hover),
 html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt].wsf-validated input[type=tel].wsf-field:invalid:focus:not(:hover),
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt].wsf-validated input[type=tel].wsf-field.wsf-invalid:focus:not(:hover),
 html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt].wsf-validated input[type=text].wsf-field:invalid:focus:not(:hover),
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt].wsf-validated input[type=text].wsf-field.wsf-invalid:focus:not(:hover),
 html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt].wsf-validated input[type=url].wsf-field:invalid:focus:not(:hover),
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt].wsf-validated input[type=url].wsf-field.wsf-invalid:focus:not(:hover),
 html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt].wsf-validated select.wsf-field:invalid:focus:not(:hover),
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt].wsf-validated select.wsf-field.wsf-invalid:focus:not(:hover),
 html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt].wsf-validated textarea.wsf-field:invalid:focus:not(:hover),
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt].wsf-validated textarea.wsf-field.wsf-invalid:focus:not(:hover),
 html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-validated input[type=email].wsf-field:invalid:focus:not(:hover),
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-validated input[type=email].wsf-field.wsf-invalid:focus:not(:hover),
 html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-validated input[type=number].wsf-field:invalid:focus:not(:hover),
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-validated input[type=number].wsf-field.wsf-invalid:focus:not(:hover),
 html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-validated input[type=tel].wsf-field:invalid:focus:not(:hover),
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-validated input[type=tel].wsf-field.wsf-invalid:focus:not(:hover),
 html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-validated input[type=text].wsf-field:invalid:focus:not(:hover),
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-validated input[type=text].wsf-field.wsf-invalid:focus:not(:hover),
 html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-validated input[type=url].wsf-field:invalid:focus:not(:hover),
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-validated input[type=url].wsf-field.wsf-invalid:focus:not(:hover),
 html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-validated select.wsf-field:invalid:focus:not(:hover),
-html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-validated textarea.wsf-field:invalid:focus:not(:hover) {
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-validated select.wsf-field.wsf-invalid:focus:not(:hover),
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-validated textarea.wsf-field:invalid:focus:not(:hover),
+html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-validated textarea.wsf-field.wsf-invalid:focus:not(:hover) {
   box-shadow: var(--wsf-field-box-shadow-alt);
 }
 
@@ -1113,4 +1197,8 @@ html.wsf-styler-scheme-alt .wsf-form[data-wsf-style-has-alt] .wsf-validated text
 .wsf-alert.wsf-alert-danger > p a:hover,
 .wsf-alert.wsf-alert-danger > p a:focus {
   color: var(--wsf-field-message-danger-anchor-color);
+}
+.wsf-alert .wsf-rating-wrapper:focus-visible {
+  outline: 2px solid var(--wsf-field-border-color-focus);
+  outline-offset: 2px;
 }

@@ -484,6 +484,7 @@
 						// All past tense
 						'get'				=> __('Read', 'ws-form'),
 						'put'				=> __('Updated', 'ws-form'),
+						'put_type'			=> __('Updated', 'ws-form'),
 						'put_clone'			=> __('Cloned', 'ws-form'),
 						'put_resize'		=> __('Resized', 'ws-form'),
 						'put_offset'		=> __('Offset', 'ws-form'),
@@ -571,6 +572,13 @@
 					'field'				=>	__('Field', 'ws-form'),
 					'fields'			=>	__('Fields', 'ws-form'),
 					'field_label'		=>	__('Field Label', 'ws-form'),
+					'field_type_change_to'		=>	__('Change type to', 'ws-form'),
+					/* translators: %s: Current field type label */
+					'field_type_change_label'	=>	__('Change field type (%s)', 'ws-form'),
+					/* translators: %s: New field type label */
+					'field_type_change_confirm'	=>	__('Change this field type to %s? The field ID stays the same. Settings and conditional logic that does not apply to the new field type will be removed.', 'ws-form'),
+					'field_type_change_confirm_title'	=>	__('Confirm Field Type Change', 'ws-form'),
+					'field_type_change_button'	=>	__('Change', 'ws-form'),
 					'action'			=>	__('Action', 'ws-form'),
 					'actions'			=>	__('Actions', 'ws-form'),
 					'submission'		=>	__('Submission', 'ws-form'),
@@ -644,6 +652,7 @@
 					// Form statuses
 					'draft'				=>	__('Draft', 'ws-form'),
 					'publish'			=>	__('Published', 'ws-form'),
+					'publish_button'	=>	__('Publish', 'ws-form'),
 
 					// Uses constants because these are used by the API also
 					'default_label_form'		=>	__('New Form', 'ws-form'),
@@ -824,6 +833,7 @@
 
 					// Search
 					'field_search'							=>	__('Field search...', 'ws-form'),
+					'field_selector_hint'					=>	__('Click or drag a field', 'ws-form'),
 					'section_search'						=>	__('Section search...', 'ws-form'),
 
 					'sidebar_upgrade_title'			=>	__('Ready for More?', 'ws-form'),

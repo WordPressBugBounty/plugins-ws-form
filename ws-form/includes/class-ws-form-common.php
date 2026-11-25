@@ -1367,7 +1367,18 @@
 
 			$saved_filters = array();
 
-			$filter_keys = array('http_request_args', 'http_api_curl', 'pre_http_request', 'http_response');
+			$filter_keys = array('http_request_args', 'http_api_curl', 'pre_http_request', 'http_response', 'http_api_debug');
+
+			if(is_array($wp_filter)) {
+
+				foreach(array_keys($wp_filter) as $hook_name) {
+
+					if(is_string($hook_name) && (strpos($hook_name, 'requests-') === 0)) {
+
+						$filter_keys[] = $hook_name;
+					}
+				}
+			}
 
 			foreach($filter_keys as $key) {
 
@@ -1375,17 +1386,22 @@
 
 					$saved_filters[$key] = $wp_filter[$key];
 
-					remove_all_filters($key);
+					unset($wp_filter[$key]);
 				}
 			}
 
-			// Make the request
-			$response = wp_remote_post($url, $args);
+			try {
 
-			// Restore filters
-			foreach($saved_filters as $key => $filters) {
+				// Make the request
+				$response = wp_remote_post($url, $args);
 
-				$wp_filter[$key] = $filters;
+			} finally {
+
+				// Restore filters
+				foreach($saved_filters as $key => $filters) {
+
+					$wp_filter[$key] = $filters;
+				}
 			}
 
 			return $response;
@@ -1705,53 +1721,71 @@
 			return $meta_keys_return;
 		}
 
-		// Mask parse
+		// Mask parse. One pass so text inserted by a token is not parsed again.
 		public static function mask_parse($mask, $values, $prefix = '#', $single_parse = false) {
 
-			if($mask == '') { return ''; }
+			if(!is_string($mask) || ($mask == '')) { return ''; }
+			if(!is_string($prefix)) { $prefix = '#'; }
+			if(!is_array($values) || (count($values) === 0)) { return $mask; }
+			if(($prefix !== '') && (strpos($mask, $prefix) === false)) { return $mask; }
 
-			// Final sort
-			uksort($values, function($variable_a, $variable_b) {
+			// Longest key first so #field(10) is not matched as #field(1)
+			$keys = array_keys($values);
 
+			usort($keys, function($variable_a, $variable_b) {
+
+				$variable_a = (string) $variable_a;
+				$variable_b = (string) $variable_b;
+
+				if(strlen($variable_a) !== strlen($variable_b)) { return strlen($variable_b) <=> strlen($variable_a); }
 				if($variable_a === $variable_b) { return 0; }
-
-				$variable_a_is_function = (strpos($variable_a, '(') !== false);
-				$variable_b_is_function = (strpos($variable_b, '(') !== false);
-
-				if($variable_a_is_function && $variable_b_is_function) {
-
-					return $variable_a < $variable_b ? 1 : -1;
-				}
-
-				if(
-					(!$variable_a_is_function && $variable_b_is_function) ||
-					($variable_a_is_function && !$variable_b_is_function)
-				) {
-
-					return $variable_a_is_function < $variable_b_is_function ? 1 : -1;
-				}
 
 				return $variable_a < $variable_b ? 1 : -1;
 			});
 
-			foreach($values as $key => $value) {
+			$escaped = array();
 
-				if(is_null($value)) { $value = ''; }
+			foreach($keys as $key) {
 
-				if($single_parse) {
+				$key = (string) $key;
 
-					// Single parse
-					$replace = '/' . preg_quote($prefix . $key, '/') . '/';
-					$mask = preg_replace($replace, $value, $mask, 1);
+				if($key === '') { continue; }
 
-				} else {
-
-					// Multi parse (Default)
-					$mask = str_replace($prefix . $key, $value, $mask);
-				}
+				$escaped[] = preg_quote($prefix . $key, '~');
 			}
 
-			return $mask;
+			if(count($escaped) === 0) { return $mask; }
+
+			$pattern = '~(?:' . implode('|', $escaped) . ')~';
+			$used_single = array();
+			$prefix_length = strlen($prefix);
+
+			$result = preg_replace_callback($pattern, function($matches) use ($values, $single_parse, $prefix_length, &$used_single) {
+
+				$match = $matches[0];
+				$key = substr($match, $prefix_length);
+
+				// First copy only. Later copies stay for the outer variable parse.
+				if($single_parse) {
+
+					if(isset($used_single[$key])) { return $match; }
+
+					$used_single[$key] = true;
+				}
+
+				if(!array_key_exists($key, $values) || is_null($values[$key])) { return ''; }
+
+				$value = $values[$key];
+
+				if(is_scalar($value)) { return (string) $value; }
+
+				if(is_object($value) && method_exists($value, '__toString')) { return (string) $value; }
+
+				return '';
+
+			}, $mask);
+
+			return is_string($result) ? $result : $mask;
 		}
 
 		// Create block markup
@@ -2025,38 +2059,9 @@
 			// Trim input
 			$number_input = trim($number_input);
 
-			// Convert from current currency
 			if($process_currency) {
 
-				$currency = self::get_currency();
-
-				// Filter characters required for floatval
-				$decimal_separator = $currency['decimal_separator'];
-				$thousand_separator = $currency['thousand_separator'];
-
-				// Ensure the decimal separator setting is included in the regex (Add ,. too in case default value includes alternatives)
-				$number_input = preg_replace('/[^0-9-' . $decimal_separator . ']/', '', $number_input);
-
-				if($decimal_separator === $thousand_separator) {
-
-					// Convert decimal separators to periods so floatval works
-					if(substr($number_input, -3, 1) === $decimal_separator) {
-
-						$decimal_index = (strlen($number_input) - 3);
-						$number_input = substr($number_input, 0, $decimal_index) . '[dec]' . substr($number_input, $decimal_index + 1);
-					}
-
-					// Remove thousand separators
-					$number_input = str_replace($thousand_separator, '', $number_input);
-
-					// Replace [dec] back to decimal separator for floatval
-					$number_input = str_replace('[dec]', '.', $number_input);
-
-				} else {
-
-					// Replace [dec] back to decimal separator for floatval
-					$number_input = str_replace($decimal_separator, '.', $number_input);
-				}
+				$number_input = preg_replace('/[^0-9-.]/', '', $number_input);
 			}
 
 			// floatval converts decimal separator to period to ensure that function works
@@ -2154,62 +2159,6 @@
 			header('Content-Transfer-Encoding: ' . $encoding);
 		}
 
-		// Get tracking data
-		public static function get_tracking_data($form, $submit, $content_type = 'text/html') {
-
-			$tracking_data = array();
-
-			// Check form and submit meta data
-			if(
-				($form === false) ||
-				!isset($submit->meta)
-			) {
-				return $tracking_data;
-			}
-
-			// Process tracking config
-			foreach(WS_Form_Config::get_tracking(false) as $meta_key => $tracking) {
-
-				// Check meta_key is enabled
-				if(!self::get_object_meta_value($form, $meta_key, false)) { continue; }
-
-				// Check meta exists in submit data
-				if(!isset($submit->meta[$meta_key])) {
-
-					$meta_value = '';
-
-				} else {
-
-					// Get value
-					$meta = array(
-
-						'type'	=>	$tracking['type'],
-						'value'	=>	$submit->meta[$meta_key]
-					);
-
-					// Get parsed version
-					$meta_value = self::parse_variables_meta_value($form, $meta, $content_type);
-
-					// Sanitize
-					$meta_value = sanitize_text_field($meta_value);
-
-					// Convert # to HTML character (e.g. from tracking_hash) to prevent WS Form variable injection
-					$meta_value = str_replace('#', '&num;', $meta_value);
-				}
-
-				// Add to tracking data
-				$tracking_data[] = array(
-
-					'label' => $tracking['label'],
-					// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
-					'meta_key' => $meta_key,
-					// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
-					'meta_value' => $meta_value,
-				);
-			}
-
-			return $tracking_data;
-		}
 
 		/**
 		 * Normalize a BCP47 language tag or POSIX-style locale to WordPress/POSIX form (underscore separator).
@@ -3102,10 +3051,6 @@
 												// Process by parse variable
 												switch($parse_variable) {
 
-													case 'ecommerce_field_price' :
-
-														$parsed_variable = self::get_price(self::get_number($parsed_variable, 0, true));
-														break;
 
 													case 'field_date_format' :
 
@@ -3222,15 +3167,6 @@
 
 											break;
 
-										case 'ecommerce_price' :
-
-											$value = $variable_attribute_array[0];
-
-											$parsed_variable = self::parse_variables_process($value, $form, $submit, $content_type, $scope, $section_repeatable_index, $section_row_number, $exclude_secure_nested_parse, $action_config, $depth + 1);
-
-											$parsed_variable = self::get_price(self::get_number($parsed_variable, 0, true));
-
-											break;
 
 										case 'number_format' :
 
@@ -5184,7 +5120,7 @@
 			$system_report_html .= '</div>';
 
 			// Plain text for copy / download
-			$system_report_html .= '<textarea class="wsf-system-report-text" hidden readonly>' . esc_textarea(self::get_system_report_text_from_sections($sections)) . '</textarea>';
+			$system_report_html .= '<textarea id="wsf_system_report_text" class="wsf-system-report-text" hidden readonly>' . esc_textarea(self::get_system_report_text_from_sections($sections)) . '</textarea>';
 
 			$system_report_html .= '</div>';
 
@@ -5476,7 +5412,7 @@
 
 		public static function get_admin_icon($color = '#a0a5aa', $base64 = true) {
 
-			$svg = sprintf('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><path fill="%s" d="M0 0v400h400V0H0zm336.6 118.9c6.7-.1 13.4 5.4 13.4 13.6-.1 7.4-5.9 13.4-13.4 13.4-8.1 0-13.6-6.7-13.5-13.7 0-7.3 6.1-13.5 13.5-13.3zm-124.4 6.5c-12 48.8-24 97.6-36.1 146.3 0 .2-.2.2-.2.4-.8.1-6 .2-10.4.2h-1.9c-2.1 0-3.7-.1-4.1-.1-.2-.2-.3-.4-.3-.6-.1-.2-.1-.5-.2-.7-1.5-6.6-2.9-13.2-4.4-19.8-2.8-12.2-5.5-24.4-8.2-36.6-2.3-10.2-4.5-20.4-6.8-30.6-.9-4.2-1.9-8.3-2.8-12.5-.6-3-1.1-6.1-1.7-9.1-1-5.5-2-11.2-3-16.7-.1-.4-.2-.8-.3-1.5-.2.6-.3.8-.4 1.1-1.5 9-3.4 17.9-5.2 26.8-.9 4.7-2.1 9.5-3.2 14.2-2.8 12.3-5.7 24.6-8.5 36.9-3.6 15.8-7.3 31.6-11 47.5-.1.5-.3 1-.4 1.5-.2.1-.5.2-.6.2H86.7c-.6-.3-.6-.8-.7-1.2-1.2-4.8-2.3-9.6-3.5-14.5-3.6-15.4-7.4-30.9-11-46.4-3.9-16.4-7.8-32.7-11.7-49.1-2.8-11.5-5.5-22.9-8.1-34.3-.2-.7-.5-1.4-.4-2.1 1.2-.2 11.9-.3 14-.1.1.3.2.7.4 1.1 2.4 10 4.7 19.9 7 29.9 2.5 10.7 5 21.4 7.5 32 1.8 7.8 3.7 15.6 5.5 23.3 1.7 7.4 3.2 14.8 4.7 22.2 1.4 6.8 2.8 13.7 4.3 20.5.1.5.2.9.4 1.3.1.2.3.2.6.3.2-.6.3-1.1.4-1.7 1.8-13.1 4.4-25.9 7.4-38.8 4.3-18.6 8.7-37.2 13.1-55.8l7.8-33.3c.1-.5.2-.9.4-1.4 1.7-.1 3.3 0 5-.1h5c1.7 0 3.3-.1 5 .1.2.6.3 1.2.5 1.7 3.8 16.1 7.6 32.2 11.4 48.2 3 12.7 6 25.3 8.9 38 1.3 5.5 2.3 11.2 3.4 16.8 1.3 6.9 2.5 13.8 3.7 20.6.3 1.7.6 3.2.9 4.9.1.3.2.6.7.6l.3-1.2c.8-5.1 1.8-10 2.9-15 3.9-18.1 8.2-36.1 12.4-54.3 3.6-15.2 7.1-30.4 10.7-45.6 1-4.5 2.1-9 3.2-13.5.1-.3.2-.7.4-1.1 1.2-.2 2.4-.1 3.5-.1h6.8c1.2 0 2.4-.2 3.6.2-.8.5-.8.7-.9 1zm86.3 124.5c-3.6 11.5-11.3 19.1-22.8 22.8-3.2 1-6.6 1.7-10 2-5.2.6-10.4.5-15.7-.1-7-.7-13.8-2.7-20.2-5.9-1.2-.6-2.4-1.2-3.5-2.1.6-1.6 5.4-9.7 6.2-10.7.3.2.6.2.9.5 1.7 1.1 3.5 1.8 5.4 2.5 3.2 1.1 6.3 2.1 9.7 2.8 5.1.9 10.1 1.3 15.3.8 12.9-1.4 19.2-10 21.3-18 1.5-5.6 1.6-11.3.2-16.9-.9-3.9-2.8-7.3-5.4-10.2-1.8-2-3.8-3.8-5.9-5.4-4.2-3.3-8.7-6.2-13.3-8.9-4.7-2.8-9.3-5.5-13.8-8.6-2.9-2.1-5.9-4.1-8.4-6.6-3.7-3.6-6.7-7.7-8.9-12.4-1.8-3.9-2.8-8.1-3.2-12.3-.2-2.5-.2-5.1-.1-7.7.6-8.8 4.2-16.2 10.6-22.3 5.9-5.5 12.8-8.9 20.6-10.4 5.3-1 10.7-1.2 16.1-.7 7.4.6 14.5 2.5 21.1 5.9 1.3.7 2.6 1.4 3.9 2.2.3.2.6.5.9.6-.5 1.3-3.8 7.1-5.7 10.1-.2.2-.3.4-.6.6l-1.2-.6c-5.4-3.1-11.1-5.3-17.2-6.2-5.6-.9-11.2-.9-16.7.5-2.8.7-5.4 1.7-7.8 3.3-5.9 3.9-9.3 9.3-10.2 16.2-.6 4.5-.2 8.9 1.2 13.3 1.1 3.5 3 6.5 5.5 9 2.6 2.6 5.5 4.8 8.5 7 3.3 2.3 6.8 4.4 10.3 6.5 5.8 3.4 11.5 7 16.8 11 2.3 1.7 4.6 3.6 6.6 5.6 5.9 5.9 9.5 13 10.6 21.2 1.4 7.2 1.1 14.5-1.1 21.6zm38 26.4c-7.5.1-13.5-6.2-13.5-13.5 0-6.7 5.4-13.5 13.5-13.4 7.4 0 13.4 5.9 13.4 13.4.1 8-6.5 13.6-13.4 13.5zm-.1-64.8c-7.9-.1-13.4-6.6-13.4-13.4 0-7.7 6.4-13.7 13.5-13.5 6.4-.2 13.4 5.1 13.5 13.5 0 7.4-6.1 13.5-13.6 13.4z"></path></svg>', $color);
+			$svg = sprintf('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%s" fill-rule="evenodd" d="M5.611 2H18.39A3.61 3.61 0 0 1 22 5.611V18.39A3.61 3.61 0 0 1 18.389 22H5.61A3.61 3.61 0 0 1 2 18.389V5.61A3.61 3.61 0 0 1 5.611 2m0 1.667c-1.074 0-1.944.87-1.944 1.944V18.39a1.94 1.94 0 0 0 1.944 1.944H18.39a1.94 1.94 0 0 0 1.944-1.944V5.61a1.94 1.94 0 0 0-1.944-1.944zm.722 4.166a1.222 1.222 0 1 0 2.445.003 1.222 1.222 0 0 0-2.445-.004zm0 4.167a1.222 1.222 0 1 0 2.445.002A1.222 1.222 0 0 0 6.333 12zm0 4.167a1.222 1.222 0 1 0 2.445.002 1.222 1.222 0 0 0-2.445-.003M10.89 7h5.833a.833.833 0 0 1 0 1.667H10.89a.833.833 0 0 1 0-1.667m0 4.167h5.833a.833.833 0 0 1 0 1.666H10.89a.833.833 0 0 1 0-1.666m0 4.166h3.889a.833.833 0 0 1 0 1.667h-3.89a.833.833 0 0 1 0-1.667"/></svg>', $color);
 
 			return $base64 ? 'data:image/svg+xml;base64,' . base64_encode($svg) : $svg;
 		}
@@ -6285,6 +6221,7 @@
 				'path' => array(
 					'd' => true,
 					'fill' => true,
+					'fill-rule' => true,
 					'stroke' => true,
 					'stroke-width' => true,
 					'stroke-linecap' => true,
@@ -6392,6 +6329,7 @@
 			);
 
 			$allowed['textarea'] = array(
+				'id'       => true,
 				'class'    => true,
 				'hidden'   => true,
 				'readonly' => true,

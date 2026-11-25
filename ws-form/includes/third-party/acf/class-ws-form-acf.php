@@ -1222,6 +1222,8 @@
 		// Process acf_field_values as file
 		public static function acf_field_values_file($acf_field_values) {
 
+			if(!class_exists('WS_Form_File_Handler')) { return false; }
+
 			$return_array = array();
 
 			// Process attachment IDs

@@ -1215,7 +1215,7 @@
 
 			$attachment_id = absint($object->getId());
 
-			if(!$attachment_id) { return false; }
+			if(!$attachment_id || !class_exists('WS_Form_File_Handler')) { return false; }
 
 			$file_object = WS_Form_File_Handler::get_file_object_from_attachment_id($attachment_id);
 
@@ -1618,7 +1618,8 @@
 
 					$amount = WS_Form_Common::get_number($meta_value, 0, true);
  
-					$unit = WS_Form_Common::option_get('currency', WS_Form_Common::get_currency_default());
+					$currency_default = method_exists('WS_Form_Common', 'get_currency_default') ? WS_Form_Common::get_currency_default() : 'USD';
+					$unit = WS_Form_Common::option_get('currency', $currency_default);
 
 					$meta_value = array(
 

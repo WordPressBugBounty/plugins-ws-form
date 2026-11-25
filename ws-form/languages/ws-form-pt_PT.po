@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: WS Form\n"
 "Report-Msgid-Bugs-To: https://wsform.com/support\n"
 "POT-Creation-Date: 2026-10-13T03:43:56+00:00\n"
-"PO-Revision-Date: 2026-10-30T17:16:39-04:00\n"
+"PO-Revision-Date: 2026-11-19T22:45:00-05:00\n"
 "Last-Translator: WS Form\n"
 "Language-Team: WS Form\n"
 "Language: pt_PT\n"
@@ -24628,10 +24628,6 @@ msgstr "%s - Pré-visualização"
 msgid "%s Preview"
 msgstr "%s Pré-visualizar"
 
-#: public/class-ws-form-public.php:2563
-msgid "Unpublished form"
-msgstr "Formulário não publicado"
-
 #: public/class-ws-form-public.php:2564 public/class-ws-form-public.php:2565
 msgid "Invalid form data"
 msgstr "Dados de formulário inválidos"
@@ -26330,3 +26326,60 @@ msgstr "Detecção de texto aleatório"
 #: includes/class-ws-form-config.php:8456
 msgid "Detects suspicious text patterns associated with spam."
 msgstr "Detecta padrões de texto suspeitos associados a spam."
+
+#: includes/config/class-ws-form-config-admin.php:782
+msgid "Change type to"
+msgstr "Alterar o tipo para"
+
+#: includes/config/class-ws-form-config-admin.php:785
+msgid "Change this field type to %s? The field ID stays the same. Settings and conditional logic that does not apply to the new field type will be removed."
+msgstr "Alterar o tipo deste campo para %s? O ID do campo mantém-se. As configurações e a lógica condicional que não se aplicam ao novo tipo de campo serão removidas."
+
+#: includes/core/class-ws-form-field-type.php:46
+#: includes/core/class-ws-form-field-type.php:53
+msgid "This field type cannot be changed to the selected type."
+msgstr "Este tipo de campo não pode ser alterado para o tipo selecionado."
+
+#: includes/config/class-ws-form-config-admin.php:786
+msgid "Confirm Field Type Change"
+msgstr "Confirmar alteração do tipo de campo"
+
+#: includes/config/class-ws-form-config-admin.php:786
+msgid "Change"
+msgstr "Alterar"
+
+#: includes/config/class-ws-form-config-admin.php:784
+msgid "Change field type (%s)"
+msgstr "Alterar o tipo de campo (%s)"
+
+#. translators: %s: Form label
+#: public/class-ws-form-public.php:2615
+#, php-format
+msgid "%s is locked, so it cannot be published. Unlock it in WS Form, then publish it."
+msgstr "%s está bloqueado, por isso não pode ser publicado. Desbloqueie-o no WS Form e depois publique-o."
+
+#: public/class-ws-form-public.php:2608
+msgid "This Form Is Not Published"
+msgstr "Este formulário não está publicado"
+
+#. translators: %s: Form label
+#: public/class-ws-form-public.php:2624
+#, php-format
+msgid "%s is currently a draft and is not visible to visitors yet."
+msgstr "%s é atualmente um rascunho e ainda não está visível para os visitantes."
+
+#: public/class-ws-form-public.php:2685
+msgid "Only you can see this because you are logged in and can edit this form."
+msgstr "Só pode ver isto porque tem sessão iniciada e pode editar este formulário."
+
+#: public/class-ws-form-public.php:2696
+msgid "This form is not available."
+msgstr "Este formulário não está disponível."
+
+#: public/class-ws-form-public.php:2668
+msgid "Publish Form"
+msgstr "Publicar formulário"
+
+#: includes/config/class-ws-form-config-admin.php:1058
+msgid "Click or drag a field"
+msgstr "Clique ou arraste um campo"

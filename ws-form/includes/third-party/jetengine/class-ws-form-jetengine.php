@@ -874,6 +874,7 @@
 			$return_array = array();
 
 			// Process attachment IDs
+			if(!class_exists('WS_Form_File_Handler')) { return false; }
 			if(!is_array($jetengine_field_values)) { $jetengine_field_values = array($jetengine_field_values); }
 
 			foreach($jetengine_field_values as $jetengine_field_value_single) {

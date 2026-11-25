@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: WS Form\n"
 "Report-Msgid-Bugs-To: https://wsform.com/support\n"
 "POT-Creation-Date: 2026-10-13T03:43:56+00:00\n"
-"PO-Revision-Date: 2026-10-30T17:13:28-04:00\n"
+"PO-Revision-Date: 2026-11-19T22:45:00-05:00\n"
 "Last-Translator: WS Form\n"
 "Language-Team: WS Form\n"
 "Language: nl_NL\n"
@@ -24673,10 +24673,6 @@ msgstr "%s - Voorbeeld"
 msgid "%s Preview"
 msgstr "%s Voorvertoning"
 
-#: public/class-ws-form-public.php:2563
-msgid "Unpublished form"
-msgstr "Niet-gepubliceerd formulier"
-
 #: public/class-ws-form-public.php:2564 public/class-ws-form-public.php:2565
 msgid "Invalid form data"
 msgstr "Ongeldige formuliergegevens"
@@ -27084,3 +27080,60 @@ msgstr "Detectie van willekeurige tekst"
 #: includes/class-ws-form-config.php:8456
 msgid "Detects suspicious text patterns associated with spam."
 msgstr "Detecteert verdachte tekstpatronen die met spam te maken hebben."
+
+#: includes/config/class-ws-form-config-admin.php:782
+msgid "Change type to"
+msgstr "Type wijzigen in"
+
+#: includes/config/class-ws-form-config-admin.php:785
+msgid "Change this field type to %s? The field ID stays the same. Settings and conditional logic that does not apply to the new field type will be removed."
+msgstr "Dit veldtype wijzigen in %s? De veld-ID blijft hetzelfde. Instellingen en conditionele logica die niet van toepassing zijn op het nieuwe veldtype worden verwijderd."
+
+#: includes/core/class-ws-form-field-type.php:46
+#: includes/core/class-ws-form-field-type.php:53
+msgid "This field type cannot be changed to the selected type."
+msgstr "Dit veldtype kan niet worden gewijzigd in het geselecteerde type."
+
+#: includes/config/class-ws-form-config-admin.php:786
+msgid "Confirm Field Type Change"
+msgstr "Veldtypewijziging bevestigen"
+
+#: includes/config/class-ws-form-config-admin.php:786
+msgid "Change"
+msgstr "Wijzigen"
+
+#: includes/config/class-ws-form-config-admin.php:784
+msgid "Change field type (%s)"
+msgstr "Veldtype wijzigen (%s)"
+
+#. translators: %s: Form label
+#: public/class-ws-form-public.php:2615
+#, php-format
+msgid "%s is locked, so it cannot be published. Unlock it in WS Form, then publish it."
+msgstr "%s is vergrendeld en kan daarom niet worden gepubliceerd. Ontgrendel het in WS Form en publiceer het daarna."
+
+#: public/class-ws-form-public.php:2608
+msgid "This Form Is Not Published"
+msgstr "Dit formulier is niet gepubliceerd"
+
+#. translators: %s: Form label
+#: public/class-ws-form-public.php:2624
+#, php-format
+msgid "%s is currently a draft and is not visible to visitors yet."
+msgstr "%s is momenteel een concept en is nog niet zichtbaar voor bezoekers."
+
+#: public/class-ws-form-public.php:2685
+msgid "Only you can see this because you are logged in and can edit this form."
+msgstr "Alleen u kunt dit zien, omdat u bent ingelogd en dit formulier kunt bewerken."
+
+#: public/class-ws-form-public.php:2696
+msgid "This form is not available."
+msgstr "Dit formulier is niet beschikbaar."
+
+#: public/class-ws-form-public.php:2668
+msgid "Publish Form"
+msgstr "Formulier publiceren"
+
+#: includes/config/class-ws-form-config-admin.php:1058
+msgid "Click or drag a field"
+msgstr "Klik of sleep een veld"

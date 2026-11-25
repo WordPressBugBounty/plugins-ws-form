@@ -22665,10 +22665,6 @@ msgstr ""
 msgid "%s Preview"
 msgstr ""
 
-#: public/class-ws-form-public.php:2563
-msgid "Unpublished form"
-msgstr ""
-
 #: public/class-ws-form-public.php:2564
 #: public/class-ws-form-public.php:2565
 msgid "Invalid form data"
@@ -22771,4 +22767,61 @@ msgstr ""
 
 #: includes/class-ws-form-common.php:91
 msgid "Dismiss this notice."
+msgstr ""
+
+#: includes/config/class-ws-form-config-admin.php:782
+msgid "Change type to"
+msgstr ""
+
+#: includes/config/class-ws-form-config-admin.php:785
+msgid "Change this field type to %s? The field ID stays the same. Settings and conditional logic that does not apply to the new field type will be removed."
+msgstr ""
+
+#: includes/core/class-ws-form-field-type.php:46
+#: includes/core/class-ws-form-field-type.php:53
+msgid "This field type cannot be changed to the selected type."
+msgstr ""
+
+#: includes/config/class-ws-form-config-admin.php:786
+msgid "Confirm Field Type Change"
+msgstr ""
+
+#: includes/config/class-ws-form-config-admin.php:786
+msgid "Change"
+msgstr ""
+
+#: includes/config/class-ws-form-config-admin.php:784
+msgid "Change field type (%s)"
+msgstr ""
+
+#. translators: %s: Form label
+#: public/class-ws-form-public.php:2615
+#, php-format
+msgid "%s is locked, so it cannot be published. Unlock it in WS Form, then publish it."
+msgstr ""
+
+#: public/class-ws-form-public.php:2608
+msgid "This Form Is Not Published"
+msgstr ""
+
+#. translators: %s: Form label
+#: public/class-ws-form-public.php:2624
+#, php-format
+msgid "%s is currently a draft and is not visible to visitors yet."
+msgstr ""
+
+#: public/class-ws-form-public.php:2685
+msgid "Only you can see this because you are logged in and can edit this form."
+msgstr ""
+
+#: public/class-ws-form-public.php:2696
+msgid "This form is not available."
+msgstr ""
+
+#: public/class-ws-form-public.php:2668
+msgid "Publish Form"
+msgstr ""
+
+#: includes/config/class-ws-form-config-admin.php:1058
+msgid "Click or drag a field"
 msgstr ""

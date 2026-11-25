@@ -543,6 +543,8 @@
 				$svg .= sprintf('<tspan x="%u" y="%u" fill="%s">%s</tspan>', (is_rtl() ? ($svg_width - 5) : 5), esc_attr($ypos), esc_attr($color_default), esc_html($sub_title));
 			}
 
+			$svg .= '</text>';
+
 			$svg .= '</svg>';
 
 			return $svg;

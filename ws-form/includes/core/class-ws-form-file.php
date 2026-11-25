@@ -10,6 +10,24 @@
 	 */
 	class WS_Form_File {
 
+		// MIME from the filename and file contents. False if WordPress would reject the file.
+		public static function file_mime_type($path, $name) {
+
+			if(!function_exists('wp_check_filetype_and_ext')) {
+
+				require_once ABSPATH . 'wp-admin/includes/file.php';
+			}
+
+			$checked = wp_check_filetype_and_ext($path, $name);
+
+			if(empty($checked['type']) || empty($checked['ext'])) {
+
+				return false;
+			}
+
+			return $checked['type'];
+		}
+
 		// Ensure WP_Filesystem is initialized
 		// Returns the $wp_filesystem object on success, or false if a usable filesystem could not be initialized
 		private static function init() {

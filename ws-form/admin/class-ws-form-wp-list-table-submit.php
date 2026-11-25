@@ -410,30 +410,6 @@
 			return $value;
 		}
 
-		// File
-		function file_html($file_object) {
-
-			// Get URL
-			if(!isset($file_object['url'])) { return ''; }
-			$url = $file_object['url'];
-
-			// Get name
-			if(!isset($file_object['name'])) { return ''; }
-			$name = $file_object['name'];
-
-			// Get mime type
-			if(!isset($file_object['type'])) { return ''; }
-			$type = $file_object['type'];
-
-			// Get file icon
-			$file_types = WS_Form_Config::get_file_types();
-			$icon = isset($file_types[$type]) ? $file_types[$type]['icon'] : $file_types['default']['icon'];
-
-			// Download
-			$return_html = sprintf('<a download="%1$s" href="%2$s" title="%1$s">%3$s</a>', esc_attr($name), esc_url($url), WS_Form_Config::get_icon_16_svg($icon));
-
-			return $return_html;
-		}
 
 		// Column - Checkbox
 		function column_cb($item) {

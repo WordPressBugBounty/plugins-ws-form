@@ -657,6 +657,57 @@
 			return $return_value;
 		}
 
+		// Get report form statistics data - By time
+		public function report_form_statistics_get_data_process($time_from_utc = false, $time_to_utc = false) {
+
+			global $wpdb;
+
+			$where_array = array();
+
+			// Form ID
+			if($this->form_id > 0) { $where_array[] = sprintf('form_id = %u', $this->form_id); }
+
+			// Time from
+			if($time_from_utc !== false) { $where_array[] = sprintf('date_added >= \'%s\'', gmdate('Y-m-d H:i:s', $time_from_utc)); }
+
+			// Time to
+			if($time_to_utc !== false) { $where_array[] = sprintf('date_added < \'%s\'', gmdate('Y-m-d H:i:s', $time_to_utc)); }
+
+			// Build WHERE SQL
+			$where_sql = (count($where_array) > 0) ? ' WHERE ' . implode(' AND ', $where_array) : '';
+
+			// Get form stat data
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom database table
+			$form_stats = $wpdb->get_results(
+
+				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- WHERE SQL is escaped
+				"SELECT date_added, count_view, count_save, count_submit FROM {$wpdb->prefix}wsf_form_stat{$where_sql};"
+			);
+
+			// Build form stat array
+			$count_view_total = 0;
+			$count_save_total = 0;
+			$count_submit_total = 0;
+
+			if(!is_null($form_stats)) {
+
+				foreach($form_stats as $form_stat) {
+
+					// Totals
+					$count_view_total += $form_stat->count_view;
+					$count_save_total += $form_stat->count_save;
+					$count_submit_total += $form_stat->count_submit;
+				}
+			}
+
+			return array(
+
+				'count_view_total' => $count_view_total,
+				'count_save_total' => $count_save_total,
+				'count_submit_total' => $count_submit_total
+			);
+		}
+
 		// Build date ranges
 		public function date_ranges_init() {
 

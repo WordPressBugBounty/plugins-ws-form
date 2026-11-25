@@ -385,11 +385,11 @@
 
 				if(save || dirty) {
 
-					submit.removeAttr('hidden');
+					submit.prop('hidden', false);
 
 				} else {
 
-					submit.attr('hidden', 'hidden');
+					submit.prop('hidden', true);
 				}
 			}
 
@@ -434,13 +434,13 @@
 				$('.wsf-settings-nav-item').removeClass('wsf-settings-nav-item-active');
 				$('.wsf-settings-nav-item').filter(settings_match(tab, null)).addClass('wsf-settings-nav-item-active');
 
-				$('.wsf-settings-sections').attr('hidden', 'hidden');
+				$('.wsf-settings-sections').prop('hidden', true);
 
 				var sections = $('.wsf-settings-sections').filter(settings_match(tab, null));
 
 				if(sections.length) {
 
-					sections.removeAttr('hidden');
+					sections.prop('hidden', false);
 					$('.wsf-settings-section-item', sections).removeClass('wsf-settings-section-item-active');
 					$('.wsf-settings-section-item', sections).filter(settings_match(tab, section)).addClass('wsf-settings-section-item-active');
 				}
@@ -452,11 +452,11 @@
 
 					if(on) {
 
-						panel_obj.prop('disabled', false).removeAttr('disabled').removeAttr('hidden');
+						panel_obj.prop('disabled', false).prop('hidden', false);
 
 					} else {
 
-						panel_obj.attr('hidden', 'hidden').attr('disabled', 'disabled').prop('disabled', true);
+						panel_obj.prop('hidden', true).prop('disabled', true);
 					}
 				});
 
@@ -470,11 +470,11 @@
 
 				if(tab === 'data') {
 
-					ssl.removeAttr('hidden');
+					ssl.prop('hidden', false);
 
 				} else {
 
-					ssl.attr('hidden', 'hidden');
+					ssl.prop('hidden', true);
 				}
 
 				var learn = panel.attr('data-learn-more') || '';
@@ -482,11 +482,11 @@
 
 				if(learn) {
 
-					learn_obj.attr('href', learn).removeAttr('hidden');
+					learn_obj.attr('href', learn).prop('hidden', false);
 
 				} else {
 
-					learn_obj.attr('hidden', 'hidden');
+					learn_obj.prop('hidden', true);
 				}
 
 				settings_current_tab = tab;
@@ -949,29 +949,16 @@
 			if($ws_form_read_only) { $ws_form_class_row_array[] = 'wsf-read-only'; }
 			if(!empty($ws_form_config['class_row'])) { $ws_form_class_row_array[] = $ws_form_config['class_row']; }
 			$ws_form_class_row = implode(' ', $ws_form_class_row_array);
-?>
-<tr<?php if(!empty($ws_form_class_row)) { ?> class="<?php WS_Form_Common::echo_esc_attr($ws_form_class_row); ?>"<?php } ?>>
-<?php
-			if($ws_form_config['label'] !== false) {
-?>
-<th scope="row"><label class="wsf-label" for="wsf_<?php WS_Form_Common::echo_esc_attr($ws_form_field); ?>"><?php WS_Form_Common::echo_esc_html($ws_form_config['label']); ?></label></th>
-<?php
-			}
-?>
-<td<?php if($ws_form_config['label'] === false) { ?> colspan="2"<?php } ?>><?php
 
 			$ws_form_default = isset($ws_form_config['default']) ? $ws_form_config['default'] : false;
 			$ws_form_value = WS_Form_Common::option_get($ws_form_field, $ws_form_default, true);
 			if(!is_array($ws_form_value)) { $ws_form_value = esc_html($ws_form_value); }
 
-			// Attributes
-			$attributes = array();
-
 			// Check for license related field
 			$ws_form_is_license_key = (strpos($ws_form_field, 'license_key') !== false);
 
 			// Named constant override (e.g. WSF_LICENSE_KEY, WSF_ABUSEIPDB_API_KEY)
-			// Run before inline-actions so removing Activate/Deactivate does not leave an empty flex wrapper
+			// Run before the row label and inline-actions so type and buttons are final
 			$ws_form_field_constant = false;
 			if($ws_form_is_license_key) {
 
@@ -1011,6 +998,48 @@
 				}
 			}
 
+			// Obscure licenses and keys (type must be final before the row label)
+			$obscure = isset($ws_form_config['obscure']) ? $ws_form_config['obscure'] : true;
+			if(
+				$obscure &&
+				(
+					($ws_form_config['type'] === 'license') ||
+					($ws_form_config['type'] === 'key') ||
+					(strpos($ws_form_field, '_key') !== false) ||
+					(strpos($ws_form_field, '_client_id') !== false)
+				)
+			) {
+				$ws_form_config['type'] = empty($ws_form_value) ? 'text' : 'password';
+			}
+
+			// for= only when this type renders a labelable control with id="wsf_{field}"
+			// image stores the attachment id on a hidden input, which is not labelable
+			$ws_form_field_has_control = in_array(
+				$ws_form_config['type'],
+				array('text', 'email', 'url', 'file', 'password', 'number', 'textarea', 'color', 'checkbox', 'select', 'select_number', 'image_size'),
+				true
+			);
+?>
+<tr<?php if(!empty($ws_form_class_row)) { ?> class="<?php WS_Form_Common::echo_esc_attr($ws_form_class_row); ?>"<?php } ?>>
+<?php
+			if($ws_form_config['label'] !== false) {
+
+				if($ws_form_field_has_control) {
+?>
+<th scope="row"><label class="wsf-label" for="wsf_<?php WS_Form_Common::echo_esc_attr($ws_form_field); ?>"><?php WS_Form_Common::echo_esc_html($ws_form_config['label']); ?></label></th>
+<?php
+				} else {
+?>
+<th scope="row"><span class="wsf-label"><?php WS_Form_Common::echo_esc_html($ws_form_config['label']); ?></span></th>
+<?php
+				}
+			}
+?>
+<td<?php if($ws_form_config['label'] === false) { ?> colspan="2"<?php } ?>><?php
+
+			// Attributes
+			$attributes = array();
+
 			// Name / size (needed before inline-actions — multi-select keeps the button below)
 			$multiple = isset($ws_form_config['multiple']) ? $ws_form_config['multiple'] : false;
 			$size = isset($ws_form_config['size']) ? absint($ws_form_config['size']) : false;
@@ -1038,20 +1067,6 @@
 
 			// ID
 			$attributes['id'] = sprintf('wsf_%s', esc_attr($ws_form_field));
-
-			// Obscure licenses and keys
-			$obscure = isset($ws_form_config['obscure']) ? $ws_form_config['obscure'] : true;
-			if(
-				$obscure &&
-				(
-					($ws_form_config['type'] === 'license') ||
-					($ws_form_config['type'] === 'key') ||
-					(strpos($ws_form_field, '_key') !== false) ||
-					(strpos($ws_form_field, '_client_id') !== false)
-				)
-			) {
-				$ws_form_config['type'] = empty($ws_form_value) ? 'text' : 'password';
-			}
 
 			// Type
 			$attributes['type'] = $ws_form_config['type'];

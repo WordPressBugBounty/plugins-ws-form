@@ -2,6 +2,23 @@
 
 Some changes only applicable to WS Form PRO.
 
+= 1.12.21 - 11/24/2026 =
+* Added: WordPress 7.2 compatibility
+* Added: Improved unpublished form card
+* Added: Improved UI on fields when editing label and moving
+* Added: Change a field to a different field type https://wsform.com/knowledgebase/how-to-change-a-field-type-in-ws-form/
+* Bug Fix: Mask parsing now runs in a single pass so replaced values are not parsed again
+* Bug Fix: Restoring HTTP filters after license checks
+* Bug Fix: Visual Form Builder migration keeps file names and field values as they were stored
+* Bug Fix: Private file downloads when the uploads directory is not a local folder
+* Bug Fix: Google Address placeholder and inside label position
+
+= 1.12.20 - 11/09/2026 =
+* Added: Improved accessibility of the rating field
+* Bug Fix: Code tab on message fields in form settings not accepting input
+* Bug Fix: WordPress Search action uses the current language with Polylang and WPML
+* Bug Fix: File uploads are checked against their contents, and only images and PDF are displayed when a submission file is opened
+
 = 1.12.19 - 11/04/2026 =
 * Added: Improved repeater row number layout in the submission sidebar
 * Added: Strengthened how submitted field values are handled

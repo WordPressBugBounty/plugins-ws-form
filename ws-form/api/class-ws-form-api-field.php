@@ -290,6 +290,42 @@
 			parent::api_json_response([], $ws_form_field->form_id, isset($field_object->history_suppress) ? false : $history);
 		}
 
+		// API - PUT - TYPE
+		public function api_put_type($parameters) {
+
+			$ws_form_field = new WS_Form_Field();
+			$ws_form_field->id = self::api_get_id($parameters);
+			$ws_form_field->form_id = self::api_get_form_id($parameters);
+
+			$type_to = sanitize_key(WS_Form_Common::get_query_var_nonce('type', '', $parameters));
+
+			try {
+
+				require_once WS_FORM_PLUGIN_DIR_PATH . 'includes/core/class-ws-form-field-type-transform.php';
+
+				WS_Form_Field_Type_Transform::change($ws_form_field->id, $ws_form_field->form_id, $type_to);
+
+				$ws_form_field->section_id = $ws_form_field->db_get_section_id();
+
+				$history = array(
+
+					'object'		=>	'field',
+					'method'		=>	'put_type',
+					'label'			=>	$ws_form_field->db_get_label(),
+					'section_id'	=>	$ws_form_field->section_id,
+					'id'			=>	$ws_form_field->id
+				);
+
+				$ws_form_field->db_checksum();
+
+			} catch (Exception $e) {
+
+				parent::api_throw_error($e->getMessage());
+			}
+
+			parent::api_json_response(array(), $ws_form_field->form_id, $history);
+		}
+
 		// API - PUT - SORT INDEX
 		public function api_put_sort_index($parameters) {
 

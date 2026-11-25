@@ -2366,64 +2366,6 @@
 			return $this->keys_fields;
 		}
 
-		// Get e-commerce keys
-		public function get_keys_ecommerce($bypass_user_capability_check = false) {
-
-			// User capability check
-			WS_Form_Common::user_must('read_submission', $bypass_user_capability_check);
-
-			// Check cache
-			if($this->keys_ecommerce !== false) { return $this->keys_ecommerce; }
-
-			$this->keys_ecommerce = array();
-
-			// E-Commerce
-			$ecommerce = WS_Form_Config::get_ecommerce(false);
-
-			// Builder keys columns according to priority
-			$keys_ecommerce = array();
-			foreach($ecommerce['cart_price_types'] as $key => $ecommerce_config) {
-
-				$priority = isset($ecommerce_config['priority']) ? $ecommerce_config['priority'] : 10000;
-				$keys_ecommerce[$key] = array('key' => 'ecommerce_cart_' . $key, 'label' => $ecommerce_config['label'], 'priority' => $priority);
-			}
-			foreach($ecommerce['meta_keys'] as $key => $ecommerce_config) {
-
-				$priority = isset($ecommerce_config['priority']) ? $ecommerce_config['priority'] : 10000;
-				$keys_ecommerce[$key] = array('key' => $key, 'label' => $ecommerce_config['label'], 'priority' => $priority);
-			}
-			uasort($keys_ecommerce, function ($keys_ecommerce_1, $keys_ecommerce_2) {
-
-				return ($keys_ecommerce_1['priority'] == $keys_ecommerce_2['priority']) ? 0 : (($keys_ecommerce_1['priority'] < $keys_ecommerce_2['priority']) ? -1 : 1);
-			});
-			foreach($keys_ecommerce as $keys_ecommerce_single) {
-
-				$this->keys_ecommerce[$keys_ecommerce_single['key']] = $keys_ecommerce_single['label'];
-			}
-
-			return $this->keys_ecommerce;
-		}
-
-		// Get keys - Tracking
-		public function get_keys_tracking($bypass_user_capability_check = false) {
-
-			// User capability check
-			WS_Form_Common::user_must('read_submission', $bypass_user_capability_check);
-
-			// Check cache
-			if($this->keys_tracking !== false) { return $this->keys_tracking; }
-
-			$this->keys_tracking = array();
-
-			// Tracking
-			$tracking = WS_Form_Config::get_tracking(false);
-			foreach($tracking as $key => $tracking_config) {
-
-				$this->keys_tracking[$key] = $tracking_config['label'];
-			}
-
-			return $this->keys_tracking;
-		}
 
 		// Setup from post
 		public function setup_from_post($process_file_fields = true, $process_non_file_fields = true) {

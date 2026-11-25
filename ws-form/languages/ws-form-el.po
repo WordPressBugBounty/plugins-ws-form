@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: WS Form\n"
 "Report-Msgid-Bugs-To: https://wsform.com/support\n"
 "POT-Creation-Date: 2026-10-13T03:43:56+00:00\n"
-"PO-Revision-Date: 2026-10-30T17:13:28-04:00\n"
+"PO-Revision-Date: 2026-11-19T22:45:00-05:00\n"
 "Last-Translator: WS Form\n"
 "Language-Team: WS Form\n"
 "Language: el\n"
@@ -24853,10 +24853,6 @@ msgstr "%s - Προεπισκόπηση"
 msgid "%s Preview"
 msgstr "Προεπισκόπηση %s"
 
-#: public/class-ws-form-public.php:2563
-msgid "Unpublished form"
-msgstr "Μη δημοσιευμένη φόρμα"
-
 #: public/class-ws-form-public.php:2564 public/class-ws-form-public.php:2565
 msgid "Invalid form data"
 msgstr "Μη έγκυρα δεδομένα φόρμας"
@@ -26635,3 +26631,60 @@ msgstr "Ανίχνευση τυχαίου κειμένου"
 #: includes/class-ws-form-config.php:8456
 msgid "Detects suspicious text patterns associated with spam."
 msgstr "Εντοπίζει ύποπτα μοτίβα κειμένου που σχετίζονται με ανεπιθύμητη αλληλογραφία."
+
+#: includes/config/class-ws-form-config-admin.php:782
+msgid "Change type to"
+msgstr "Αλλαγή τύπου σε"
+
+#: includes/config/class-ws-form-config-admin.php:785
+msgid "Change this field type to %s? The field ID stays the same. Settings and conditional logic that does not apply to the new field type will be removed."
+msgstr "Αλλαγή του τύπου αυτού του πεδίου σε %s; Το ID του πεδίου παραμένει το ίδιο. Οι ρυθμίσεις και η λογική υπό όρους που δεν ισχύουν για τον νέο τύπο πεδίου θα αφαιρεθούν."
+
+#: includes/core/class-ws-form-field-type.php:46
+#: includes/core/class-ws-form-field-type.php:53
+msgid "This field type cannot be changed to the selected type."
+msgstr "Αυτός ο τύπος πεδίου δεν μπορεί να αλλάξει στον επιλεγμένο τύπο."
+
+#: includes/config/class-ws-form-config-admin.php:786
+msgid "Confirm Field Type Change"
+msgstr "Επιβεβαίωση αλλαγής τύπου πεδίου"
+
+#: includes/config/class-ws-form-config-admin.php:786
+msgid "Change"
+msgstr "Αλλαγή"
+
+#: includes/config/class-ws-form-config-admin.php:784
+msgid "Change field type (%s)"
+msgstr "Αλλαγή τύπου πεδίου (%s)"
+
+#. translators: %s: Form label
+#: public/class-ws-form-public.php:2615
+#, php-format
+msgid "%s is locked, so it cannot be published. Unlock it in WS Form, then publish it."
+msgstr "Η φόρμα %s είναι κλειδωμένη και δεν μπορεί να δημοσιευτεί. Ξεκλειδώστε την στο WS Form και έπειτα δημοσιεύστε την."
+
+#: public/class-ws-form-public.php:2608
+msgid "This Form Is Not Published"
+msgstr "Αυτή η φόρμα δεν είναι δημοσιευμένη"
+
+#. translators: %s: Form label
+#: public/class-ws-form-public.php:2624
+#, php-format
+msgid "%s is currently a draft and is not visible to visitors yet."
+msgstr "Η φόρμα %s είναι προς το παρόν προσχέδιο και δεν είναι ακόμη ορατή στους επισκέπτες."
+
+#: public/class-ws-form-public.php:2685
+msgid "Only you can see this because you are logged in and can edit this form."
+msgstr "Μόνο εσείς μπορείτε να το δείτε, επειδή έχετε συνδεθεί και μπορείτε να επεξεργαστείτε αυτή τη φόρμα."
+
+#: public/class-ws-form-public.php:2696
+msgid "This form is not available."
+msgstr "Αυτή η φόρμα δεν είναι διαθέσιμη."
+
+#: public/class-ws-form-public.php:2668
+msgid "Publish Form"
+msgstr "Δημοσίευση Φόρμας"
+
+#: includes/config/class-ws-form-config-admin.php:1058
+msgid "Click or drag a field"
+msgstr "Κάντε κλικ ή σύρετε ένα πεδίο"

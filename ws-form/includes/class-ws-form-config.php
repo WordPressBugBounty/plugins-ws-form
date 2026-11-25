@@ -40,6 +40,7 @@
 
 				$config['meta_keys'] = self::get_meta_keys($form_id, false);
 				$config['field_types'] = self::get_field_types(false);
+				$config['field_type_transform'] = self::get_field_type_transform_admin();
 				$config['settings_plugin'] = self::get_settings_plugin(false);
 				$config['settings_form'] = self::get_settings_form_admin();
 				$config['frameworks'] = self::get_frameworks(false);
@@ -101,12 +102,6 @@
 			return $ws_form_config_admin->get_system();
 		}
 
-		public static function get_file_types() {
-
-			include_once 'config/class-ws-form-config-admin.php';
-			$ws_form_config_admin = new WS_Form_Config_Admin();
-			return $ws_form_config_admin->get_file_types();
-		}
 
 		public static function get_patterns() {
 
@@ -183,6 +178,27 @@
 			$ws_form_config_option = new WS_Form_Config_Option();
 			return $ws_form_config_option->get_options($process_options);
 		}
+		// Configuration - Field type changes
+		public static function get_field_type_transform() {
+
+			include_once 'config/class-ws-form-config-field-type-transform.php';
+
+			return WS_Form_Config_Field_Type_Transform::get_transforms();
+		}
+
+		// Source type to target types, without the method names
+		public static function get_field_type_transform_admin() {
+
+			$admin = array();
+
+			foreach(self::get_field_type_transform() as $type_from => $targets) {
+
+				$admin[$type_from] = array_keys($targets);
+			}
+
+			return $admin;
+		}
+
 		// Configuration - Field Types
 		public static function get_field_types($public = true) {
 
@@ -6936,19 +6952,9 @@
 
 							'logic'				=>	'!=',
 							// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
-							'meta_key'			=>	'required',
-							// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
-							'meta_value'		=>	'on'
-						),
-
-						array(
-
-							'logic'				=>	'!=',
-							// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 							'meta_key'			=>	'disabled',
 							// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
-							'meta_value'		=>	'on',
-							'logic_previous'	=>	'&&'
+							'meta_value'		=>	'on'
 						)
 					),
 					'compatibility_id'			=>	'readonly-attr'
@@ -6968,19 +6974,9 @@
 
 							'logic'				=>	'!=',
 							// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
-							'meta_key'			=>	'required',
-							// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
-							'meta_value'		=>	'on'
-						),
-
-						array(
-
-							'logic'				=>	'!=',
-							// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 							'meta_key'			=>	'disabled',
 							// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
-							'meta_value'		=>	'on',
-							'logic_previous'	=>	'&&'
+							'meta_value'		=>	'on'
 						)
 					),
 					'compatibility_id'			=>	'readonly-attr',
@@ -7056,16 +7052,6 @@
 							'meta_key'			=>	'disabled',
 							// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
 							'meta_value'		=>	'on'
-						),
-
-						array(
-
-							'logic'				=>	'!=',
-							// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
-							'meta_key'			=>	'readonly',
-							// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
-							'meta_value'		=>	'on',
-							'logic_previous'	=>	'&&'
 						)
 					)
 				),
@@ -7089,16 +7075,6 @@
 							'meta_key'		=>	'disabled',
 							// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
 							'meta_value'	=>	'on'
-						),
-
-						array(
-
-							'logic'			=>	'!=',
-							// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
-							'meta_key'		=>	'readonly',
-							// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
-							'meta_value'	=>	'on',
-							'logic_previous'	=>	'&&'
 						)
 					)
 				),
@@ -7122,16 +7098,6 @@
 							'meta_key'			=>	'disabled',
 							// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
 							'meta_value'		=>	'on'
-						),
-
-						array(
-
-							'logic'				=>	'!=',
-							// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
-							'meta_key'			=>	'readonly',
-							// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
-							'meta_value'		=>	'on',
-							'logic_previous'	=>	'&&'
 						)
 					),
 					'key'						=>	'required'

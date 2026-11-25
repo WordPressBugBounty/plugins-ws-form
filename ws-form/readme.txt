@@ -3,7 +3,7 @@ Contributors: westguard
 Tags: contact-form, form-builder, forms, custom-form, gdpr
 Requires at least: 5.5
 Tested up to: 7.1
-Stable tag: 1.12.19
+Stable tag: 1.12.21
 Requires PHP: 7.2
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -383,22 +383,25 @@ For support, please visit the WS Form LITE [support forum](https://wordpress.org
 
 == Changelog ==
 
+= 1.12.21 - 11/24/2026 =
+* Added: WordPress 7.2 compatibility
+* Added: Improved unpublished form card
+* Added: Improved UI on fields when editing label and moving
+* Added: Change a field to a different field type https://wsform.com/knowledgebase/how-to-change-a-field-type-in-ws-form/
+* Bug Fix: Mask parsing now runs in a single pass so replaced values are not parsed again
+* Bug Fix: Restoring HTTP filters after license checks
+* Bug Fix: Visual Form Builder migration keeps file names and field values as they were stored
+* Bug Fix: Private file downloads when the uploads directory is not a local folder
+* Bug Fix: Google Address placeholder and inside label position
+
+= 1.12.20 - 11/09/2026 =
+* Added: Improved accessibility of the rating field
+* Bug Fix: Code tab on message fields in form settings not accepting input
+* Bug Fix: WordPress Search action uses the current language with Polylang and WPML
+* Bug Fix: File uploads are checked against their contents, and only images and PDF are displayed when a submission file is opened
+
 = 1.12.19 - 11/04/2026 =
 * Added: Improved repeater row number layout in the submission sidebar
 * Added: Strengthened how submitted field values are handled
-
-= 1.12.18 - 11/04/2026 =
-* Bug Fix: DropzoneJS fields containing an existing Media Library file can be submitted again
-* Bug Fix: Database error when loading submission notes
-* Bug Fix: Query string variables in a field default value showing encoded characters
-
-= 1.12.17 - 11/02/2026 =
-* Added: Random Text Detection for mixed-case text and dotted Gmail addresses https://wsform.com/knowledgebase/random-text-detection/
-* Added: Base64 file format in the Webhook action https://wsform.com/knowledgebase/webhook/
-* Added: Support for WS Form variables with double quotes in Create from AI
-* Added: Translations updated throughout
-* Changed: DropzoneJS file fields only accept the file that was uploaded
-* Bug Fix: Submission printing layout and page breaks
-* Bug Fix: Data grid columns shifting when hovering a cell
 
 [View full changelog](https://wsform.com/changelog/?utm_source=wp_plugins&utm_medium=readme)

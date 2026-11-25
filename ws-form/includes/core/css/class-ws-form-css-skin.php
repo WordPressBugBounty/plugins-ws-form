@@ -2175,6 +2175,11 @@ button.wsf-button:disabled {
 	color: transparent !important;
 }
 
+.wsf-label-position-inside input.wsf-field.wsf-inside-placeholder[placeholder]:focus::placeholder,
+.wsf-label-position-inside textarea.wsf-field.wsf-inside-placeholder[placeholder]:focus::placeholder {
+	color: <?php self::e($this->placeholder_color); ?> !important;
+}
+
 .wsf-label-position-inside select.wsf-field + label,
 .wsf-label-position-inside input.wsf-field[placeholder] + label,
 .wsf-label-position-inside textarea.wsf-field[placeholder] + label,

@@ -63,7 +63,7 @@
 						'mask_wrapper'				=>	'<dl class="tabs #class" data-tab id="#id"#attributes>#tabs</dl>',
 						'mask_single'				=>	'<dd class="tab-title#active"#attributes><a href="#href">#label</a></dd>',
 						'active'					=>	' active',
-						'activate_js'				=>	"$('#form .tabs .tab-title:eq(#index) a').click();",
+						'activate_js'				=>	"$('#form .tabs .tab-title').eq(#index).find('a').trigger('click');",
 						'event_js'					=>	'toggled',
 						'event_type_js'				=>	'wrapper',
 						'event_selector_wrapper_js'	=>	'dl[data-tab]',

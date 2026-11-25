@@ -962,7 +962,7 @@
 		// Process pods_field_values as file
 		public static function pods_field_values_file($pods_field_values) {
 
-			if(!is_array($pods_field_values)) { return false; }
+			if(!is_array($pods_field_values) || !class_exists('WS_Form_File_Handler')) { return false; }
 
 			// Check for multiple files
 			if(!isset($pods_field_values[0])) { $pods_field_values = array($pods_field_values); }

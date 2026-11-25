@@ -1537,6 +1537,8 @@
 			// Process attachment IDs
 			if(!is_array($meta_box_field_values)) { $meta_box_field_values = array($meta_box_field_values); }
 
+			if(!class_exists('WS_Form_File_Handler')) { return false; }
+
 			foreach($meta_box_field_values as $attachment_id => $meta_box_field_value_single) {
 
 				// File fields nested within a repeater, only return the attachment ID

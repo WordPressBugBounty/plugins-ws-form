@@ -57,7 +57,7 @@
 
 						'mask_wrapper'		=>	'<ul class="nav nav-tabs #class" role="tablist"#attributes>#tabs</ul>',
 						'mask_single'		=>	'<li role="tab"#attributes><a class="nav-link" data-toggle="tab" href="#href">#label</a></li>',
-						'activate_js'		=>	"$('#form ul.nav-tabs li:eq(#index) a').tab('show');",
+						'activate_js'		=>	"$('#form ul.nav-tabs li').eq(#index).find('a').tab('show');",
 						'event_js'			=>	'shown.bs.tab',
 						'event_type_js'		=>	'tab',
 						'class_disabled'	=>	'disabled'

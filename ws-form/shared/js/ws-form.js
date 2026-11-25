@@ -473,6 +473,11 @@
 		$.WS_Form.settings_form = config.settings_form;
 		$.WS_Form.frameworks = config.frameworks;
 		$.WS_Form.field_types = config.field_types;
+
+		if(typeof config.field_type_transform !== 'undefined') {
+
+			$.WS_Form.field_type_transform = config.field_type_transform;
+		}
 		$.WS_Form.file_types = config.file_types;
 		$.WS_Form.meta_keys = config.meta_keys;
 		$.WS_Form.parse_variables = config.parse_variables;
@@ -1302,7 +1307,7 @@
 				value = value.toString();
 
 				// Get decimal separator
-				var decimal_separator = $.WS_Form.settings_plugin.price_decimal_separator;
+				var decimal_separator = $.WS_Form.settings_plugin.price_decimal_separator || '.';
 
 				// Check if decimal separator is not a period and value contains decimal separator
 				if(
@@ -4772,58 +4777,56 @@
 		}
 	}
 
-	// Mask parse
+	// Mask parse. One pass so text inserted by a token is not parsed again.
 	$.WS_Form.prototype.mask_parse = function(mask, lookups, single_parse) {
 
 		if(typeof mask !== 'string') { return ''; }
 		if(typeof single_parse === 'undefined') { single_parse = false; }
+		if((typeof lookups !== 'object') || (lookups === null)) { return mask; }
+		if(mask.indexOf('#') === -1) { return mask; }
 
-		// Sort variables descending by key
-		var lookups_sorted = [];
+		// Longest key first so #field(10) is not matched as #field(1)
 		var keys = Object.keys(lookups);
 		keys.sort(function(variable_a, variable_b) {
 
+			if(variable_a.length !== variable_b.length) { return variable_b.length - variable_a.length; }
 			if(variable_a === variable_b) { return 0; }
-
-			var variable_a_is_function = (variable_a.indexOf('(') !== -1);
-			var variable_b_is_function = (variable_b.indexOf('(') !== -1);
-
-			if(variable_a_is_function && variable_b_is_function) {
-
-				return variable_a < variable_b ? 1 : -1;
-			}
-
-			if(
-				(!variable_a_is_function && variable_b_is_function) ||
-				(variable_a_is_function && !variable_b_is_function)
-			) {
-
-				return variable_a_is_function < variable_b_is_function ? 1 : -1;
-			}
 
 			return variable_a < variable_b ? 1 : -1;
 		});
-		for(var i = 0; i < keys.length; i++) { lookups_sorted[keys[i]] = lookups[keys[i]]; }
-		lookups = lookups_sorted;
 
-		// Process mask_lookups array
-		for(var key in lookups) {
+		var escaped = [];
 
-			if(!lookups.hasOwnProperty(key)) { continue; }
+		for(var key_index = 0; key_index < keys.length; key_index++) {
+
+			if(keys[key_index] === '') { continue; }
+
+			escaped.push(keys[key_index].replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+		}
+
+		if(escaped.length === 0) { return mask; }
+
+		var pattern = new RegExp('#(?:' + escaped.join('|') + ')', 'g');
+		var used_single = {};
+
+		return mask.replace(pattern, function(match) {
+
+			var key = match.substring(1);
+
+			// First copy only. Later copies stay for the outer variable parse.
+			if(single_parse) {
+
+				if(used_single[key]) { return match; }
+
+				used_single[key] = true;
+			}
 
 			var value = lookups[key];
 
-			if(single_parse) {
+			if((value === null) || (typeof value === 'undefined')) { return ''; }
 
-				mask = mask.replace('#' + key, value);
-
-			} else {
-
-				mask = this.replace_all(mask, '#' + key, value);
-			}
-		}
-
-		return mask;
+			return String(value);
+		});
 	}
 
 	// Get localized language string
@@ -5772,7 +5775,15 @@
 
 			if(label_position_inside) {
 
-				field.meta.placeholder = this.parse_variables_process(field.label, section_repeatable_index, false, field, 'field_label', calc_register).output;
+				// A set placeholder shows on focus. Otherwise the label text is the hidden hook.
+				if(this.get_object_meta_value(field, 'placeholder', '') === '') {
+
+					field.meta.placeholder = this.parse_variables_process(field.label, section_repeatable_index, false, field, 'field_label', calc_register).output;
+
+				} else {
+
+					class_field_array.push('wsf-inside-placeholder');
+				}
 			}
 
 			class_field = class_field_array.join(' ');
@@ -7249,23 +7260,23 @@
 		// Trim input
 		number_input = number_input.trim();
 
+		// Get currency symbol
+		var currency_symbol = ws_form_settings.currency_symbol || '$';
+
 		// If input string contains currency symbol, process currency
-		if(number_input.includes(ws_form_settings.currency_symbol)) {
+		if((currency_symbol !== '') && number_input.includes(currency_symbol)) {
 
 			process_currency = true;
 		}
 
 		// Get decimal separator
-		var decimal_separator = $.WS_Form.settings_plugin.price_decimal_separator;
+		var decimal_separator = $.WS_Form.settings_plugin.price_decimal_separator || '.';
 
 		// Convert from current currency
 		if(process_currency) {
 
 			// Get thousand separator
-			var thousand_separator = $.WS_Form.settings_plugin.price_thousand_separator;
-
-			// Get currency symbol
-			var currency_symbol = ws_form_settings.currency_symbol;
+			var thousand_separator = (typeof $.WS_Form.settings_plugin.price_thousand_separator !== 'undefined') ? $.WS_Form.settings_plugin.price_thousand_separator : ',';
 
 			// Decode HTML characters
 			if(number_input.includes('&')) {
@@ -7524,12 +7535,28 @@
 		return /^\d+\.?\d*$/.test(input);
 	}
 
+	// Constraint validity. Read only fields are barred from constraint validation.
+	$.WS_Form.prototype.constraint_valid = function(obj) {
+
+		var el = obj[0];
+		if(!el || !el.validity) { return false; }
+
+		var read_only = !!el.readOnly;
+		if(read_only) { el.readOnly = false; }
+
+		var valid = el.validity.valid;
+
+		if(read_only) { el.readOnly = true; }
+
+		return valid;
+	}
+
 	// Is invalid? Fixes compatibility with jQuery mobile which breaks .is(':invalid')
 	$.WS_Form.prototype.is_invalid = function(obj) {
 
 		if(!obj[0] || !obj[0].validity) { return true; }
 
-		return !obj[0].validity.valid;
+		return !this.constraint_valid(obj);
 	}
 
 	// Is valid? Fixes compatibility with jQuery mobile which breaks .is(':valid')
@@ -7537,7 +7564,7 @@
 
 		if(!obj[0] || !obj[0].validity) { return false; }
 
-		return obj[0].validity.valid;
+		return this.constraint_valid(obj);
 	}
 
 	// Is not a number

@@ -633,7 +633,7 @@ body.admin_page_ws-form-edit #wsf-sidebars.wsf-sidebars-rail.wsf-sidebars-expand
     margin: 6px auto;
   }
 }
-.wsf-settings.wsf-settings-form li[data-action=wsf-form-upload], .wsf-settings.wsf-settings-form li[data-action-sidebar=toolbox] {
+.wsf-settings.wsf-settings-form li:has([data-action=wsf-form-upload]) {
   margin-left: 0;
   margin-right: 18px;
 }
@@ -665,12 +665,6 @@ body.admin_page_ws-form-edit #wsf-sidebars.wsf-sidebars-rail.wsf-sidebars-expand
   margin-right: 0;
 }
 
-@media only screen and (max-width: 850px) {
-  #wsf-form .wsf-group {
-    margin-left: 48px;
-    margin-right: 0;
-  }
-}
 #wsf-form .wsf-group::before {
   left: auto;
   right: 0;
@@ -775,7 +769,7 @@ body.admin_page_ws-form-edit #wsf-sidebars.wsf-sidebars-rail.wsf-sidebars-expand
   margin-right: 6px;
 }
 
-#wsf-slider label {
+#wsf-slider .wsf-breakpoint {
   margin-left: 0;
   margin-right: -14px;
 }
@@ -796,12 +790,12 @@ body.admin_page_ws-form-edit #wsf-sidebars.wsf-sidebars-rail.wsf-sidebars-expand
   float: left;
 }
 
-.wsf-breakpoint-sizes > div > label.wsf-label svg {
+.wsf-breakpoint-sizes > div > .wsf-label svg {
   margin-left: 6px;
   margin-right: 0;
 }
 
-.wsf-orientation-breakpoint-sizes > div > label.wsf-label svg {
+.wsf-orientation-breakpoint-sizes > div > .wsf-label svg {
   margin-left: 6px;
   margin-right: 0;
 }

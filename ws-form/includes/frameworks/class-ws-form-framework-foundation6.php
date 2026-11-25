@@ -106,7 +106,7 @@
 						'mask_wrapper'				=>	'<ul class="tabs #class" data-tabs id="#id"#attributes>#tabs</ul>',
 						'mask_single'				=>	'<li class="tabs-title#active"#attributes><a href="#href">#label</a></li>',
 						'active'					=>	' is-active',
-						'activate_js'				=>	"$('#form .tabs .tabs-title:eq(#index) a').click();",
+						'activate_js'				=>	"$('#form .tabs .tabs-title').eq(#index).find('a').trigger('click');",
 						'event_js'					=>	'change.zf.tabs',
 						'event_type_js'				=>	'wrapper',
 						'event_selector_wrapper_js'	=>	'ul[data-tabs]',

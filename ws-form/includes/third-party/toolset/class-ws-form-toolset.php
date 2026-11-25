@@ -534,6 +534,8 @@
 		// Process toolset_field_values as file
 		public static function toolset_field_values_file($toolset_field_values) {
 
+			if(!class_exists('WS_Form_File_Handler')) { return false; }
+
 			$return_array = array();
 
 			// Process attachment IDs

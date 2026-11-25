@@ -270,7 +270,7 @@
 
 										// Add selected options
 										var option = $('<option>');
-										option.attr('value', result_child.id).attr('selected', '').html(result_child.text);
+										option.attr('value', result_child.id).prop('selected', true).html(result_child.text);
 										select2_optgroup_obj.append(option);
 									}
 
@@ -278,7 +278,7 @@
 
 									// Add selected option
 									var option = $('<option>');
-									option.attr('value', result.id).attr('selected', '').html(result.text);
+									option.attr('value', result.id).prop('selected', true).html(result.text);
 									select2_obj.append(option);
 								}
 							}
