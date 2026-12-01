@@ -66,13 +66,14 @@ final class WS_Form {
 		require_once WS_FORM_PLUGIN_DIR_PATH . 'includes/class-ws-form-loader.php';
 
 		// The class responsible for defining internationalization functionality of the plugin
-		// The classes responsible for populating WP List Tables
+		// The classes responsible for populating WP List Tables and admin modals
 		if(is_admin()) {
 
 			require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
 			require_once WS_FORM_PLUGIN_DIR_PATH . 'admin/class-ws-form-wp-list-table-form.php';
 			require_once WS_FORM_PLUGIN_DIR_PATH . 'admin/class-ws-form-wp-list-table-submit.php';
 			require_once WS_FORM_PLUGIN_DIR_PATH . 'admin/class-ws-form-wp-list-table-style.php';
+			require_once WS_FORM_PLUGIN_DIR_PATH . 'admin/class-ws-form-modal.php';
 		}
 
 		// The class responsible for defining all actions that occur in the admin area
@@ -131,6 +132,12 @@ final class WS_Form {
 		require_once WS_FORM_PLUGIN_DIR_PATH . 'includes/actions/class-ws-form-action-message.php';
 		require_once WS_FORM_PLUGIN_DIR_PATH . 'includes/actions/class-ws-form-action-redirect.php';
 		require_once WS_FORM_PLUGIN_DIR_PATH . 'includes/actions/class-ws-form-action-email.php';
+
+		// Diagnostics
+		if(WS_Form_Common::diagnostics_enabled()) {
+
+			require_once WS_FORM_PLUGIN_DIR_PATH . 'includes/diagnostics/class-ws-form-diagnostic.php';
+		}
 
 		// Data Sources
 		require_once WS_FORM_PLUGIN_DIR_PATH . 'includes/core/class-ws-form-data-source.php';

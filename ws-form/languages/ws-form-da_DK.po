@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: WS Form\n"
 "Report-Msgid-Bugs-To: https://wsform.com/support\n"
 "POT-Creation-Date: 2026-10-13T03:43:56+00:00\n"
-"PO-Revision-Date: 2026-11-19T22:45:00-05:00\n"
+"PO-Revision-Date: 2026-11-27T00:58:00-05:00\n"
 "Last-Translator: WS Form\n"
 "Language-Team: WS Form\n"
 "Language: da_DK\n"
@@ -26159,3 +26159,368 @@ msgstr "Udgiv formular"
 #: includes/config/class-ws-form-config-admin.php:1058
 msgid "Click or drag a field"
 msgstr "Klik eller træk et felt"
+
+msgid "Invalid diagnostic fix."
+msgstr "Ugyldig diagnostisk rettelse."
+
+msgid "Add Show Message"
+msgstr "Tilføj Vis meddelelse"
+
+msgid "Edit Send Email"
+msgstr "Rediger Send e-mail"
+
+msgid "This form has no section to add the field to."
+msgstr "Denne formular har ingen sektion, som feltet kan tilføjes til."
+
+msgid "The field could not be added."
+msgstr "Feltet kunne ikke tilføjes."
+
+msgid "This form has no actions to update."
+msgstr "Denne formular har ingen handlinger, der kan opdateres."
+
+msgid "The Show Message action could not be added."
+msgstr "Handlingen Vis meddelelse kunne ikke tilføjes."
+
+msgid "Honeypot is enabled."
+msgstr "Honeypot er aktiveret."
+
+msgid "Honeypot is not enabled."
+msgstr "Honeypot er ikke aktiveret."
+
+msgid "Enable Honeypot"
+msgstr "Aktiver Honeypot"
+
+msgid "Random Text Detection is enabled."
+msgstr "Registrering af tilfældig tekst er aktiveret."
+
+msgid "Random Text Detection is not enabled."
+msgstr "Registrering af tilfældig tekst er ikke aktiveret."
+
+msgid "Enable Random Text Detection"
+msgstr "Aktiver registrering af tilfældig tekst"
+
+msgid "Captcha"
+msgstr "Captcha"
+
+msgid "No captcha field was found."
+msgstr "Der blev ikke fundet et captcha-felt."
+
+msgid "A captcha field is missing a secret key."
+msgstr "Et captcha-felt mangler en hemmelig nøgle."
+
+msgid "A captcha field is configured."
+msgstr "Et captcha-felt er konfigureret."
+
+msgid "Email checks require a valid WS Form PRO license."
+msgstr "E-mailkontroller kræver en gyldig WS Form PRO-licens."
+
+msgid "No Send Email actions."
+msgstr "Ingen handlinger af typen Send e-mail."
+
+msgid "Skipped because the Send Email action is not configured."
+msgstr "Sprunget over, fordi handlingen Send e-mail ikke er konfigureret."
+
+msgid "From"
+msgstr "Fra"
+
+msgid "The Send Email action is configured."
+msgstr "Handlingen Send e-mail er konfigureret."
+
+#. translators: %s: Comma-separated list of email settings
+msgid "Check the Send Email settings: %s."
+msgstr "Kontrollér indstillingerne for Send e-mail: %s."
+
+#. translators: %s: Email domain
+msgid "%s is a consumer email domain. Use an address on your own domain."
+msgstr "%s er et forbruger-e-maildomæne. Brug en adresse på dit eget domæne."
+
+msgid "DNS lookups are not available on this server."
+msgstr "DNS-opslag er ikke tilgængelige på denne server."
+
+msgid "The DNS lookup could not be completed."
+msgstr "DNS-opslaget kunne ikke gennemføres."
+
+#. translators: %s: Comma-separated DNS record names
+msgid "Missing DNS records: %s."
+msgstr "Manglende DNS-poster: %s."
+
+msgid "MX, SPF, and DMARC records were found. An SPF record does not prove this server may send."
+msgstr "MX-, SPF- og DMARC-poster blev fundet. En SPF-post beviser ikke, at denne server må sende."
+
+msgid "The delivery test was not sent because the From address uses a consumer email domain."
+msgstr "Leveringstesten blev ikke sendt, fordi afsenderadressen bruger et forbruger-e-maildomæne."
+
+
+msgid "The email delivery test limit has been reached for today."
+msgstr "Grænsen for test af e-maillevering er nået for i dag."
+
+#. translators: %s: Delivery test token
+msgid "WS Form delivery test %s"
+msgstr "WS Form-leveringstest %s"
+
+msgid "WordPress could not send the test email."
+msgstr "WordPress kunne ikke sende testmailen."
+
+msgid "The test email was not received."
+msgstr "Testmailen blev ikke modtaget."
+
+msgid "The test email was received and DKIM verified."
+msgstr "Testmailen blev modtaget, og DKIM blev bekræftet."
+
+msgid "The test email was received, but DKIM did not verify."
+msgstr "Testmailen blev modtaget, men DKIM blev ikke bekræftet."
+
+msgid "Submit Button"
+msgstr "Indsend-knap"
+
+msgid "A submit button is on the form."
+msgstr "Der er en indsend-knap på formularen."
+
+msgid "This form has no section to add a submit button to."
+msgstr "Denne formular har ingen sektion, som en indsend-knap kan tilføjes til."
+
+msgid "No submit button was found."
+msgstr "Der blev ikke fundet en indsend-knap."
+
+msgid "Add Submit Button"
+msgstr "Tilføj indsend-knap"
+
+msgid "Submit Action"
+msgstr "Handling ved indsendelse"
+
+msgid "A Show Message or Redirect action is enabled."
+msgstr "En handling af typen Vis meddelelse eller Omdiriger er aktiveret."
+
+msgid "No Show Message or Redirect action is enabled."
+msgstr "Der er ikke aktiveret en handling af typen Vis meddelelse eller Omdiriger."
+
+msgid "Diagnostics"
+msgstr "Diagnosticering"
+
+msgid "Running checks..."
+msgstr "Kører kontroller..."
+
+msgid "Checks finished."
+msgstr "Kontroller afsluttet."
+
+msgid "Test Again"
+msgstr "Test igen"
+
+msgid "Add-ons"
+msgstr "Tilføjelser"
+
+msgid "Check From address DNS and email delivery with WS Form PRO."
+msgstr "Kontrollér DNS for afsenderadressen og e-maillevering med WS Form PRO."
+
+msgid "Form diagnostics"
+msgstr "Formulardiagnosticering"
+
+msgid "Runs the diagnostics for a form and returns the results as JSON. It may send one test email per Send Email action. A cached delivery result is reused for 12 hours."
+msgstr "Kører diagnosticeringen for en formular og returnerer resultaterne som JSON. Den kan sende én testmail pr. handling af typen Send e-mail. Et gemt leveringsresultat genbruges i 12 timer."
+
+#. translators: %s: Error message
+msgid "Error running form diagnostics: %s"
+msgstr "Fejl under kørslen af formulardiagnosticering: %s"
+
+msgid "Running..."
+msgstr "Kører..."
+
+msgid "Waiting"
+msgstr "Venter"
+
+msgid "Checking..."
+msgstr "Kontrollerer..."
+
+msgid "Passed"
+msgstr "Bestået"
+
+msgid "Unavailable"
+msgstr "Ikke tilgængelig"
+
+#. translators: %s: Passed, failed, and warning counts
+msgid "Checks finished: %s"
+msgstr "Kontroller afsluttet: %s"
+
+#. translators: %s: Number of checks
+msgid "%s passed"
+msgstr "%s bestået"
+
+#. translators: %s: Number of checks
+msgid "%s recommended"
+msgstr "%s anbefalet"
+
+#. translators: %s: Number of checks
+msgid "%s error"
+msgstr "%s fejl"
+
+#. translators: %s: Number of checks
+msgid "%s errors"
+msgstr "%s fejl"
+
+#. translators: %s: Number of checks
+msgid "%s warning"
+msgstr "%s advarsel"
+
+#. translators: %s: Number of checks
+msgid "%s warnings"
+msgstr "%s advarsler"
+
+msgid "The delivery service could not be reached."
+msgstr "Leveringstjenesten kunne ikke nås."
+
+#. translators: %s: Connection error returned by WordPress
+msgid "The delivery service could not be reached. %s"
+msgstr "Leveringstjenesten kunne ikke nås. %s"
+
+msgid "The delivery service rejected the request."
+msgstr "Leveringstjenesten afviste anmodningen."
+
+msgid "The delivery service rejected the site URL or From address."
+msgstr "Leveringstjenesten afviste webstedets URL eller afsenderadressen."
+
+msgid "The delivery service is temporarily unavailable."
+msgstr "Leveringstjenesten er midlertidigt ikke tilgængelig."
+
+msgid "The delivery service could not find this test."
+msgstr "Leveringstjenesten kunne ikke finde denne test."
+
+msgid "The delivery service returned an unexpected response."
+msgstr "Leveringstjenesten returnerede et uventet svar."
+
+msgid "The delivery service did not return a test."
+msgstr "Leveringstjenesten returnerede ikke en test."
+
+msgid "Configured"
+msgstr "Konfigureret"
+
+msgid "Not found"
+msgstr "Ikke fundet"
+
+msgid "Verified"
+msgstr "Verificeret"
+
+msgid "Not verified"
+msgstr "Ikke verificeret"
+
+msgid "Sent"
+msgstr "Sendt"
+
+msgid "Delivery"
+msgstr "Levering"
+
+msgid "Received"
+msgstr "Modtaget"
+
+msgid "Not received"
+msgstr "Ikke modtaget"
+
+msgid "Received From"
+msgstr "Modtaget fra"
+
+msgid "Rewritten by mailer"
+msgstr "Omskrevet af mailtjeneste"
+
+msgid "Soft fail"
+msgstr "Soft fail"
+
+msgid "Not signed"
+msgstr "Ikke signeret"
+
+msgid "DNS key not found"
+msgstr "DNS-nøgle ikke fundet"
+
+msgid "Key revoked"
+msgstr "Nøgle tilbagekaldt"
+
+msgid "Invalid DNS key"
+msgstr "Ugyldig DNS-nøgle"
+
+msgid "Body modified in transit"
+msgstr "Indhold ændret undervejs"
+
+msgid "Signature expired"
+msgstr "Signatur udløbet"
+
+msgid "Unsupported algorithm"
+msgstr "Ikke-understøttet algoritme"
+
+msgid "DKIM Alignment"
+msgstr "DKIM-justering"
+
+msgid "Aligned"
+msgstr "Justeret"
+
+msgid "Not aligned"
+msgstr "Ikke justeret"
+
+msgid "policy"
+msgstr "politik"
+
+msgid "The test email was received, but it was not signed with DKIM."
+msgstr "Test-e-mailen blev modtaget, men den var ikke signeret med DKIM."
+
+msgid "The test email was received, but the DKIM domain does not align with the From address."
+msgstr "Test-e-mailen blev modtaget, men DKIM-domænet stemmer ikke overens med From-adressen."
+
+msgid "The test email was received, but DMARC failed."
+msgstr "Test-e-mailen blev modtaget, men DMARC fejlede."
+
+#. translators: %s: Rewritten From email address
+msgid "The test email was received, but the mailer changed the From address to %s."
+msgstr "Test-e-mailen blev modtaget, men mailtjenesten ændrede From-adressen til %s."
+
+msgid "The test email was received and DKIM verified, but SPF did not pass."
+msgstr "Test-e-mailen blev modtaget og DKIM-verificeret, men SPF bestod ikke."
+
+msgid "The test email was received and SPF, DKIM, and DMARC passed."
+msgstr "Test-e-mailen blev modtaget, og SPF, DKIM og DMARC bestod."
+
+msgid "A captcha field is missing a site key."
+msgstr "Et captcha-felt mangler en site-nøgle."
+
+#: includes/diagnostics/class-ws-form-diagnostic-submit.php:91
+msgid "A checkout button is on the form."
+msgstr "Der er en betalingsknap på formularen."
+
+#: includes/diagnostics/class-ws-form-diagnostic-submit.php:108
+msgid "A checkout button on this form requires an active and configured add-on."
+msgstr "En betalingsknap på denne formular kræver et aktivt og konfigureret tilføjelsesprogram."
+
+#. translators: %s: Action label
+#: includes/diagnostics/class-ws-form-diagnostic-email.php:18
+msgid "Action: %s"
+msgstr "Handling: %s"
+
+#: includes/diagnostics/class-ws-form-diagnostic-email.php:76
+msgid "From Address DNS"
+msgstr "DNS for afsenderadresse"
+
+#: includes/diagnostics/class-ws-form-diagnostic-email.php:77
+msgid "Email Delivery"
+msgstr "E-maillevering"
+
+#. translators: %s: Group label, %s: Check name
+#: includes/config/class-ws-form-config-admin.php:1070
+msgid "Checking %s - %s..."
+msgstr "Kontrollerer %s - %s..."
+
+#: includes/diagnostics/class-ws-form-diagnostic-email.php:345
+#: includes/diagnostics/class-ws-form-diagnostic-submit-action.php:58
+msgid "Content found"
+msgstr "Indhold fundet"
+
+#: includes/diagnostics/class-ws-form-diagnostic-submit-action.php:129
+msgid "The submit action is missing required settings."
+msgstr "Indsend-handlingen mangler påkrævede indstillinger."
+
+#: includes/diagnostics/class-ws-form-diagnostic-email.php:75
+msgid "Configuration"
+msgstr "Konfiguration"
+
+#: includes/diagnostics/class-ws-form-diagnostic-submit-action.php:236
+msgid "Edit Redirect"
+msgstr "Rediger Omdiriger"
+
+#: includes/diagnostics/class-ws-form-diagnostic-submit-action.php:236
+msgid "Edit Show Message"
+msgstr "Rediger Vis meddelelse"

@@ -138,6 +138,13 @@
 <?php
 	}
 
+	// Diagnostics
+	if(WS_Form_Common::diagnostics_enabled() && WS_Form_Common::can_user('read_form')) {
+?>
+<a data-action="wsf-diagnostics" class="button" href="#" role="button" aria-haspopup="dialog" aria-controls="wsf-diagnostics-modal" title="<?php esc_attr_e('Diagnostics', 'ws-form'); ?>"><span aria-hidden="true"><?php WS_Form_Common::render_icon_16_svg('clipboard'); ?></span> <span class="wsf-admin-header-action-label"><?php esc_html_e('Diagnostics', 'ws-form'); ?></span></a>
+<?php
+	}
+
 	// Hook for additional buttons
 	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- All hooks prefixed with wsf_
 	do_action('wsf_form_edit_nav_left', $ws_form_form_id);
@@ -239,64 +246,95 @@
 <!-- /Sidebars -->
 
 <!-- Variable Helper -->
-<div id="wsf-variable-helper-modal" class="wsf-modal">
+<?php
 
-<div id="wsf-variable-helper">
+	WS_Form_Modal::render(array(
 
-<!-- Variable Helper - Header -->
-<div id="wsf-variable-helper-header">
-
-<div class="wsf-modal-title"><?php
-
-	WS_Form_Common::echo_get_admin_icon('#002e5f', false);	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-
-?><h2><?php
-
-	WS_Form_Common::echo_esc_html(__('Variables', 'ws-form'));	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-
-?></h2></div>
-
-<div class="wsf-modal-close" data-action="wsf-close" title="<?php esc_attr_e('Close', 'ws-form'); ?>"><?php WS_Form_Common::render_icon_16_svg('delete'); ?></div>
-
-</div>
-<!-- /Variable Helper - Header -->
-
-<!-- Variable Helper - Content -->
-<div class="wsf-modal-content">
-
+		'id'		=> 'wsf-variable-helper-modal',
+		'title'		=> __('Variables', 'ws-form'),
+		'backdrop'	=> false,
+		'dialog'	=> false,
+		'draggable'	=> true,
+		'content'	=> function() {
+?>
 <!-- Variable Helper - Search -->
 <div id="wsf-variable-helper-search">
 
-<input id="wsf-variable-helper-search-input" class="wsf-field" type="search" placeholder="<?php
-
-	WS_Form_Common::echo_esc_html(__('Variable search...', 'ws-form'));	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-
-?>" />
+<input id="wsf-variable-helper-search-input" class="wsf-field" type="search" placeholder="<?php esc_attr_e('Variable search...', 'ws-form'); ?>" />
 
 </div>
 <!-- Variable Helper - /Search -->
 
 <!-- Variable Helper - Search - No Results -->
 <div id="wsf-variable-helper-search-no-results">
-	
-<p><?php
 
-	WS_Form_Common::echo_esc_html(__('No results', 'ws-form'));	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+<p><?php esc_html_e('No results', 'ws-form'); ?></p>
 
-?>
 </div>
 <!-- /Variable Helper - /Search - No Results -->
 
 <!-- Variable Helper - Tabs -->
 <div id="wsf-variable-helper-variables"></div>
 <!-- /Variable Helper - /Tabs -->
+<?php
+		}
+	));
 
-</div>
-<!-- /Variable Helper - Content -->
+	if(WS_Form_Common::diagnostics_enabled()) {
 
-</div>
+	WS_Form_Modal::render(array(
 
-</div>
+		'id'			=> 'wsf-diagnostics-modal',
+		'title'			=> __('Diagnostics', 'ws-form'),
+		'attributes'	=> array(
+
+			'data-can-edit'	=> WS_Form_Common::can_user('edit_form') ? '1' : '0'
+		),
+		'content'		=> function() use ($ws_form_form_id) {
+?>
+<div id="wsf-diagnostics-progress" class="wsf-diagnostics-track" role="progressbar" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-labelledby="wsf-diagnostics-status"><div id="wsf-diagnostics-progress-bar"></div></div>
+<div class="wsf-diagnostics-meta"><span id="wsf-diagnostics-status"></span><span id="wsf-diagnostics-count" aria-hidden="true"></span></div>
+<div id="wsf-diagnostics-live" class="screen-reader-text" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="wsf-diagnostics-results"><?php WS_Form_Diagnostic::echo_framework($ws_form_form_id); ?></div>
+<?php
+		},
+		'buttons'		=> array(
+
+			'cancel'	=> array(
+
+				array(
+
+					'label'	=> __('Close', 'ws-form')
+				),
+				array(
+
+					'label'			=> __('Copy Report', 'ws-form'),
+					'action'		=> 'wsf-diagnostics-copy',
+					'disabled'		=> true,
+					'attributes'	=> array(
+
+						'data-label-copy'	=> __('Copy Report', 'ws-form'),
+						'data-label-copied'	=> __('Copied!', 'ws-form')
+					)
+				),
+				array(
+
+					'label'		=> __('Download Report', 'ws-form'),
+					'action'	=> 'wsf-diagnostics-download',
+					'disabled'	=> true
+				)
+			),
+			'primary'	=> array(
+
+				'label'		=> __('Test Again', 'ws-form'),
+				'action'	=> 'wsf-diagnostics-again',
+				'disabled'	=> true
+			)
+		)
+	));
+
+	}
+?>
 <!-- /Variable Helper -->
 
 <script>

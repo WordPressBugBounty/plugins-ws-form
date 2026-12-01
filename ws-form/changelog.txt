@@ -2,6 +2,11 @@
 
 Some changes only applicable to WS Form PRO.
 
+= 1.12.22 - 11/30/2026 =
+* Added: Improved security of post variables when loading the config
+* Bug Fix: Date/time field type and left/right label column widths
+* Bug Fix: Select, checkbox, and radio values that do not match a field option are escaped in HTML emails and messages
+
 = 1.12.21 - 11/24/2026 =
 * Added: WordPress 7.2 compatibility
 * Added: Improved unpublished form card

@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: WS Form\n"
 "Report-Msgid-Bugs-To: https://wsform.com/support\n"
 "POT-Creation-Date: 2026-10-13T03:43:56+00:00\n"
-"PO-Revision-Date: 2026-11-19T22:45:00-05:00\n"
+"PO-Revision-Date: 2026-11-30T14:30:00-05:00\n"
 "Last-Translator: WS Form\n"
 "Language-Team: WS Form\n"
 "Language: nl_NL\n"
@@ -27137,3 +27137,368 @@ msgstr "Formulier publiceren"
 #: includes/config/class-ws-form-config-admin.php:1058
 msgid "Click or drag a field"
 msgstr "Klik of sleep een veld"
+
+msgid "Invalid diagnostic fix."
+msgstr "Ongeldige diagnostische correctie."
+
+msgid "Add Show Message"
+msgstr "Bericht weergeven toevoegen"
+
+msgid "Edit Send Email"
+msgstr "Verstuur E-mail bewerken"
+
+msgid "This form has no section to add the field to."
+msgstr "Dit formulier heeft geen sectie om het veld aan toe te voegen."
+
+msgid "The field could not be added."
+msgstr "Het veld kon niet worden toegevoegd."
+
+msgid "This form has no actions to update."
+msgstr "Dit formulier heeft geen acties om bij te werken."
+
+msgid "The Show Message action could not be added."
+msgstr "De actie Bericht weergeven kon niet worden toegevoegd."
+
+msgid "Honeypot is enabled."
+msgstr "Honeypot is ingeschakeld."
+
+msgid "Honeypot is not enabled."
+msgstr "Honeypot is niet ingeschakeld."
+
+msgid "Enable Honeypot"
+msgstr "Honeypot inschakelen"
+
+msgid "Random Text Detection is enabled."
+msgstr "Detectie van willekeurige tekst is ingeschakeld."
+
+msgid "Random Text Detection is not enabled."
+msgstr "Detectie van willekeurige tekst is niet ingeschakeld."
+
+msgid "Enable Random Text Detection"
+msgstr "Detectie van willekeurige tekst inschakelen"
+
+msgid "Captcha"
+msgstr "Captcha"
+
+msgid "No captcha field was found."
+msgstr "Er is geen captcha-veld gevonden."
+
+msgid "A captcha field is missing a secret key."
+msgstr "Bij een captcha-veld ontbreekt een geheime sleutel."
+
+msgid "A captcha field is configured."
+msgstr "Er is een captcha-veld ingesteld."
+
+msgid "Email checks require a valid WS Form PRO license."
+msgstr "E-mailcontroles vereisen een geldige WS Form PRO-licentie."
+
+msgid "No Send Email actions."
+msgstr "Geen acties Verstuur E-mail."
+
+msgid "Skipped because the Send Email action is not configured."
+msgstr "Overgeslagen omdat de actie Verstuur E-mail niet is ingesteld."
+
+msgid "From"
+msgstr "Van"
+
+msgid "The Send Email action is configured."
+msgstr "De actie Verstuur E-mail is ingesteld."
+
+#. translators: %s: Comma-separated list of email settings
+msgid "Check the Send Email settings: %s."
+msgstr "Controleer de instellingen van Verstuur E-mail: %s."
+
+#. translators: %s: Email domain
+msgid "%s is a consumer email domain. Use an address on your own domain."
+msgstr "%s is een consumenten-e-maildomein. Gebruik een adres op uw eigen domein."
+
+msgid "DNS lookups are not available on this server."
+msgstr "DNS-zoekopdrachten zijn niet beschikbaar op deze server."
+
+msgid "The DNS lookup could not be completed."
+msgstr "De DNS-zoekopdracht kon niet worden voltooid."
+
+#. translators: %s: Comma-separated DNS record names
+msgid "Missing DNS records: %s."
+msgstr "Ontbrekende DNS-records: %s."
+
+msgid "MX, SPF, and DMARC records were found. An SPF record does not prove this server may send."
+msgstr "MX-, SPF- en DMARC-records zijn gevonden. Een SPF-record bewijst niet dat deze server mag verzenden."
+
+msgid "The delivery test was not sent because the From address uses a consumer email domain."
+msgstr "De bezorgtest is niet verzonden omdat het afzenderadres een consumenten-e-maildomein gebruikt."
+
+
+msgid "The email delivery test limit has been reached for today."
+msgstr "De limiet voor de e-mailbezorgtest is voor vandaag bereikt."
+
+#. translators: %s: Delivery test token
+msgid "WS Form delivery test %s"
+msgstr "WS Form bezorgtest %s"
+
+msgid "WordPress could not send the test email."
+msgstr "WordPress kon de testmail niet verzenden."
+
+msgid "The test email was not received."
+msgstr "De testmail is niet ontvangen."
+
+msgid "The test email was received and DKIM verified."
+msgstr "De testmail is ontvangen en DKIM is geverifieerd."
+
+msgid "The test email was received, but DKIM did not verify."
+msgstr "De testmail is ontvangen, maar DKIM is niet geverifieerd."
+
+msgid "Submit Button"
+msgstr "Verzendknop"
+
+msgid "A submit button is on the form."
+msgstr "Er staat een verzendknop op het formulier."
+
+msgid "This form has no section to add a submit button to."
+msgstr "Dit formulier heeft geen sectie om een verzendknop aan toe te voegen."
+
+msgid "No submit button was found."
+msgstr "Er is geen verzendknop gevonden."
+
+msgid "Add Submit Button"
+msgstr "Verzendknop toevoegen"
+
+msgid "Submit Action"
+msgstr "Actie na verzenden"
+
+msgid "A Show Message or Redirect action is enabled."
+msgstr "Een actie Bericht weergeven of Doorsturen is ingeschakeld."
+
+msgid "No Show Message or Redirect action is enabled."
+msgstr "Er is geen actie Bericht weergeven of Doorsturen ingeschakeld."
+
+msgid "Diagnostics"
+msgstr "Diagnostiek"
+
+msgid "Running checks..."
+msgstr "Controles worden uitgevoerd..."
+
+msgid "Checks finished."
+msgstr "Controles afgerond."
+
+msgid "Test Again"
+msgstr "Opnieuw testen"
+
+msgid "Add-ons"
+msgstr "Add-ons"
+
+msgid "Check From address DNS and email delivery with WS Form PRO."
+msgstr "Controleer de DNS van het afzenderadres en de e-mailbezorging met WS Form PRO."
+
+msgid "Form diagnostics"
+msgstr "Formulardiagnostiek"
+
+msgid "Runs the diagnostics for a form and returns the results as JSON. It may send one test email per Send Email action. A cached delivery result is reused for 12 hours."
+msgstr "Voert de diagnostiek voor een formulier uit en geeft de resultaten als JSON terug. Er kan één testmail per actie Verstuur E-mail worden verzonden. Een opgeslagen bezorgresultaat wordt 12 uur opnieuw gebruikt."
+
+#. translators: %s: Error message
+msgid "Error running form diagnostics: %s"
+msgstr "Fout bij het uitvoeren van de formulardiagnostiek: %s"
+
+msgid "Running..."
+msgstr "Bezig..."
+
+msgid "Waiting"
+msgstr "Wachten"
+
+msgid "Checking..."
+msgstr "Controleren..."
+
+msgid "Passed"
+msgstr "Geslaagd"
+
+msgid "Unavailable"
+msgstr "Niet beschikbaar"
+
+#. translators: %s: Passed, failed, and warning counts
+msgid "Checks finished: %s"
+msgstr "Controles voltooid: %s"
+
+#. translators: %s: Number of checks
+msgid "%s passed"
+msgstr "%s geslaagd"
+
+#. translators: %s: Number of checks
+msgid "%s recommended"
+msgstr "%s aanbevolen"
+
+#. translators: %s: Number of checks
+msgid "%s error"
+msgstr "%s fout"
+
+#. translators: %s: Number of checks
+msgid "%s errors"
+msgstr "%s fouten"
+
+#. translators: %s: Number of checks
+msgid "%s warning"
+msgstr "%s waarschuwing"
+
+#. translators: %s: Number of checks
+msgid "%s warnings"
+msgstr "%s waarschuwingen"
+
+msgid "The delivery service could not be reached."
+msgstr "De bezorgdienst kon niet worden bereikt."
+
+#. translators: %s: Connection error returned by WordPress
+msgid "The delivery service could not be reached. %s"
+msgstr "De bezorgdienst kon niet worden bereikt. %s"
+
+msgid "The delivery service rejected the request."
+msgstr "De bezorgdienst heeft het verzoek geweigerd."
+
+msgid "The delivery service rejected the site URL or From address."
+msgstr "De bezorgdienst heeft de site-URL of het afzenderadres geweigerd."
+
+msgid "The delivery service is temporarily unavailable."
+msgstr "De bezorgdienst is tijdelijk niet beschikbaar."
+
+msgid "The delivery service could not find this test."
+msgstr "De bezorgdienst kon deze test niet vinden."
+
+msgid "The delivery service returned an unexpected response."
+msgstr "De bezorgdienst gaf een onverwacht antwoord."
+
+msgid "The delivery service did not return a test."
+msgstr "De bezorgdienst gaf geen test terug."
+
+msgid "Configured"
+msgstr "Geconfigureerd"
+
+msgid "Not found"
+msgstr "Niet gevonden"
+
+msgid "Verified"
+msgstr "Geverifieerd"
+
+msgid "Not verified"
+msgstr "Niet geverifieerd"
+
+msgid "Sent"
+msgstr "Verzonden"
+
+msgid "Delivery"
+msgstr "Aflevering"
+
+msgid "Received"
+msgstr "Ontvangen"
+
+msgid "Not received"
+msgstr "Niet ontvangen"
+
+msgid "Received From"
+msgstr "Ontvangen van"
+
+msgid "Rewritten by mailer"
+msgstr "Herschreven door mailservice"
+
+msgid "Soft fail"
+msgstr "Softfail"
+
+msgid "Not signed"
+msgstr "Niet ondertekend"
+
+msgid "DNS key not found"
+msgstr "DNS-sleutel niet gevonden"
+
+msgid "Key revoked"
+msgstr "Sleutel ingetrokken"
+
+msgid "Invalid DNS key"
+msgstr "Ongeldige DNS-sleutel"
+
+msgid "Body modified in transit"
+msgstr "Berichtinhoud gewijzigd tijdens verzending"
+
+msgid "Signature expired"
+msgstr "Handtekening verlopen"
+
+msgid "Unsupported algorithm"
+msgstr "Niet-ondersteund algoritme"
+
+msgid "DKIM Alignment"
+msgstr "DKIM-uitlijning"
+
+msgid "Aligned"
+msgstr "Uitgelijnd"
+
+msgid "Not aligned"
+msgstr "Niet uitgelijnd"
+
+msgid "policy"
+msgstr "beleid"
+
+msgid "The test email was received, but it was not signed with DKIM."
+msgstr "De test-e-mail is ontvangen, maar was niet ondertekend met DKIM."
+
+msgid "The test email was received, but the DKIM domain does not align with the From address."
+msgstr "De test-e-mail is ontvangen, maar het DKIM-domein komt niet overeen met het From-adres."
+
+msgid "The test email was received, but DMARC failed."
+msgstr "De test-e-mail is ontvangen, maar DMARC is mislukt."
+
+#. translators: %s: Rewritten From email address
+msgid "The test email was received, but the mailer changed the From address to %s."
+msgstr "De test-e-mail is ontvangen, maar de mailservice heeft het From-adres gewijzigd in %s."
+
+msgid "The test email was received and DKIM verified, but SPF did not pass."
+msgstr "De test-e-mail is ontvangen en DKIM is geverifieerd, maar SPF is niet geslaagd."
+
+msgid "The test email was received and SPF, DKIM, and DMARC passed."
+msgstr "De test-e-mail is ontvangen en SPF, DKIM en DMARC zijn geslaagd."
+
+msgid "A captcha field is missing a site key."
+msgstr "Een captcha-veld mist een sitesleutel."
+
+#: includes/diagnostics/class-ws-form-diagnostic-submit.php:91
+msgid "A checkout button is on the form."
+msgstr "Er staat een afrekenknop op het formulier."
+
+#: includes/diagnostics/class-ws-form-diagnostic-submit.php:108
+msgid "A checkout button on this form requires an active and configured add-on."
+msgstr "Een afrekenknop op dit formulier vereist een actieve en geconfigureerde add-on."
+
+#. translators: %s: Action label
+#: includes/diagnostics/class-ws-form-diagnostic-email.php:18
+msgid "Action: %s"
+msgstr "Actie: %s"
+
+#: includes/diagnostics/class-ws-form-diagnostic-email.php:76
+msgid "From Address DNS"
+msgstr "DNS van het afzenderadres"
+
+#: includes/diagnostics/class-ws-form-diagnostic-email.php:77
+msgid "Email Delivery"
+msgstr "E-mailbezorging"
+
+#: includes/diagnostics/class-ws-form-diagnostic-email.php:345
+#: includes/diagnostics/class-ws-form-diagnostic-submit-action.php:58
+msgid "Content found"
+msgstr "Inhoud gevonden"
+
+#: includes/diagnostics/class-ws-form-diagnostic-submit-action.php:129
+msgid "The submit action is missing required settings."
+msgstr "Bij de verzendactie ontbreken vereiste instellingen."
+
+#: includes/diagnostics/class-ws-form-diagnostic-email.php:75
+msgid "Configuration"
+msgstr "Configuratie"
+
+#: includes/diagnostics/class-ws-form-diagnostic-submit-action.php:236
+msgid "Edit Redirect"
+msgstr "Doorsturen bewerken"
+
+#: includes/diagnostics/class-ws-form-diagnostic-submit-action.php:236
+msgid "Edit Show Message"
+msgstr "Bericht weergeven bewerken"
+
+#. translators: %1$s: Group label, %2$s: Check name
+#: includes/config/class-ws-form-config-admin.php:1070
+msgid "Checking %1$s - %2$s..."
+msgstr "%1$s - %2$s controleren..."

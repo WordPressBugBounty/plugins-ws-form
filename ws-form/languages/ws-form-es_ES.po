@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: WS Form\n"
 "Report-Msgid-Bugs-To: https://wsform.com/support\n"
 "POT-Creation-Date: 2026-10-13T03:43:56+00:00\n"
-"PO-Revision-Date: 2026-11-19T22:45:00-05:00\n"
+"PO-Revision-Date: 2026-11-27T00:58:00-05:00\n"
 "Last-Translator: WS Form\n"
 "Language-Team: WS Form\n"
 "Language: es_ES\n"
@@ -26461,3 +26461,368 @@ msgstr "Publicar formulario"
 #: includes/config/class-ws-form-config-admin.php:1058
 msgid "Click or drag a field"
 msgstr "Haz clic o arrastra un campo"
+
+msgid "Invalid diagnostic fix."
+msgstr "Corrección de diagnóstico no válida."
+
+msgid "Add Show Message"
+msgstr "Añadir Mostrar Mensaje"
+
+msgid "Edit Send Email"
+msgstr "Editar Enviar correo electrónico"
+
+msgid "This form has no section to add the field to."
+msgstr "Este formulario no tiene una sección a la que añadir el campo."
+
+msgid "The field could not be added."
+msgstr "No se ha podido añadir el campo."
+
+msgid "This form has no actions to update."
+msgstr "Este formulario no tiene acciones que actualizar."
+
+msgid "The Show Message action could not be added."
+msgstr "No se ha podido añadir la acción Mostrar Mensaje."
+
+msgid "Honeypot is enabled."
+msgstr "Honeypot está habilitado."
+
+msgid "Honeypot is not enabled."
+msgstr "Honeypot no está habilitado."
+
+msgid "Enable Honeypot"
+msgstr "Habilitar Honeypot"
+
+msgid "Random Text Detection is enabled."
+msgstr "La detección de texto aleatorio está habilitada."
+
+msgid "Random Text Detection is not enabled."
+msgstr "La detección de texto aleatorio no está habilitada."
+
+msgid "Enable Random Text Detection"
+msgstr "Habilitar detección de texto aleatorio"
+
+msgid "Captcha"
+msgstr "Captcha"
+
+msgid "No captcha field was found."
+msgstr "No se ha encontrado ningún campo de captcha."
+
+msgid "A captcha field is missing a secret key."
+msgstr "A un campo de captcha le falta una clave secreta."
+
+msgid "A captcha field is configured."
+msgstr "Hay un campo de captcha configurado."
+
+msgid "Email checks require a valid WS Form PRO license."
+msgstr "Las comprobaciones de correo requieren una licencia válida de WS Form PRO."
+
+msgid "No Send Email actions."
+msgstr "No hay acciones Enviar correo electrónico."
+
+msgid "Skipped because the Send Email action is not configured."
+msgstr "Omitido porque la acción Enviar correo electrónico no está configurada."
+
+msgid "From"
+msgstr "De"
+
+msgid "The Send Email action is configured."
+msgstr "La acción Enviar correo electrónico está configurada."
+
+#. translators: %s: Comma-separated list of email settings
+msgid "Check the Send Email settings: %s."
+msgstr "Revise los ajustes de Enviar correo electrónico: %s."
+
+#. translators: %s: Email domain
+msgid "%s is a consumer email domain. Use an address on your own domain."
+msgstr "%s es un dominio de correo de consumidor. Use una dirección de su propio dominio."
+
+msgid "DNS lookups are not available on this server."
+msgstr "Las consultas DNS no están disponibles en este servidor."
+
+msgid "The DNS lookup could not be completed."
+msgstr "No se ha podido completar la consulta DNS."
+
+#. translators: %s: Comma-separated DNS record names
+msgid "Missing DNS records: %s."
+msgstr "Faltan registros DNS: %s."
+
+msgid "MX, SPF, and DMARC records were found. An SPF record does not prove this server may send."
+msgstr "Se han encontrado registros MX, SPF y DMARC. Un registro SPF no demuestra que este servidor pueda enviar."
+
+msgid "The delivery test was not sent because the From address uses a consumer email domain."
+msgstr "La prueba de entrega no se ha enviado porque la dirección de origen usa un dominio de correo de consumidor."
+
+
+msgid "The email delivery test limit has been reached for today."
+msgstr "Se ha alcanzado el límite de la prueba de entrega de correo de hoy."
+
+#. translators: %s: Delivery test token
+msgid "WS Form delivery test %s"
+msgstr "Prueba de entrega de WS Form %s"
+
+msgid "WordPress could not send the test email."
+msgstr "WordPress no ha podido enviar el correo de prueba."
+
+msgid "The test email was not received."
+msgstr "No se ha recibido el correo de prueba."
+
+msgid "The test email was received and DKIM verified."
+msgstr "Se ha recibido el correo de prueba y DKIM se ha verificado."
+
+msgid "The test email was received, but DKIM did not verify."
+msgstr "Se ha recibido el correo de prueba, pero DKIM no se ha verificado."
+
+msgid "Submit Button"
+msgstr "Botón de envío"
+
+msgid "A submit button is on the form."
+msgstr "El formulario tiene un botón de envío."
+
+msgid "This form has no section to add a submit button to."
+msgstr "Este formulario no tiene una sección a la que añadir un botón de envío."
+
+msgid "No submit button was found."
+msgstr "No se ha encontrado ningún botón de envío."
+
+msgid "Add Submit Button"
+msgstr "Añadir botón de envío"
+
+msgid "Submit Action"
+msgstr "Acción de envío"
+
+msgid "A Show Message or Redirect action is enabled."
+msgstr "Hay una acción Mostrar Mensaje o Redirigir habilitada."
+
+msgid "No Show Message or Redirect action is enabled."
+msgstr "No hay ninguna acción Mostrar Mensaje o Redirigir habilitada."
+
+msgid "Diagnostics"
+msgstr "Diagnóstico"
+
+msgid "Running checks..."
+msgstr "Ejecutando comprobaciones..."
+
+msgid "Checks finished."
+msgstr "Comprobaciones terminadas."
+
+msgid "Test Again"
+msgstr "Probar de nuevo"
+
+msgid "Add-ons"
+msgstr "Complementos"
+
+msgid "Check From address DNS and email delivery with WS Form PRO."
+msgstr "Compruebe el DNS de la dirección de origen y la entrega del correo con WS Form PRO."
+
+msgid "Form diagnostics"
+msgstr "Diagnóstico del formulario"
+
+msgid "Runs the diagnostics for a form and returns the results as JSON. It may send one test email per Send Email action. A cached delivery result is reused for 12 hours."
+msgstr "Ejecuta el diagnóstico de un formulario y devuelve los resultados como JSON. Puede enviar un correo de prueba por cada acción Enviar correo electrónico. Un resultado de entrega guardado se reutiliza durante 12 horas."
+
+#. translators: %s: Error message
+msgid "Error running form diagnostics: %s"
+msgstr "Error al ejecutar el diagnóstico del formulario: %s"
+
+msgid "Running..."
+msgstr "Ejecutando..."
+
+msgid "Waiting"
+msgstr "Esperando"
+
+msgid "Checking..."
+msgstr "Comprobando..."
+
+msgid "Passed"
+msgstr "Correcto"
+
+msgid "Unavailable"
+msgstr "No disponible"
+
+#. translators: %s: Passed, failed, and warning counts
+msgid "Checks finished: %s"
+msgstr "Comprobaciones finalizadas: %s"
+
+#. translators: %s: Number of checks
+msgid "%s passed"
+msgstr "%s correctas"
+
+#. translators: %s: Number of checks
+msgid "%s recommended"
+msgstr "%s recomendadas"
+
+#. translators: %s: Number of checks
+msgid "%s error"
+msgstr "%s error"
+
+#. translators: %s: Number of checks
+msgid "%s errors"
+msgstr "%s errores"
+
+#. translators: %s: Number of checks
+msgid "%s warning"
+msgstr "%s advertencia"
+
+#. translators: %s: Number of checks
+msgid "%s warnings"
+msgstr "%s advertencias"
+
+msgid "The delivery service could not be reached."
+msgstr "No se ha podido contactar con el servicio de entrega."
+
+#. translators: %s: Connection error returned by WordPress
+msgid "The delivery service could not be reached. %s"
+msgstr "No se ha podido contactar con el servicio de entrega. %s"
+
+msgid "The delivery service rejected the request."
+msgstr "El servicio de entrega ha rechazado la solicitud."
+
+msgid "The delivery service rejected the site URL or From address."
+msgstr "El servicio de entrega ha rechazado la URL del sitio o la dirección del remitente."
+
+msgid "The delivery service is temporarily unavailable."
+msgstr "El servicio de entrega no está disponible temporalmente."
+
+msgid "The delivery service could not find this test."
+msgstr "El servicio de entrega no ha encontrado esta prueba."
+
+msgid "The delivery service returned an unexpected response."
+msgstr "El servicio de entrega ha devuelto una respuesta inesperada."
+
+msgid "The delivery service did not return a test."
+msgstr "El servicio de entrega no ha devuelto una prueba."
+
+msgid "Configured"
+msgstr "Configurado"
+
+msgid "Not found"
+msgstr "No encontrado"
+
+msgid "Verified"
+msgstr "Verificado"
+
+msgid "Not verified"
+msgstr "No verificado"
+
+msgid "Sent"
+msgstr "Enviado"
+
+msgid "Delivery"
+msgstr "Entrega"
+
+msgid "Received"
+msgstr "Recibido"
+
+msgid "Not received"
+msgstr "No recibido"
+
+msgid "Received From"
+msgstr "Recibido de"
+
+msgid "Rewritten by mailer"
+msgstr "Reescrito por el servidor de correo"
+
+msgid "Soft fail"
+msgstr "Fallo leve"
+
+msgid "Not signed"
+msgstr "Sin firmar"
+
+msgid "DNS key not found"
+msgstr "Clave DNS no encontrada"
+
+msgid "Key revoked"
+msgstr "Clave revocada"
+
+msgid "Invalid DNS key"
+msgstr "Clave DNS no válida"
+
+msgid "Body modified in transit"
+msgstr "Cuerpo modificado en tránsito"
+
+msgid "Signature expired"
+msgstr "Firma caducada"
+
+msgid "Unsupported algorithm"
+msgstr "Algoritmo no compatible"
+
+msgid "DKIM Alignment"
+msgstr "Alineación DKIM"
+
+msgid "Aligned"
+msgstr "Alineado"
+
+msgid "Not aligned"
+msgstr "No alineado"
+
+msgid "policy"
+msgstr "política"
+
+msgid "The test email was received, but it was not signed with DKIM."
+msgstr "El correo de prueba se recibió, pero no estaba firmado con DKIM."
+
+msgid "The test email was received, but the DKIM domain does not align with the From address."
+msgstr "El correo de prueba se recibió, pero el dominio DKIM no coincide con la dirección From."
+
+msgid "The test email was received, but DMARC failed."
+msgstr "El correo de prueba se recibió, pero DMARC falló."
+
+#. translators: %s: Rewritten From email address
+msgid "The test email was received, but the mailer changed the From address to %s."
+msgstr "El correo de prueba se recibió, pero el servidor de correo cambió la dirección From a %s."
+
+msgid "The test email was received and DKIM verified, but SPF did not pass."
+msgstr "El correo de prueba se recibió y se verificó DKIM, pero SPF no pasó."
+
+msgid "The test email was received and SPF, DKIM, and DMARC passed."
+msgstr "El correo de prueba se recibió y SPF, DKIM y DMARC pasaron."
+
+msgid "A captcha field is missing a site key."
+msgstr "A un campo captcha le falta una clave del sitio."
+
+#: includes/diagnostics/class-ws-form-diagnostic-submit.php:91
+msgid "A checkout button is on the form."
+msgstr "El formulario tiene un botón de pago."
+
+#: includes/diagnostics/class-ws-form-diagnostic-submit.php:108
+msgid "A checkout button on this form requires an active and configured add-on."
+msgstr "Un botón de pago en este formulario requiere un complemento activo y configurado."
+
+#. translators: %s: Action label
+#: includes/diagnostics/class-ws-form-diagnostic-email.php:18
+msgid "Action: %s"
+msgstr "Acción: %s"
+
+#: includes/diagnostics/class-ws-form-diagnostic-email.php:76
+msgid "From Address DNS"
+msgstr "DNS de la dirección de origen"
+
+#: includes/diagnostics/class-ws-form-diagnostic-email.php:77
+msgid "Email Delivery"
+msgstr "Entrega del correo"
+
+#. translators: %s: Group label, %s: Check name
+#: includes/config/class-ws-form-config-admin.php:1070
+msgid "Checking %s - %s..."
+msgstr "Comprobando %s - %s..."
+
+#: includes/diagnostics/class-ws-form-diagnostic-email.php:345
+#: includes/diagnostics/class-ws-form-diagnostic-submit-action.php:58
+msgid "Content found"
+msgstr "Contenido encontrado"
+
+#: includes/diagnostics/class-ws-form-diagnostic-submit-action.php:129
+msgid "The submit action is missing required settings."
+msgstr "A la acción de envío le faltan ajustes obligatorios."
+
+#: includes/diagnostics/class-ws-form-diagnostic-email.php:75
+msgid "Configuration"
+msgstr "Configuración"
+
+#: includes/diagnostics/class-ws-form-diagnostic-submit-action.php:236
+msgid "Edit Redirect"
+msgstr "Editar Redirigir"
+
+#: includes/diagnostics/class-ws-form-diagnostic-submit-action.php:236
+msgid "Edit Show Message"
+msgstr "Editar Mostrar Mensaje"

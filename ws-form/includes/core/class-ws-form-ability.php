@@ -378,6 +378,29 @@
 			}
 		}
 
+		// Form - Diagnostics
+		public function form_diagnostics($input) {
+
+			try {
+
+				self::init($input, WS_FORM_ABILITY_API_NAMESPACE . 'form-diagnostics');
+
+				$form_id = absint(self::input_get('id'));
+
+				if($form_id === 0) {
+
+					throw new Exception(esc_html__('Invalid form ID.', 'ws-form'));
+				}
+
+				return WS_Form_Diagnostic::run($form_id, 'all', false);
+
+			} catch(Exception $e) {
+
+				/* translators: %s: Error message */
+				return self::error($e, __('Error running form diagnostics: %s', 'ws-form'));
+			}
+		}
+
 		// Form - Update from JSON
 		public function form_update_json($input) {
 

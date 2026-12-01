@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: WS Form\n"
 "Report-Msgid-Bugs-To: https://wsform.com/support\n"
 "POT-Creation-Date: 2026-10-13T03:43:56+00:00\n"
-"PO-Revision-Date: 2026-11-19T22:45:00-05:00\n"
+"PO-Revision-Date: 2026-11-30T14:30:00-05:00\n"
 "Last-Translator: WS Form\n"
 "Language-Team: WS Form\n"
 "Language: uk\n"
@@ -26942,3 +26942,368 @@ msgstr "Опублікувати форму"
 #: includes/config/class-ws-form-config-admin.php:1058
 msgid "Click or drag a field"
 msgstr "Натисніть або перетягніть поле"
+
+msgid "Invalid diagnostic fix."
+msgstr "Недійсне виправлення діагностики."
+
+msgid "Add Show Message"
+msgstr "Додати «Показати повідомлення»"
+
+msgid "Edit Send Email"
+msgstr "Редагувати надсилання"
+
+msgid "This form has no section to add the field to."
+msgstr "У цій формі немає розділу, до якого можна додати поле."
+
+msgid "The field could not be added."
+msgstr "Не вдалося додати поле."
+
+msgid "This form has no actions to update."
+msgstr "У цій формі немає дій для оновлення."
+
+msgid "The Show Message action could not be added."
+msgstr "Не вдалося додати дію «Показати повідомлення»."
+
+msgid "Honeypot is enabled."
+msgstr "Honeypot увімкнено."
+
+msgid "Honeypot is not enabled."
+msgstr "Honeypot не увімкнено."
+
+msgid "Enable Honeypot"
+msgstr "Увімкнути Honeypot"
+
+msgid "Random Text Detection is enabled."
+msgstr "Виявлення випадкового тексту увімкнено."
+
+msgid "Random Text Detection is not enabled."
+msgstr "Виявлення випадкового тексту не увімкнено."
+
+msgid "Enable Random Text Detection"
+msgstr "Увімкнути виявлення випадкового тексту"
+
+msgid "Captcha"
+msgstr "Captcha"
+
+msgid "No captcha field was found."
+msgstr "Поле капчі не знайдено."
+
+msgid "A captcha field is missing a secret key."
+msgstr "У поля капчі немає секретного ключа."
+
+msgid "A captcha field is configured."
+msgstr "Поле капчі налаштовано."
+
+msgid "Email checks require a valid WS Form PRO license."
+msgstr "Перевірки електронної пошти потребують дійсної ліцензії WS Form PRO."
+
+msgid "No Send Email actions."
+msgstr "Немає дій надсилання."
+
+msgid "Skipped because the Send Email action is not configured."
+msgstr "Пропущено, оскільки дію надсилання не налаштовано."
+
+msgid "From"
+msgstr "Від"
+
+msgid "The Send Email action is configured."
+msgstr "Дію надсилання налаштовано."
+
+#. translators: %s: Comma-separated list of email settings
+msgid "Check the Send Email settings: %s."
+msgstr "Перевірте налаштування надсилання: %s."
+
+#. translators: %s: Email domain
+msgid "%s is a consumer email domain. Use an address on your own domain."
+msgstr "%s є доменом поштового сервісу. Використовуйте адресу на вашому власному домені."
+
+msgid "DNS lookups are not available on this server."
+msgstr "Пошук DNS недоступний на цьому сервері."
+
+msgid "The DNS lookup could not be completed."
+msgstr "Не вдалося завершити пошук DNS."
+
+#. translators: %s: Comma-separated DNS record names
+msgid "Missing DNS records: %s."
+msgstr "Немає записів DNS: %s."
+
+msgid "MX, SPF, and DMARC records were found. An SPF record does not prove this server may send."
+msgstr "Знайдено записи MX, SPF і DMARC. Запис SPF не доводить, що цей сервер може надсилати."
+
+msgid "The delivery test was not sent because the From address uses a consumer email domain."
+msgstr "Тест доставлення не надіслано, оскільки адреса відправника використовує домен поштового сервісу."
+
+
+msgid "The email delivery test limit has been reached for today."
+msgstr "Ліміт тесту доставлення електронної пошти на сьогодні вичерпано."
+
+#. translators: %s: Delivery test token
+msgid "WS Form delivery test %s"
+msgstr "Тест доставлення WS Form %s"
+
+msgid "WordPress could not send the test email."
+msgstr "WordPress не зміг надіслати тестовий лист."
+
+msgid "The test email was not received."
+msgstr "Тестовий лист не отримано."
+
+msgid "The test email was received and DKIM verified."
+msgstr "Тестовий лист отримано, і DKIM перевірено."
+
+msgid "The test email was received, but DKIM did not verify."
+msgstr "Тестовий лист отримано, але DKIM не підтверджено."
+
+msgid "Submit Button"
+msgstr "Кнопка надсилання"
+
+msgid "A submit button is on the form."
+msgstr "На формі є кнопка надсилання."
+
+msgid "This form has no section to add a submit button to."
+msgstr "У цій формі немає розділу, до якого можна додати кнопку надсилання."
+
+msgid "No submit button was found."
+msgstr "Кнопку надсилання не знайдено."
+
+msgid "Add Submit Button"
+msgstr "Додати кнопку надсилання"
+
+msgid "Submit Action"
+msgstr "Дія надсилання"
+
+msgid "A Show Message or Redirect action is enabled."
+msgstr "Увімкнено дію «Показати повідомлення» або «Перенаправлення»."
+
+msgid "No Show Message or Redirect action is enabled."
+msgstr "Дію «Показати повідомлення» або «Перенаправлення» не увімкнено."
+
+msgid "Diagnostics"
+msgstr "Діагностика"
+
+msgid "Running checks..."
+msgstr "Виконання перевірок..."
+
+msgid "Checks finished."
+msgstr "Перевірки завершено."
+
+msgid "Test Again"
+msgstr "Перевірити ще раз"
+
+msgid "Add-ons"
+msgstr "Додатки"
+
+msgid "Check From address DNS and email delivery with WS Form PRO."
+msgstr "Перевірте DNS адреси відправника та доставлення електронної пошти за допомогою WS Form PRO."
+
+msgid "Form diagnostics"
+msgstr "Діагностика форми"
+
+msgid "Runs the diagnostics for a form and returns the results as JSON. It may send one test email per Send Email action. A cached delivery result is reused for 12 hours."
+msgstr "Виконує діагностику форми та повертає результати у форматі JSON. Може надіслати один тестовий лист для кожної дії надсилання. Збережений результат доставлення використовується повторно протягом 12 годин."
+
+#. translators: %s: Error message
+msgid "Error running form diagnostics: %s"
+msgstr "Помилка виконання діагностики форми: %s"
+
+msgid "Running..."
+msgstr "Виконується..."
+
+msgid "Waiting"
+msgstr "Очікування"
+
+msgid "Checking..."
+msgstr "Перевірка..."
+
+msgid "Passed"
+msgstr "Пройдено"
+
+msgid "Unavailable"
+msgstr "Недоступно"
+
+#. translators: %s: Passed, failed, and warning counts
+msgid "Checks finished: %s"
+msgstr "Перевірки завершено: %s"
+
+#. translators: %s: Number of checks
+msgid "%s passed"
+msgstr "%s пройдено"
+
+#. translators: %s: Number of checks
+msgid "%s recommended"
+msgstr "%s рекомендовано"
+
+#. translators: %s: Number of checks
+msgid "%s error"
+msgstr "%s помилка"
+
+#. translators: %s: Number of checks
+msgid "%s errors"
+msgstr "%s помилок"
+
+#. translators: %s: Number of checks
+msgid "%s warning"
+msgstr "%s попередження"
+
+#. translators: %s: Number of checks
+msgid "%s warnings"
+msgstr "%s попереджень"
+
+msgid "The delivery service could not be reached."
+msgstr "Не вдалося зв’язатися зі службою доставлення."
+
+#. translators: %s: Connection error returned by WordPress
+msgid "The delivery service could not be reached. %s"
+msgstr "Не вдалося зв’язатися зі службою доставлення. %s"
+
+msgid "The delivery service rejected the request."
+msgstr "Служба доставлення відхилила запит."
+
+msgid "The delivery service rejected the site URL or From address."
+msgstr "Служба доставлення відхилила URL сайту або адресу відправника."
+
+msgid "The delivery service is temporarily unavailable."
+msgstr "Служба доставлення тимчасово недоступна."
+
+msgid "The delivery service could not find this test."
+msgstr "Служба доставлення не знайшла цей тест."
+
+msgid "The delivery service returned an unexpected response."
+msgstr "Служба доставлення повернула неочікувану відповідь."
+
+msgid "The delivery service did not return a test."
+msgstr "Служба доставлення не повернула тест."
+
+msgid "Configured"
+msgstr "Налаштовано"
+
+msgid "Not found"
+msgstr "Не знайдено"
+
+msgid "Verified"
+msgstr "Підтверджено"
+
+msgid "Not verified"
+msgstr "Не підтверджено"
+
+msgid "Sent"
+msgstr "Надіслано"
+
+msgid "Delivery"
+msgstr "Доставка"
+
+msgid "Received"
+msgstr "Отримано"
+
+msgid "Not received"
+msgstr "Не отримано"
+
+msgid "Received From"
+msgstr "Отримано від"
+
+msgid "Rewritten by mailer"
+msgstr "Змінено поштовим сервісом"
+
+msgid "Soft fail"
+msgstr "М'яка помилка"
+
+msgid "Not signed"
+msgstr "Не підписано"
+
+msgid "DNS key not found"
+msgstr "DNS-ключ не знайдено"
+
+msgid "Key revoked"
+msgstr "Ключ відкликано"
+
+msgid "Invalid DNS key"
+msgstr "Недійсний DNS-ключ"
+
+msgid "Body modified in transit"
+msgstr "Вміст змінено під час передавання"
+
+msgid "Signature expired"
+msgstr "Термін дії підпису минув"
+
+msgid "Unsupported algorithm"
+msgstr "Непідтримуваний алгоритм"
+
+msgid "DKIM Alignment"
+msgstr "Узгодження DKIM"
+
+msgid "Aligned"
+msgstr "Узгоджено"
+
+msgid "Not aligned"
+msgstr "Не узгоджено"
+
+msgid "policy"
+msgstr "політика"
+
+msgid "The test email was received, but it was not signed with DKIM."
+msgstr "Тестовий лист отримано, але він не був підписаний DKIM."
+
+msgid "The test email was received, but the DKIM domain does not align with the From address."
+msgstr "Тестовий лист отримано, але домен DKIM не узгоджується з адресою From."
+
+msgid "The test email was received, but DMARC failed."
+msgstr "Тестовий лист отримано, але перевірка DMARC не пройдена."
+
+#. translators: %s: Rewritten From email address
+msgid "The test email was received, but the mailer changed the From address to %s."
+msgstr "Тестовий лист отримано, але поштовий сервіс змінив адресу From на %s."
+
+msgid "The test email was received and DKIM verified, but SPF did not pass."
+msgstr "Тестовий лист отримано і DKIM підтверджено, але перевірка SPF не пройдена."
+
+msgid "The test email was received and SPF, DKIM, and DMARC passed."
+msgstr "Тестовий лист отримано, перевірки SPF, DKIM і DMARC успішно пройдено."
+
+msgid "A captcha field is missing a site key."
+msgstr "У полі captcha відсутній ключ сайту."
+
+#: includes/diagnostics/class-ws-form-diagnostic-submit.php:91
+msgid "A checkout button is on the form."
+msgstr "На формі є кнопка оформлення замовлення."
+
+#: includes/diagnostics/class-ws-form-diagnostic-submit.php:108
+msgid "A checkout button on this form requires an active and configured add-on."
+msgstr "Кнопка оформлення замовлення на цій формі потребує активного та налаштованого доповнення."
+
+#. translators: %s: Action label
+#: includes/diagnostics/class-ws-form-diagnostic-email.php:18
+msgid "Action: %s"
+msgstr "Дія: %s"
+
+#: includes/diagnostics/class-ws-form-diagnostic-email.php:76
+msgid "From Address DNS"
+msgstr "DNS адреси відправника"
+
+#: includes/diagnostics/class-ws-form-diagnostic-email.php:77
+msgid "Email Delivery"
+msgstr "Доставлення електронної пошти"
+
+#: includes/diagnostics/class-ws-form-diagnostic-email.php:345
+#: includes/diagnostics/class-ws-form-diagnostic-submit-action.php:58
+msgid "Content found"
+msgstr "Вміст знайдено"
+
+#: includes/diagnostics/class-ws-form-diagnostic-submit-action.php:129
+msgid "The submit action is missing required settings."
+msgstr "У дії надсилання відсутні обов'язкові налаштування."
+
+#: includes/diagnostics/class-ws-form-diagnostic-email.php:75
+msgid "Configuration"
+msgstr "Налаштування"
+
+#: includes/diagnostics/class-ws-form-diagnostic-submit-action.php:236
+msgid "Edit Redirect"
+msgstr "Редагувати «Перенаправлення»"
+
+#: includes/diagnostics/class-ws-form-diagnostic-submit-action.php:236
+msgid "Edit Show Message"
+msgstr "Редагувати «Показати повідомлення»"
+
+#. translators: %1$s: Group label, %2$s: Check name
+#: includes/config/class-ws-form-config-admin.php:1070
+msgid "Checking %1$s - %2$s..."
+msgstr "Перевірка %1$s - %2$s..."

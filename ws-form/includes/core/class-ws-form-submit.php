@@ -2625,11 +2625,14 @@
 				$this->section_repeatable = serialize($section_repeatable);
 			}
 
-			// Post ID
+			// Post ID (submitted hidden field only; not read from the public config request)
 			$post_id = absint(WS_Form_Common::get_query_var_nonce('wsf_post_id', 0));
 			if($post_id > 0) {
 
 				$this->meta['post_id'] = $post_id;
+
+				$post = get_post($post_id);
+				$GLOBALS['ws_form_post_root'] = (($post instanceof WP_Post) && WS_Form_Common::post_root_can_read($post)) ? $post : null;
 			}
 		}
 

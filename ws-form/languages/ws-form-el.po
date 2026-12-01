@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: WS Form\n"
 "Report-Msgid-Bugs-To: https://wsform.com/support\n"
 "POT-Creation-Date: 2026-10-13T03:43:56+00:00\n"
-"PO-Revision-Date: 2026-11-19T22:45:00-05:00\n"
+"PO-Revision-Date: 2026-11-27T00:58:00-05:00\n"
 "Last-Translator: WS Form\n"
 "Language-Team: WS Form\n"
 "Language: el\n"
@@ -26688,3 +26688,368 @@ msgstr "Δημοσίευση Φόρμας"
 #: includes/config/class-ws-form-config-admin.php:1058
 msgid "Click or drag a field"
 msgstr "Κάντε κλικ ή σύρετε ένα πεδίο"
+
+msgid "Invalid diagnostic fix."
+msgstr "Μη έγκυρη διόρθωση διαγνωστικού ελέγχου."
+
+msgid "Add Show Message"
+msgstr "Προσθήκη Εμφάνιση μηνύματος"
+
+msgid "Edit Send Email"
+msgstr "Επεξεργασία Αποστολή Email"
+
+msgid "This form has no section to add the field to."
+msgstr "Αυτή η φόρμα δεν έχει ενότητα για να προστεθεί το πεδίο."
+
+msgid "The field could not be added."
+msgstr "Δεν ήταν δυνατή η προσθήκη του πεδίου."
+
+msgid "This form has no actions to update."
+msgstr "Αυτή η φόρμα δεν έχει ενέργειες για ενημέρωση."
+
+msgid "The Show Message action could not be added."
+msgstr "Δεν ήταν δυνατή η προσθήκη της ενέργειας Εμφάνιση μηνύματος."
+
+msgid "Honeypot is enabled."
+msgstr "Το honeypot είναι ενεργοποιημένο."
+
+msgid "Honeypot is not enabled."
+msgstr "Το honeypot δεν είναι ενεργοποιημένο."
+
+msgid "Enable Honeypot"
+msgstr "Ενεργοποίηση honeypot"
+
+msgid "Random Text Detection is enabled."
+msgstr "Η ανίχνευση τυχαίου κειμένου είναι ενεργοποιημένη."
+
+msgid "Random Text Detection is not enabled."
+msgstr "Η ανίχνευση τυχαίου κειμένου δεν είναι ενεργοποιημένη."
+
+msgid "Enable Random Text Detection"
+msgstr "Ενεργοποίηση ανίχνευσης τυχαίου κειμένου"
+
+msgid "Captcha"
+msgstr "Captcha"
+
+msgid "No captcha field was found."
+msgstr "Δεν βρέθηκε πεδίο captcha."
+
+msgid "A captcha field is missing a secret key."
+msgstr "Σε ένα πεδίο captcha λείπει το μυστικό κλειδί."
+
+msgid "A captcha field is configured."
+msgstr "Ένα πεδίο captcha έχει ρυθμιστεί."
+
+msgid "Email checks require a valid WS Form PRO license."
+msgstr "Οι έλεγχοι email απαιτούν έγκυρη άδεια WS Form PRO."
+
+msgid "No Send Email actions."
+msgstr "Δεν υπάρχουν ενέργειες Αποστολή Email."
+
+msgid "Skipped because the Send Email action is not configured."
+msgstr "Παραλείφθηκε επειδή η ενέργεια Αποστολή Email δεν έχει ρυθμιστεί."
+
+msgid "From"
+msgstr "Από"
+
+msgid "The Send Email action is configured."
+msgstr "Η ενέργεια Αποστολή Email έχει ρυθμιστεί."
+
+#. translators: %s: Comma-separated list of email settings
+msgid "Check the Send Email settings: %s."
+msgstr "Ελέγξτε τις ρυθμίσεις της ενέργειας Αποστολή Email: %s."
+
+#. translators: %s: Email domain
+msgid "%s is a consumer email domain. Use an address on your own domain."
+msgstr "Το %s είναι τομέας email καταναλωτή. Χρησιμοποιήστε μια διεύθυνση στον δικό σας τομέα."
+
+msgid "DNS lookups are not available on this server."
+msgstr "Οι αναζητήσεις DNS δεν είναι διαθέσιμες σε αυτόν τον διακομιστή."
+
+msgid "The DNS lookup could not be completed."
+msgstr "Δεν ήταν δυνατή η ολοκλήρωση της αναζήτησης DNS."
+
+#. translators: %s: Comma-separated DNS record names
+msgid "Missing DNS records: %s."
+msgstr "Λείπουν εγγραφές DNS: %s."
+
+msgid "MX, SPF, and DMARC records were found. An SPF record does not prove this server may send."
+msgstr "Βρέθηκαν εγγραφές MX, SPF και DMARC. Μια εγγραφή SPF δεν αποδεικνύει ότι αυτός ο διακομιστής μπορεί να στέλνει."
+
+msgid "The delivery test was not sent because the From address uses a consumer email domain."
+msgstr "Η δοκιμή παράδοσης δεν στάλθηκε επειδή η διεύθυνση αποστολέα χρησιμοποιεί τομέα email καταναλωτή."
+
+
+msgid "The email delivery test limit has been reached for today."
+msgstr "Το όριο της δοκιμής παράδοσης email για σήμερα έχει συμπληρωθεί."
+
+#. translators: %s: Delivery test token
+msgid "WS Form delivery test %s"
+msgstr "Δοκιμή παράδοσης WS Form %s"
+
+msgid "WordPress could not send the test email."
+msgstr "Το WordPress δεν μπόρεσε να στείλει το δοκιμαστικό email."
+
+msgid "The test email was not received."
+msgstr "Το δοκιμαστικό email δεν ελήφθη."
+
+msgid "The test email was received and DKIM verified."
+msgstr "Το δοκιμαστικό email ελήφθη και το DKIM επαληθεύτηκε."
+
+msgid "The test email was received, but DKIM did not verify."
+msgstr "Το δοκιμαστικό email ελήφθη, αλλά το DKIM δεν επαληθεύτηκε."
+
+msgid "Submit Button"
+msgstr "Κουμπί υποβολής"
+
+msgid "A submit button is on the form."
+msgstr "Υπάρχει κουμπί υποβολής στη φόρμα."
+
+msgid "This form has no section to add a submit button to."
+msgstr "Αυτή η φόρμα δεν έχει ενότητα για να προστεθεί κουμπί υποβολής."
+
+msgid "No submit button was found."
+msgstr "Δεν βρέθηκε κουμπί υποβολής."
+
+msgid "Add Submit Button"
+msgstr "Προσθήκη κουμπιού υποβολής"
+
+msgid "Submit Action"
+msgstr "Ενέργεια υποβολής"
+
+msgid "A Show Message or Redirect action is enabled."
+msgstr "Μια ενέργεια Εμφάνιση μηνύματος ή Ανακατεύθυνση είναι ενεργοποιημένη."
+
+msgid "No Show Message or Redirect action is enabled."
+msgstr "Δεν είναι ενεργοποιημένη ενέργεια Εμφάνιση μηνύματος ή Ανακατεύθυνση."
+
+msgid "Diagnostics"
+msgstr "Διαγνωστικός έλεγχος"
+
+msgid "Running checks..."
+msgstr "Εκτέλεση ελέγχων..."
+
+msgid "Checks finished."
+msgstr "Οι έλεγχοι ολοκληρώθηκαν."
+
+msgid "Test Again"
+msgstr "Δοκιμή ξανά"
+
+msgid "Add-ons"
+msgstr "Πρόσθετα"
+
+msgid "Check From address DNS and email delivery with WS Form PRO."
+msgstr "Ελέγξτε το DNS της διεύθυνσης αποστολέα και την παράδοση email με το WS Form PRO."
+
+msgid "Form diagnostics"
+msgstr "Διαγνωστικός έλεγχος φόρμας"
+
+msgid "Runs the diagnostics for a form and returns the results as JSON. It may send one test email per Send Email action. A cached delivery result is reused for 12 hours."
+msgstr "Εκτελεί τον διαγνωστικό έλεγχο μιας φόρμας και επιστρέφει τα αποτελέσματα ως JSON. Μπορεί να στείλει ένα δοκιμαστικό email ανά ενέργεια Αποστολή Email. Ένα αποθηκευμένο αποτέλεσμα παράδοσης επαναχρησιμοποιείται για 12 ώρες."
+
+#. translators: %s: Error message
+msgid "Error running form diagnostics: %s"
+msgstr "Σφάλμα κατά την εκτέλεση του διαγνωστικού ελέγχου φόρμας: %s"
+
+msgid "Running..."
+msgstr "Εκτέλεση..."
+
+msgid "Waiting"
+msgstr "Αναμονή"
+
+msgid "Checking..."
+msgstr "Έλεγχος..."
+
+msgid "Passed"
+msgstr "Επιτυχία"
+
+msgid "Unavailable"
+msgstr "Μη διαθέσιμο"
+
+#. translators: %s: Passed, failed, and warning counts
+msgid "Checks finished: %s"
+msgstr "Οι έλεγχοι ολοκληρώθηκαν: %s"
+
+#. translators: %s: Number of checks
+msgid "%s passed"
+msgstr "%s επιτυχείς"
+
+#. translators: %s: Number of checks
+msgid "%s recommended"
+msgstr "%s προτεινόμενα"
+
+#. translators: %s: Number of checks
+msgid "%s error"
+msgstr "%s σφάλμα"
+
+#. translators: %s: Number of checks
+msgid "%s errors"
+msgstr "%s σφάλματα"
+
+#. translators: %s: Number of checks
+msgid "%s warning"
+msgstr "%s προειδοποίηση"
+
+#. translators: %s: Number of checks
+msgid "%s warnings"
+msgstr "%s προειδοποιήσεις"
+
+msgid "The delivery service could not be reached."
+msgstr "Δεν ήταν δυνατή η επικοινωνία με την υπηρεσία παράδοσης."
+
+#. translators: %s: Connection error returned by WordPress
+msgid "The delivery service could not be reached. %s"
+msgstr "Δεν ήταν δυνατή η επικοινωνία με την υπηρεσία παράδοσης. %s"
+
+msgid "The delivery service rejected the request."
+msgstr "Η υπηρεσία παράδοσης απέρριψε το αίτημα."
+
+msgid "The delivery service rejected the site URL or From address."
+msgstr "Η υπηρεσία παράδοσης απέρριψε τη διεύθυνση URL του ιστότοπου ή τη διεύθυνση αποστολέα."
+
+msgid "The delivery service is temporarily unavailable."
+msgstr "Η υπηρεσία παράδοσης δεν είναι προσωρινά διαθέσιμη."
+
+msgid "The delivery service could not find this test."
+msgstr "Η υπηρεσία παράδοσης δεν μπόρεσε να βρει αυτή τη δοκιμή."
+
+msgid "The delivery service returned an unexpected response."
+msgstr "Η υπηρεσία παράδοσης επέστρεψε μη αναμενόμενη απόκριση."
+
+msgid "The delivery service did not return a test."
+msgstr "Η υπηρεσία παράδοσης δεν επέστρεψε δοκιμή."
+
+msgid "Configured"
+msgstr "Ρυθμισμένο"
+
+msgid "Not found"
+msgstr "Δεν βρέθηκε"
+
+msgid "Verified"
+msgstr "Επαληθεύτηκε"
+
+msgid "Not verified"
+msgstr "Δεν επαληθεύτηκε"
+
+msgid "Sent"
+msgstr "Εστάλη"
+
+msgid "Delivery"
+msgstr "Παράδοση"
+
+msgid "Received"
+msgstr "Ελήφθη"
+
+msgid "Not received"
+msgstr "Δεν ελήφθη"
+
+msgid "Received From"
+msgstr "Ελήφθη από"
+
+msgid "Rewritten by mailer"
+msgstr "Τροποποιήθηκε από την υπηρεσία αλληλογραφίας"
+
+msgid "Soft fail"
+msgstr "Ήπια αποτυχία"
+
+msgid "Not signed"
+msgstr "Χωρίς υπογραφή"
+
+msgid "DNS key not found"
+msgstr "Δεν βρέθηκε κλειδί DNS"
+
+msgid "Key revoked"
+msgstr "Το κλειδί ανακλήθηκε"
+
+msgid "Invalid DNS key"
+msgstr "Μη έγκυρο κλειδί DNS"
+
+msgid "Body modified in transit"
+msgstr "Το περιεχόμενο τροποποιήθηκε κατά τη μεταφορά"
+
+msgid "Signature expired"
+msgstr "Η υπογραφή έληξε"
+
+msgid "Unsupported algorithm"
+msgstr "Μη υποστηριζόμενος αλγόριθμος"
+
+msgid "DKIM Alignment"
+msgstr "Ευθυγράμμιση DKIM"
+
+msgid "Aligned"
+msgstr "Ευθυγραμμισμένο"
+
+msgid "Not aligned"
+msgstr "Μη ευθυγραμμισμένο"
+
+msgid "policy"
+msgstr "πολιτική"
+
+msgid "The test email was received, but it was not signed with DKIM."
+msgstr "Το δοκιμαστικό email ελήφθη, αλλά δεν είχε υπογραφεί με DKIM."
+
+msgid "The test email was received, but the DKIM domain does not align with the From address."
+msgstr "Το δοκιμαστικό email ελήφθη, αλλά ο τομέας DKIM δεν ευθυγραμμίζεται με τη διεύθυνση From."
+
+msgid "The test email was received, but DMARC failed."
+msgstr "Το δοκιμαστικό email ελήφθη, αλλά το DMARC απέτυχε."
+
+#. translators: %s: Rewritten From email address
+msgid "The test email was received, but the mailer changed the From address to %s."
+msgstr "Το δοκιμαστικό email ελήφθη, αλλά η υπηρεσία αλληλογραφίας άλλαξε τη διεύθυνση From σε %s."
+
+msgid "The test email was received and DKIM verified, but SPF did not pass."
+msgstr "Το δοκιμαστικό email ελήφθη και το DKIM επαληθεύτηκε, αλλά το SPF δεν πέρασε."
+
+msgid "The test email was received and SPF, DKIM, and DMARC passed."
+msgstr "Το δοκιμαστικό email ελήφθη και τα SPF, DKIM και DMARC πέρασαν."
+
+msgid "A captcha field is missing a site key."
+msgstr "Λείπει το κλειδί ιστοτόπου από ένα πεδίο captcha."
+
+#: includes/diagnostics/class-ws-form-diagnostic-submit.php:91
+msgid "A checkout button is on the form."
+msgstr "Υπάρχει κουμπί ολοκλήρωσης αγοράς στη φόρμα."
+
+#: includes/diagnostics/class-ws-form-diagnostic-submit.php:108
+msgid "A checkout button on this form requires an active and configured add-on."
+msgstr "Ένα κουμπί ολοκλήρωσης αγοράς σε αυτήν τη φόρμα απαιτεί ενεργό και ρυθμισμένο πρόσθετο."
+
+#. translators: %s: Action label
+#: includes/diagnostics/class-ws-form-diagnostic-email.php:18
+msgid "Action: %s"
+msgstr "Ενέργεια: %s"
+
+#: includes/diagnostics/class-ws-form-diagnostic-email.php:76
+msgid "From Address DNS"
+msgstr "DNS διεύθυνσης αποστολέα"
+
+#: includes/diagnostics/class-ws-form-diagnostic-email.php:77
+msgid "Email Delivery"
+msgstr "Παράδοση email"
+
+#. translators: %s: Group label, %s: Check name
+#: includes/config/class-ws-form-config-admin.php:1070
+msgid "Checking %s - %s..."
+msgstr "Έλεγχος %s - %s..."
+
+#: includes/diagnostics/class-ws-form-diagnostic-email.php:345
+#: includes/diagnostics/class-ws-form-diagnostic-submit-action.php:58
+msgid "Content found"
+msgstr "Βρέθηκε περιεχόμενο"
+
+#: includes/diagnostics/class-ws-form-diagnostic-submit-action.php:129
+msgid "The submit action is missing required settings."
+msgstr "Λείπουν απαιτούμενες ρυθμίσεις από την ενέργεια υποβολής."
+
+#: includes/diagnostics/class-ws-form-diagnostic-email.php:75
+msgid "Configuration"
+msgstr "Ρύθμιση"
+
+#: includes/diagnostics/class-ws-form-diagnostic-submit-action.php:236
+msgid "Edit Redirect"
+msgstr "Επεξεργασία Ανακατεύθυνση"
+
+#: includes/diagnostics/class-ws-form-diagnostic-submit-action.php:236
+msgid "Edit Show Message"
+msgstr "Επεξεργασία Εμφάνιση μηνύματος"

@@ -1285,6 +1285,16 @@
 			return (is_string($db_value) && ($db_value !== ''));
 		}
 
+		// Are diagnostics enabled?
+		public static function diagnostics_enabled() {
+
+			return (
+
+				// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- All hooks prefixed with wsf_
+				(bool) apply_filters('wsf_diagnostics_enabled', WS_FORM_DIAGNOSTICS)
+			);
+		}
+
 		// Is styler enabled?
 		public static function styler_enabled() {
 
@@ -4131,8 +4141,35 @@
 						$delimiter_text_plain = $delimiter_text_html = $delimiter_row;
 					}
 
-					// Build default value
-					$default_value = is_array($value) ? (($content_type == 'text/html') ? implode($delimiter_text_html, $value) : implode($delimiter_text_plain, $value)) : $value;
+					// Build default value. HTML-encode values that are not looked up from the data grid.
+					if(is_array($value)) {
+
+						if($content_type == 'text/html') {
+
+							$value_html = array();
+
+							foreach($value as $value_item) {
+
+								$value_html[] = self::choice_value_html($value_item);
+							}
+
+							$default_value = implode($delimiter_text_html, $value_html);
+
+						} else {
+
+							$default_value = implode($delimiter_text_plain, $value);
+						}
+
+					} else {
+
+						$default_value = $value;
+
+						// Already escaped above. Stop a second variable parse.
+						if(($content_type == 'text/html') && is_string($default_value)) {
+
+							$default_value = str_replace('#', '&#35;', $default_value);
+						}
+					}
 
 					// Get data grid value
 					$value = self::get_datagrid_value($field, $value, $content_type, $default_value, $column, $column_id_default, $delimiter_row, $column_override);
@@ -4479,6 +4516,14 @@
 			return $wpautop_parse_variable;
 		}
 
+		// Escape a choice value that did not match an option
+		private static function choice_value_html($value) {
+
+			if(!is_scalar($value)) { return ''; }
+
+			return str_replace('#', '&#35;', esc_html((string) $value));
+		}
+
 		// Get value label lookup
 		public static function get_datagrid_value($field, $value_array, $content_type, $default_value, $column = 'parse_variable', $column_id_default = 0, $datagrid_delimiter = NULL, $column_override = false) {
 
@@ -4659,6 +4704,18 @@
 			}
 
 			// Add any value_array elements that were not found
+			if($content_type == 'text/html') {
+
+				$value_array_html = array();
+
+				foreach($value_array as $value_array_item) {
+
+					$value_array_html[] = self::choice_value_html($value_array_item);
+				}
+
+				$value_array = $value_array_html;
+			}
+
 			$return_array = array_merge($return_array, $value_array);
 
 			// Return unique values to avoid duplicates if there are duplicate values
@@ -5327,6 +5384,9 @@
 		// Get a string formatted for SMTP email addresses
 		public static function get_email_address($email, $name = '') {
 
+			$email = trim(preg_replace('/[\r\n\0]+/', '', (string) $email));
+			$name = trim(preg_replace('/[\r\n\0]+/', ' ', (string) $name));
+
 			// Ensure email is valid
 			if(!filter_var($email, FILTER_VALIDATE_EMAIL)) { return false; }
 
@@ -5469,19 +5529,47 @@
 		// Get root post
 		public static function get_post_root() {
 
-			// Load post (This uses the post ID set before any of the page renders)
-			$post = (isset($GLOBALS) && isset($GLOBALS['ws_form_post_root'])) ? $GLOBALS['ws_form_post_root'] : null;
+			// Set by the main query, or by setup_from_post() from the submitted wsf_post_id
+			return (isset($GLOBALS) && isset($GLOBALS['ws_form_post_root'])) ? $GLOBALS['ws_form_post_root'] : null;
+		}
 
-			// Load post by query string (Used by actions when a form is submitted)
-			if(is_null($post)) {
+		// Submitted post may be used for #post variables
+		public static function post_root_can_read($post) {
 
-				$post_id = absint(self::get_query_var('wsf_post_id', 0));
-				if($post_id == 0) { $post_id = absint(self::get_query_var('post_id', 0)); }
-				$post = ($post_id > 0) ? get_post($post_id) : null;
-				$GLOBALS['ws_form_post_root'] = $post;
+			if(!($post instanceof WP_Post)) { return false; }
+
+			if(!empty($post->post_password) && post_password_required($post) && !current_user_can('edit_post', $post->ID)) {
+				return false;
 			}
 
-			return $post;
+			if(self::post_is_publicly_viewable($post) && empty($post->post_password)) {
+				return true;
+			}
+
+			return current_user_can('read_post', $post->ID);
+		}
+
+		// is_post_publicly_viewable() requires WordPress 5.7
+		public static function post_is_publicly_viewable($post) {
+
+			if(function_exists('is_post_publicly_viewable')) {
+				return is_post_publicly_viewable($post);
+			}
+
+			if(!is_post_type_viewable($post->post_type)) { return false; }
+
+			$status_object = get_post_status_object($post->post_status);
+
+			if(
+				!is_object($status_object) ||
+				!empty($status_object->internal) ||
+				!empty($status_object->protected) ||
+				empty($status_object->public)
+			) {
+				return false;
+			}
+
+			return true;
 		}
 
 		// Get user
@@ -6165,6 +6253,7 @@
 					'aria-hidden' => true,
 					'aria-label' => true,
 					'aria-labelledby' => true,
+					'focusable' => true,
 					'role' => true,
 					'xmlns' => true,
 					'width' => true,

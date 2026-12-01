@@ -747,6 +747,67 @@
 					]
 				],
 
+				// Form - Diagnostics
+				WS_FORM_ABILITY_API_NAMESPACE . 'form-diagnostics' => [
+
+					'label' => __('Form diagnostics', 'ws-form'),
+					'description' => __('Runs the diagnostics for a form and returns the results as JSON. It may send one test email per Send Email action. A cached delivery result is reused for 12 hours.', 'ws-form'),
+					'category' => 'ws-form',
+					'permission_callback' => function() use ( $ws_form_ability ) {
+
+						return $ws_form_ability->permission_callback( 'read_form' );
+					},
+					'input_schema'  => [
+
+						'type' => 'object',
+
+						'properties' => [
+
+							'id' => [
+
+								'type' => 'number',
+								'description' => 'The form ID.'
+							]
+						]
+					],
+					'output_schema' => [
+
+						'type' => 'object',
+
+						'properties' => [
+
+							'form_id' => [
+
+								'type' => 'number',
+								'description' => 'The form ID.'
+							],
+
+							'checks' => [
+
+								'type' => 'array',
+								'description' => 'The diagnostic results.'
+							]
+						]
+					],
+					'execute_callback' => function( $input ) use ( $ws_form_ability ) {
+
+						return $ws_form_ability->form_diagnostics( $input );
+					},
+					'meta' => [
+						'annotations' => [
+							'priority' => 1.0,
+							'readOnlyHint' => false,
+							'destructiveHint' => false,
+							'idempotentHint' => false,
+							'openWorldHint' => true
+						],
+						'mcp' => [
+							'public' => false,
+							'type'   => 'tool',
+						]
+					]
+				],
+
 				// Form - Update from JSON
 				WS_FORM_ABILITY_API_NAMESPACE . 'form-update-json' => [
 
@@ -3429,6 +3490,11 @@
 			$abilities = apply_filters('wsf_config_abilities', $abilities);
 			if (!is_array($abilities)) {
 				$abilities = [];
+			}
+
+			if(!WS_Form_Common::diagnostics_enabled()) {
+
+				unset($abilities[WS_FORM_ABILITY_API_NAMESPACE . 'form-diagnostics']);
 			}
 
 			// Store in cache

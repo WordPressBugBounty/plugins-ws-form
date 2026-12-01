@@ -243,46 +243,28 @@
 <!-- /Loading -->
 
 <!-- WS Form - Modal -->
-<div id="wsf-template-add-modal-backdrop" class="wsf-modal-backdrop" style="display: none;"></div>
+<?php
 
-<div id="wsf-template-add-modal" class="wsf-modal wsf-modal-dialog" style="display: none;">
+	WS_Form_Modal::render(array(
 
-<div class="wsf-template-add-modal-inner">
+		'id'		=> 'wsf-template-add-modal',
+		'content'	=> sprintf(
 
-<!-- WS Form - Modal - Header -->
-<div class="wsf-modal-title"><?php
+			'<form id="wsf-template-add-modal-form" action="%s" method="post"></form>',
+			esc_attr(WS_Form_Common::get_admin_url())
+		),
+		'buttons'	=> array(
 
-	WS_Form_Common::echo_get_admin_icon('#002e5f', false);	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			'cancel'	=> true,
+			'primary'	=> array(
 
-?><h2></h2></div>
-<div class="wsf-modal-close" data-action="wsf-close" title="<?php esc_attr_e('Close', 'ws-form'); ?>"><?php WS_Form_Common::render_icon_16_svg('delete'); ?></div>
-<!-- /WS Form - Modal - Header -->
-
-<!-- WS Form - Modal - Content -->
-<div class="wsf-modal-content">
-
-<form id="wsf-template-add-modal-form" action="<?php WS_Form_Common::echo_esc_attr(WS_Form_Common::get_admin_url()); ?>" method="post"></form>
-
-</div>
-<!-- /WS Form - Modal - Content -->
-
-<!-- WS Form - Modal - Buttons -->
-<div class="wsf-modal-buttons">
-
-<div id="wsf-modal-buttons-cancel" class="wsf-modal-buttons-cancel">
-<a data-action="wsf-close"><?php esc_html_e('Cancel', 'ws-form'); ?></a>
-</div>
-
-<div id="wsf-modal-buttons-create" class="wsf-modal-buttons-primary">
-<button class="button button-primary" data-action="wsf-template-add-modal-submit"><?php esc_html_e('Create', 'ws-form'); ?></button>
-</div>
-
-</div>
-<!-- /WS Form - Modal - Buttons -->
-
-</div>
-
-</div>
+				'wrapper_id'	=> 'wsf-modal-buttons-create',
+				'label'			=> __('Create', 'ws-form'),
+				'action'		=> 'wsf-template-add-modal-submit'
+			)
+		)
+	));
+?>
 <!-- /WS Form - Modal -->
 
 <!-- Form Actions -->

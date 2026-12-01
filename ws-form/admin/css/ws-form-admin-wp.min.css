@@ -85,7 +85,7 @@
 }
 
 .wsf-modal {
-  background-color: #FFFFFF;
+  background: linear-gradient(to bottom, transparent 36px, #FFFFFF 36px);
   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
   display: none;
   left: 50%;
@@ -95,13 +95,19 @@
 }
 
 .wsf-modal.wsf-modal-dialog {
+  bottom: 0;
   display: none;
   flex-direction: column;
+  height: -webkit-fit-content;
+  height: -moz-fit-content;
+  height: fit-content;
+  left: 0;
+  margin: auto;
   max-height: calc(100vh - 40px);
   max-width: calc(100vw - 40px);
   overflow: hidden;
-  -webkit-transform: translate(-50%, -50%);
-          transform: translate(-50%, -50%);
+  right: 0;
+  top: 0;
   width: 520px;
 }
 .wsf-modal.wsf-modal-dialog[style*=block] {
@@ -126,14 +132,6 @@
 #wsf-submit-export-columns-modal {
   height: min(680px, 100vh - 40px);
   width: 1000px;
-}
-#wsf-submit-export-columns-modal .wsf-submit-export-columns-modal-inner {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  height: 100%;
-  min-height: 0;
-  position: relative;
 }
 #wsf-submit-export-columns-modal .wsf-modal-content {
   display: flex;
@@ -182,6 +180,9 @@
   right: 0;
   top: 0;
 }
+.wsf-modal-title:has(> svg) {
+  background: linear-gradient(#FCFCFC, #FCFCFC) 4px 8px/28px 20px no-repeat, linear-gradient(to right, #002e5f 36px, #FCFCFC 36px);
+}
 .wsf-modal-title h2 {
   font-size: 18px;
   font-weight: 600;
@@ -190,26 +191,45 @@
   padding: 0;
 }
 
+.wsf-modal.wsf-modal-draggable .wsf-modal-title {
+  cursor: grab;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+      -ms-user-select: none;
+          user-select: none;
+}
+
 .wsf-modal-title svg {
-  height: 37px;
+  display: block;
+  height: 36px;
   left: 0;
   position: absolute;
-  top: -1px;
+  top: 0;
   width: 36px;
 }
 
 .wsf-modal-close {
   align-items: center;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
+  background: transparent;
+  border: 0;
+  box-sizing: border-box;
   color: #666666;
   cursor: pointer;
   display: flex;
   height: 36px;
   justify-content: center;
+  margin: 0;
   padding: 0;
   position: absolute;
   right: 0;
   top: 0;
   width: 36px;
+}
+.wsf-modal-close span {
+  display: flex;
 }
 .wsf-modal-close svg {
   display: block;
@@ -221,6 +241,10 @@
 }
 .wsf-modal-close:hover, .wsf-modal-close:focus {
   color: #1d2327;
+}
+.wsf-modal-close:focus-visible {
+  outline: 2px solid #418FDE;
+  outline-offset: -2px;
 }
 
 #wsf-confirm-modal .wsf-modal-content label {
@@ -297,8 +321,14 @@
   background: #FCFCFC;
   border-top: 1px solid #DFDFDF;
   display: grid;
+  gap: 8px;
   grid-template-columns: 1fr auto;
   padding: 8px 16px;
+}
+@media (max-width: 520px) {
+  .wsf-modal-buttons {
+    grid-template-columns: 1fr;
+  }
 }
 
 .wsf-modal .button.button-secondary,
@@ -315,6 +345,13 @@
 .wsf-modal .button.button-secondary:focus,
 .wsf-modal .button:not(.button-primary):focus {
   box-shadow: 0 0 0 1px #fff, 0 0 0 3px #418FDE;
+}
+.wsf-modal .button.button-secondary:disabled, .wsf-modal .button.button-secondary.disabled, .wsf-modal .button.button-secondary[disabled],
+.wsf-modal .button:not(.button-primary):disabled,
+.wsf-modal .button:not(.button-primary).disabled,
+.wsf-modal .button:not(.button-primary)[disabled] {
+  border-color: #dcdcde !important;
+  color: #a7aaad !important;
 }
 .wsf-modal .button.button-primary {
   background: #002E5D;
@@ -359,20 +396,20 @@
 }
 
 .wsf-modal-buttons-cancel {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
   float: none;
+  gap: 8px;
   justify-self: start;
-}
-.wsf-modal-buttons-cancel a {
-  color: #A00;
-  cursor: pointer;
-  text-decoration: underline;
-}
-.wsf-modal-buttons-cancel a:hover {
-  color: #DC3232;
 }
 
 .wsf-modal-buttons-primary {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
   float: none;
+  gap: 8px;
   justify-self: end;
 }
 

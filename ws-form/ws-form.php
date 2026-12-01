@@ -11,7 +11,7 @@
 	 * Plugin Name:       WS Form LITE - Drag & Drop Contact Form Builder
 	 * Plugin URI:        https://wsform.com/
 	 * Description:       Smart. Fast. Forms.
-	 * Version:           1.12.21
+	 * Version:           1.12.22
 	 * Requires at least: 5.5
 	 * Requires PHP:      7.2
 	 * Author:            WS Form
@@ -37,7 +37,7 @@
 	if(!is_plugin_active('ws-form-pro/ws-form.php')) {
 		// Constants
 		define('WS_FORM_NAME', 'ws-form');
-		define('WS_FORM_VERSION', '1.12.21');
+		define('WS_FORM_VERSION', '1.12.22');
 		define('WS_FORM_NAME_GENERIC', 'WS Form');
 		define('WS_FORM_NAME_PRESENTABLE', 'WS Form LITE');
 		define('WS_FORM_EDITION', 'basic');
@@ -182,6 +182,9 @@
 
 		// Maximum folder depth. 0 is a top-level folder.
 		define('WS_FORM_FORM_FOLDERS_DEPTH_MAX', 5);
+
+		// Diagnostics
+		define('WS_FORM_DIAGNOSTICS', false);
 	}
 
 	function ws_form_activate() {

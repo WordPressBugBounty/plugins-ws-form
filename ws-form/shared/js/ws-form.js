@@ -1734,11 +1734,16 @@
 				/(%25)+/i         // Block double-encoding
 			];
 
-			// Check for disallowed patterns in the URL
+			// Check for disallowed patterns in the URL and hash
+			var full_url = url + hash;
 			for (var pattern of disallowed_patterns) {
-				if (pattern.test(url)) {
+				if (pattern.test(full_url)) {
 					return '';
 				}
+			}
+
+			if (hash !== '') {
+				hash = '#' + hash.substring(1).replace(/[\s"'<>`]/g, encodeURIComponent);
 			}
 
 			// Reconstruct the URL to ensure it's properly formatted, appending the hash if present
@@ -6855,7 +6860,7 @@
 
 			var mask_field_label_wrapper = this.get_field_value_fallback(field.type, label_position, 'mask_field_label_wrapper', false, false, sub_type);
 			if(mask_field_label_wrapper !== false) {
-				var mask_field_label_wrapper_values = {'label': label_parsed};
+				var mask_field_label_wrapper_values = {'label': label_parsed, 'column_width_label': mask_values_field.column_width_label};
 				label_parsed = this.mask_parse(mask_field_label_wrapper, mask_field_label_wrapper_values);
 			}
 		}
@@ -7025,7 +7030,7 @@
 
 			var mask_field_wrapper = this.get_field_value_fallback(field.type, label_position, 'mask_field_wrapper', false, false, sub_type);
 			if(mask_field_wrapper !== false) {
-				var mask_field_wrapper_values = {'field': field_parsed};
+				var mask_field_wrapper_values = {'field': field_parsed, 'column_width_field': mask_values_field.column_width_field};
 				field_parsed = this.mask_parse(mask_field_wrapper, mask_field_wrapper_values);
 			}
 		}

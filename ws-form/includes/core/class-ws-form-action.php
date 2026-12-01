@@ -437,7 +437,7 @@
 		// Get actions configured for a form
 		// $row_id_filter = Filters by row ID (e.g. 3)
 		// $action_id_filter - Filters by action ID (e.g. search)
-		public function get_form_actions($form, $post_mode = false, $row_id_filter = 0, $action_id_filter = false) {
+		public static function get_form_actions($form, $post_mode = false, $row_id_filter = 0, $action_id_filter = false) {
 
 			$actions = array();
 

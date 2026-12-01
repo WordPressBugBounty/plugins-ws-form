@@ -241,6 +241,13 @@
 
 			register_rest_route(WS_FORM_RESTFUL_NAMESPACE, '/form/(?P<form_id>[\d]+)/full/', array('methods' => 'GET', 'callback' => array($plugin_api_form, 'api_get_full'), 'permission_callback' => function () { return WS_Form_Common::can_user('read_form'); }));
 
+			if(WS_Form_Common::diagnostics_enabled()) {
+
+				register_rest_route(WS_FORM_RESTFUL_NAMESPACE, '/form/(?P<form_id>[\d]+)/diagnostics/', array('methods' => 'POST', 'callback' => array($plugin_api_form, 'api_post_diagnostics'), 'permission_callback' => function () { return WS_Form_Common::can_user('read_form'); }));
+
+				register_rest_route(WS_FORM_RESTFUL_NAMESPACE, '/form/(?P<form_id>[\d]+)/diagnostics/fix/', array('methods' => 'POST', 'callback' => array($plugin_api_form, 'api_post_diagnostics_fix'), 'permission_callback' => function () { return WS_Form_Common::can_user('edit_form'); }));
+			}
+
 			// Intentionally public endpoint. This route serves published form data only and does not expose sensitive data.
 			register_rest_route(WS_FORM_RESTFUL_NAMESPACE, '/form/(?P<form_id>[\d]+)/published/', array('methods' => 'GET', 'callback' => array($plugin_api_form, 'api_get_published'), 'permission_callback' => function () { return true; }));
 

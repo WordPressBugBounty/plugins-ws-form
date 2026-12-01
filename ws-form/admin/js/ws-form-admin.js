@@ -2,6 +2,9 @@
 
 	'use strict';
 
+	// Modal class
+	$.WS_Form.Modal = window.WS_Form_Modal;
+
 	// Set is_admin
 	$.WS_Form.prototype.set_is_admin = function() { return true; }
 
@@ -1332,6 +1335,23 @@
 
 				$('[data-action="wsf-preview"]').on('click', function(e) { $.WS_Form.this.form_preview(e, $(this)); });
 			}
+
+			// Diagnostics
+			$('[data-action="wsf-diagnostics"]').off('click.wsf-diagnostics keydown.wsf-diagnostics').on('click.wsf-diagnostics', function(e) {
+
+				e.preventDefault();
+
+				$.WS_Form.this.diagnostics_open();
+
+			}).on('keydown.wsf-diagnostics', function(e) {
+
+				if((e.key === ' ') || (e.keyCode === 32)) {
+
+					e.preventDefault();
+
+					$.WS_Form.this.diagnostics_open();
+				}
+			});
 
 			// Upload form
 			$('[data-action="wsf-form-upload"]').on('click', function() {
@@ -15734,7 +15754,7 @@
 	// Confirm modal (replaces browser confirm())
 	$.WS_Form.prototype.confirm_modal = function(message, confirm_callback, options) {
 
-		if(typeof options !== 'object') { options = {}; }
+		if(typeof options !== 'object' || !options) { options = {}; }
 
 		var title = (typeof options.title !== 'undefined') ? options.title : this.language('confirm');
 		var confirm_label = (typeof options.confirm_label !== 'undefined') ? options.confirm_label : this.language('confirm');
@@ -15746,88 +15766,80 @@
 		var cancel_url = (typeof options.cancel_url !== 'undefined') ? options.cancel_url : false;
 		var html = (typeof options.html !== 'undefined') ? options.html : false;
 
-		// Build / reuse modal
-		var modal_obj = $('#wsf-confirm-modal');
-		var backdrop_obj = $('#wsf-confirm-modal-backdrop');
+		if(!this.confirm_modal_instance) {
 
-		if(!modal_obj.length) {
+			this.confirm_modal_instance = new WS_Form_Modal({
 
-			var icon_svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><path fill="#002e5f" d="M0 0v400h400V0H0zm336.6 118.9c6.7-.1 13.4 5.4 13.4 13.6-.1 7.4-5.9 13.4-13.4 13.4-8.1 0-13.6-6.7-13.5-13.7 0-7.3 6.1-13.5 13.5-13.3zm-124.4 6.5c-12 48.8-24 97.6-36.1 146.3 0 .2-.2.2-.2.4-.8.1-6 .2-10.4.2h-1.9c-2.1 0-3.7-.1-4.1-.1-.2-.2-.3-.4-.3-.6-.1-.2-.1-.5-.2-.7-1.5-6.6-2.9-13.2-4.4-19.8-2.8-12.2-5.5-24.4-8.2-36.6-2.3-10.2-4.5-20.4-6.8-30.6-.9-4.2-1.9-8.3-2.8-12.5-.6-3-1.1-6.1-1.7-9.1-1-5.5-2-11.2-3-16.7-.1-.4-.2-.8-.3-1.5-.2.6-.3.8-.4 1.1-1.5 9-3.4 17.9-5.2 26.8-.9 4.7-2.1 9.5-3.2 14.2-2.8 12.3-5.7 24.6-8.5 36.9-3.6 15.8-7.3 31.6-11 47.5-.1.5-.3 1-.4 1.5-.2.1-.5.2-.6.2H86.7c-.6-.3-.6-.8-.7-1.2-1.2-4.8-2.3-9.6-3.5-14.5-3.6-15.4-7.4-30.9-11-46.4-3.9-16.4-7.8-32.7-11.7-49.1-2.8-11.5-5.5-22.9-8.1-34.3-.2-.7-.5-1.4-.4-2.1 1.2-.2 11.9-.3 14-.1.1.3.2.7.4 1.1 2.4 10 4.7 19.9 7 29.9 2.5 10.7 5 21.4 7.5 32 1.8 7.8 3.7 15.6 5.5 23.3 1.7 7.4 3.2 14.8 4.7 22.2 1.4 6.8 2.8 13.7 4.3 20.5.1.5.2.9.4 1.3.1.2.3.2.6.3.2-.6.3-1.1.4-1.7 1.8-13.1 4.4-25.9 7.4-38.8 4.3-18.6 8.7-37.2 13.1-55.8l7.8-33.3c.1-.5.2-.9.4-1.4 1.7-.1 3.3 0 5-.1h5c1.7 0 3.3-.1 5 .1.2.6.3 1.2.5 1.7 3.8 16.1 7.6 32.2 11.4 48.2 3 12.7 6 25.3 8.9 38 1.3 5.5 2.3 11.2 3.4 16.8 1.3 6.9 2.5 13.8 3.7 20.6.3 1.7.6 3.2.9 4.9.1.3.2.6.7.6l.3-1.2c.8-5.1 1.8-10 2.9-15 3.9-18.1 8.2-36.1 12.4-54.3 3.6-15.2 7.1-30.4 10.7-45.6 1-4.5 2.1-9 3.2-13.5.1-.3.2-.7.4-1.1 1.2-.2 2.4-.1 3.5-.1h6.8c1.2 0 2.4-.2 3.6.2-.8.5-.8.7-.9 1zm86.3 124.5c-3.6 11.5-11.3 19.1-22.8 22.8-3.2 1-6.6 1.7-10 2-5.2.6-10.4.5-15.7-.1-7-.7-13.8-2.7-20.2-5.9-1.2-.6-2.4-1.2-3.5-2.1.6-1.6 5.4-9.7 6.2-10.7.3.2.6.2.9.5 1.7 1.1 3.5 1.8 5.4 2.5 3.2 1.1 6.3 2.1 9.7 2.8 5.1.9 10.1 1.3 15.3.8 12.9-1.4 19.2-10 21.3-18 1.5-5.6 1.6-11.3.2-16.9-.9-3.9-2.8-7.3-5.4-10.2-1.8-2-3.8-3.8-5.9-5.4-4.2-3.3-8.7-6.2-13.3-8.9-4.7-2.8-9.3-5.5-13.8-8.6-2.9-2.1-5.9-4.1-8.4-6.6-3.7-3.6-6.7-7.7-8.9-12.4-1.8-3.9-2.8-8.1-3.2-12.3-.2-2.5-.2-5.1-.1-7.7.6-8.8 4.2-16.2 10.6-22.3 5.9-5.5 12.8-8.9 20.6-10.4 5.3-1 10.7-1.2 16.1-.7 7.4.6 14.5 2.5 21.1 5.9 1.3.7 2.6 1.4 3.9 2.2.3.2.6.5.9.6-.5 1.3-3.8 7.1-5.7 10.1-.2.2-.3.4-.6.6l-1.2-.6c-5.4-3.1-11.1-5.3-17.2-6.2-5.6-.9-11.2-.9-16.7.5-2.8.7-5.4 1.7-7.8 3.3-5.9 3.9-9.3 9.3-10.2 16.2-.6 4.5-.2 8.9 1.2 13.3 1.1 3.5 3 6.5 5.5 9 2.6 2.6 5.5 4.8 8.5 7 3.3 2.3 6.8 4.4 10.3 6.5 5.8 3.4 11.5 7 16.8 11 2.3 1.7 4.6 3.6 6.6 5.6 5.9 5.9 9.5 13 10.6 21.2 1.4 7.2 1.1 14.5-1.1 21.6zm38 26.4c-7.5.1-13.5-6.2-13.5-13.5 0-6.7 5.4-13.5 13.5-13.4 7.4 0 13.4 5.9 13.4 13.4.1 8-6.5 13.6-13.4 13.5zm-.1-64.8c-7.9-.1-13.4-6.6-13.4-13.4 0-7.7 6.4-13.7 13.5-13.5 6.4-.2 13.4 5.1 13.5 13.5 0 7.4-6.1 13.5-13.6 13.4z"></path></svg>';
+				id: 'wsf-confirm-modal',
+				close_label: close_label,
+				buttons: {
 
-			var modal_html = '';
-			modal_html += '<div id="wsf-confirm-modal-backdrop" class="wsf-modal-backdrop" style="display:none;"></div>';
-			modal_html += '<div id="wsf-confirm-modal" class="wsf-modal wsf-modal-dialog" style="display:none;">';
-			modal_html += '<div class="wsf-modal-title">' + icon_svg + '<h2></h2></div>';
-			var close_icon = ($.WS_Form.settings_form && $.WS_Form.settings_form.icons && $.WS_Form.settings_form.icons['delete']) ? this.svg('delete') : '';
-			modal_html += '<div class="wsf-modal-close" data-action="wsf-close">' + close_icon + '</div>';
-			modal_html += '<div class="wsf-modal-content"></div>';
-			modal_html += '<div class="wsf-modal-buttons">';
-			modal_html += '<div class="wsf-modal-buttons-cancel"><button type="button" class="button" data-action="wsf-cancel"></button></div>';
-			modal_html += '<div class="wsf-modal-buttons-primary"><button type="button" class="button" data-action="wsf-confirm"></button></div>';
-			modal_html += '</div>';
-			modal_html += '</div>';
+					cancel: { action: 'wsf-cancel' },
+					primary: { action: 'wsf-confirm' }
+				},
+				on_close: function(reason) {
 
-			var append_target = $('#wpbody').length ? $('#wpbody') : $('body');
-			append_target.append(modal_html);
+					var modal_obj = this.modal_obj;
+					var cb_cancel = modal_obj.data('wsf-cancel-callback');
 
-			modal_obj = $('#wsf-confirm-modal');
-			backdrop_obj = $('#wsf-confirm-modal-backdrop');
+					modal_obj.data('wsf-confirm-callback', false);
+					modal_obj.data('wsf-cancel-callback', false);
+					modal_obj.data('wsf-confirm-url', false);
+					modal_obj.data('wsf-cancel-url', false);
 
-			// Bind once
-			$(document).on('keydown.wsf_confirm_modal', function(e) {
+					if(
+						((reason === 'escape') || (reason === 'backdrop') || (reason === 'close') || (reason === 'cancel')) &&
+						(typeof cb_cancel === 'function')
+					) {
+						cb_cancel();
+					}
+				},
+				on_action: function(action, button_obj, e) {
 
-				if((e.keyCode == 27) && $('#wsf-confirm-modal').is(':visible')) {
+					var modal_obj = this.modal_obj;
 
-					$.WS_Form.this.confirm_modal_close(true);
-				}
-			});
+					if(action === 'wsf-cancel') {
 
-			backdrop_obj.on('click', function() {
+						e.preventDefault();
 
-				$.WS_Form.this.confirm_modal_close(true);
-			});
+						var url_cancel = modal_obj.data('wsf-cancel-url');
+						if(url_cancel) {
 
-			$('[data-action="wsf-close"]', modal_obj).on('click', function(e) {
+							this.close('cancel_url');
+							window.open(url_cancel, '_blank');
+							return;
+						}
 
-				e.preventDefault();
-				$.WS_Form.this.confirm_modal_close(true);
-			});
+						this.close('cancel');
+						return;
+					}
 
-			$('[data-action="wsf-cancel"]', modal_obj).on('click', function(e) {
+					if(action === 'wsf-confirm') {
 
-				e.preventDefault();
+						e.preventDefault();
 
-				var cancel_url = modal_obj.data('wsf-cancel-url');
-				if(cancel_url) {
+						var url_confirm = modal_obj.data('wsf-confirm-url');
+						var cb_confirm = modal_obj.data('wsf-confirm-callback');
 
-					$.WS_Form.this.confirm_modal_close(false);
-					window.open(cancel_url, '_blank');
-					return;
-				}
+						this.close('confirm');
 
-				$.WS_Form.this.confirm_modal_close(true);
-			});
+						if(url_confirm) {
 
-			$('[data-action="wsf-confirm"]', modal_obj).on('click', function(e) {
+							window.open(url_confirm, '_blank');
+							return;
+						}
 
-				e.preventDefault();
+						if(typeof cb_confirm === 'function') {
 
-				var confirm_url = modal_obj.data('wsf-confirm-url');
-				var callback = modal_obj.data('wsf-confirm-callback');
-				$.WS_Form.this.confirm_modal_close(false);
-
-				if(confirm_url) {
-
-					window.open(confirm_url, '_blank');
-					return;
-				}
-
-				if(typeof callback === 'function') {
-
-					callback();
+							cb_confirm();
+						}
+					}
 				}
 			});
 		}
+
+		var modal = this.confirm_modal_instance;
+		var modal_obj = modal.modal_obj;
 
 		// Store callbacks / URLs
 		modal_obj.data('wsf-confirm-callback', (typeof confirm_callback === 'function') ? confirm_callback : false);
@@ -15836,8 +15848,8 @@
 		modal_obj.data('wsf-cancel-url', cancel_url);
 
 		// Title
-		$('.wsf-modal-title h2', modal_obj).text(title);
-		$('.wsf-modal-close', modal_obj).attr('title', close_label);
+		modal.set_title(title);
+		$('.wsf-modal-close', modal_obj).attr({'title': close_label, 'aria-label': close_label});
 
 		// Message(s)
 		var messages = [];
@@ -15862,41 +15874,22 @@
 			message_html = this.replace_all(message_html, '\n', '<br />');
 			content_html += '<p>' + message_html + '</p>';
 		}
-		$('.wsf-modal-content', modal_obj).html(content_html);
+		modal.set_content(content_html);
 
 		// Buttons
-		$('.wsf-modal-buttons-cancel button', modal_obj).text(cancel_label);
-		var confirm_button_obj = $('.wsf-modal-buttons-primary button', modal_obj);
-		confirm_button_obj.text(confirm_label);
-		confirm_button_obj.attr('class', 'button ' + confirm_button_class);
+		modal.cancel_button_obj().text(cancel_label);
+		modal.primary_button_obj().text(confirm_label).attr('class', 'button ' + confirm_button_class);
 
 		// Show
-		backdrop_obj.show();
-		modal_obj.show();
+		modal.open();
 	}
 
 	// Confirm modal - Close
 	$.WS_Form.prototype.confirm_modal_close = function(run_cancel_callback) {
 
-		if(typeof run_cancel_callback === 'undefined') { run_cancel_callback = false; }
+		if(!this.confirm_modal_instance) { return; }
 
-		var modal_obj = $('#wsf-confirm-modal');
-		if(!modal_obj.length || !modal_obj.is(':visible')) { return; }
-
-		var cancel_callback = modal_obj.data('wsf-cancel-callback');
-
-		modal_obj.hide();
-		$('#wsf-confirm-modal-backdrop').hide();
-
-		modal_obj.data('wsf-confirm-callback', false);
-		modal_obj.data('wsf-cancel-callback', false);
-		modal_obj.data('wsf-confirm-url', false);
-		modal_obj.data('wsf-cancel-url', false);
-
-		if(run_cancel_callback && (typeof cancel_callback === 'function')) {
-
-			cancel_callback();
-		}
+		this.confirm_modal_instance.close(run_cancel_callback ? 'cancel' : 'programmatic');
 	}
 
 	// Popover - Render
@@ -17211,49 +17204,48 @@
 			$('#ws-form-action-do').trigger('submit');
 		});
 
-		// Modal - Close
-		$('[data-action="wsf-close"]', $('#wsf-template-add-modal')).on('click', function() {
+		// Modal - Template add
+		this.template_add_modal = new WS_Form_Modal({
 
-			// Close modal
-			$.WS_Form.this.template_form_add_modal_close();
-		});
+			id: 'wsf-template-add-modal',
+			on_action: function(action, button_obj, e) {
 
-		// Click event - Add from action
-		$('[data-action="wsf-template-add-modal-submit"]', $('#wsf-template-add-modal')).on('click', function() {
+				if(action !== 'wsf-template-add-modal-submit') { return; }
 
-			// Scroll to top of page
-			$(window).scrollTop(0);
+				e.preventDefault();
 
-			// Close modal
-			$('#wsf-template-add-modal').hide();
-			$('#wsf-template-add-modal-backdrop').hide();
-			$(document).off('keydown');
+				// Scroll to top of page
+				$(window).scrollTop(0);
 
-			// Show loading message (Avoids double clicks)
-			$.WS_Form.this.template_form_loading_on();
+				// Close modal
+				$.WS_Form.this.template_form_add_modal_close();
 
-			// Set values
-			$('#ws-form-id').val($(this).attr('data-id'));
-			$('#ws-form-action').val($(this).attr('data-action'));
-			$('#ws-form-action-id').val($(this).attr('data-action-id'));
-			$('#ws-form-list-id').val($(this).attr('data-list-id'));
+				// Show loading message (Avoids double clicks)
+				$.WS_Form.this.template_form_loading_on();
 
-			// Remove old pass through fields
-			$('#ws-form-action-do [data-form-add-modal-pass-through]').remove();
+				// Set values
+				$('#ws-form-id').val(button_obj.attr('data-id'));
+				$('#ws-form-action').val(button_obj.attr('data-submit-action'));
+				$('#ws-form-action-id').val(button_obj.attr('data-action-id'));
+				$('#ws-form-list-id').val(button_obj.attr('data-list-id'));
 
-			// Pass through modal fields. Set values in the DOM so quotes are kept.
-			var form_fields = $('input, select, textarea', '#wsf-template-add-modal-form');
-			form_fields.each(function() {
+				// Remove old pass through fields
+				$('#ws-form-action-do [data-form-add-modal-pass-through]').remove();
 
-				var pass_through = $('<input type="hidden" data-form-add-modal-pass-through />');
-				pass_through.attr('name', $(this).attr('name'));
-				pass_through.val($(this).val());
+				// Pass through modal fields. Set values in the DOM so quotes are kept.
+				var form_fields = $('input, select, textarea', '#wsf-template-add-modal-form');
+				form_fields.each(function() {
 
-				$('#ws-form-action-do').append(pass_through);
-			});
+					var pass_through = $('<input type="hidden" data-form-add-modal-pass-through />');
+					pass_through.attr('name', $(this).attr('name'));
+					pass_through.val($(this).val());
 
-			// Submit
-			$('#ws-form-action-do').trigger('submit');
+					$('#ws-form-action-do').append(pass_through);
+				});
+
+				// Submit
+				$('#ws-form-action-do').trigger('submit');
+			}
 		});
 
 		// Open modal - List sub
@@ -17294,13 +17286,14 @@
 
 			// Setup buttons
 			var modal_button = modal_form.button;
+			var create_button_obj = $.WS_Form.this.template_add_modal.primary_button_obj();
 
 			if(modal_button && modal_button.url) {
 
 				// Link button (e.g. shown when prerequisites must be configured before a form can be created)
 
 				// Hide create button
-				$('#wsf-modal-buttons-create button').hide();
+				create_button_obj.hide();
 
 				// Build link button if it does not exist yet
 				if(!$('#wsf-modal-buttons-link').length) {
@@ -17318,22 +17311,22 @@
 				$('#wsf-modal-buttons-link').hide();
 
 				// Show create button
-				$('#wsf-modal-buttons-create button').show();
+				create_button_obj.show();
 
 				// Template ID
-				$('#wsf-modal-buttons-create button').attr('data-id', $(this).attr('data-id'));
+				create_button_obj.attr('data-id', $(this).attr('data-id'));
 
 				// Action
-				$('#wsf-modal-buttons-create button').attr('data-action', modal_form.action);
+				create_button_obj.attr('data-submit-action', modal_form.action);
 
 				// Action ID
-				$('#wsf-modal-buttons-create button').attr('data-action-id', $(this).attr('data-action-id'));
+				create_button_obj.attr('data-action-id', $(this).attr('data-action-id'));
 
 				// List ID
-				$('#wsf-modal-buttons-create button').attr('data-list-id', $(this).attr('data-list-id'));
+				create_button_obj.attr('data-list-id', $(this).attr('data-list-id'));
 
 				// Disable create button
-				$('#wsf-modal-buttons-create button').prop('disabled', true);
+				create_button_obj.prop('disabled', true);
 			}
 
 			// Generate form
@@ -17388,27 +17381,12 @@
 				form_html += '</div>';
 			}
 
-			// Set modal title
-			$('#wsf-template-add-modal .wsf-modal-title h2').html(modal_form.label);
-
-			// Set modal form
+			// Set modal title and form
+			$.WS_Form.this.template_add_modal.set_title(modal_form.label, true);
 			$('#wsf-template-add-modal-form').html(form_html);
 
 			// Show modal
-			$('#wsf-template-add-modal-backdrop').show();
-			$('#wsf-template-add-modal').show();
-
-			// Escape key
-			$(document).on('keydown', function(e) {
-
-				var keyCode = e.keyCode || e.which;
-
-				if(keyCode === 27) { 
-
-					// Close modal
-					$.WS_Form.this.template_form_add_modal_close();
-				}
-			});
+			$.WS_Form.this.template_add_modal.open();
 
 			// Get form fields
 			var form_fields = $('input, select, textarea', '#wsf-template-add-modal-form');
@@ -17416,7 +17394,7 @@
 			// Validation
 			form_fields.on('change input', function() {
 
-				$('#wsf-modal-buttons-create button').prop('disabled', !$(this).closest('form')[0].checkValidity());
+				create_button_obj.prop('disabled', !$(this).closest('form')[0].checkValidity());
 			});
 
 			// Focus
@@ -17470,13 +17448,6 @@
 			}
 		});
 
-		// Click modal backdrop
-		$(document).on('click', '#wsf-template-add-modal-backdrop', function(e) {
-
-			// Close modal
-			$.WS_Form.this.template_form_add_modal_close();
-		});
-
 		// Action API method events
 		this.api_reload_init(template_add_obj, function(obj, action_id, action_api_method) {
 
@@ -17517,9 +17488,10 @@
 	// Close modal
 	$.WS_Form.prototype.template_form_add_modal_close = function() {
 
-		$('#wsf-template-add-modal').hide();
-		$('#wsf-template-add-modal-backdrop').hide();
-		$(document).keydown = null;
+		if(this.template_add_modal) {
+
+			this.template_add_modal.close();
+		}
 	}
 
 	// Template - Show loading div
@@ -19419,13 +19391,10 @@
 			var id = $(this).attr('data-id');
 			var action = $(this).attr('data-action');
 
-			// Export column picker / dual-list controls its own handlers
+			// Modals and dual-list controls manage their own actions
 			if(
-				action &&
-				(
-					(action.indexOf('wsf-submit-export-columns-') === 0) ||
-					(action.indexOf('wsf-dual-list-') === 0)
-				)
+				$(this).closest('.wsf-modal').length ||
+				(action && (action.indexOf('wsf-dual-list-') === 0))
 			) {
 				return;
 			}
@@ -19486,18 +19455,26 @@
 		});
 
 		// Export columns modal
-		$(document).off('click.wsfSubmitExportColumns').on('click.wsfSubmitExportColumns', '#wsf-submit-export-columns-modal-backdrop, [data-action="wsf-submit-export-columns-close"]', function(e) {
+		this.submit_export_columns_modal = new WS_Form_Modal({
 
-			e.preventDefault();
-			e.stopPropagation();
-			$.WS_Form.this.submit_export_columns_modal_hide();
-		});
+			id: 'wsf-submit-export-columns-modal',
+			on_open: function() {
 
-		$(document).off('click.wsfSubmitExportColumnsExport').on('click.wsfSubmitExportColumnsExport', '[data-action="wsf-submit-export-columns-export"]', function(e) {
+				$.WS_Form.this.submit_export_columns_error_hide();
+			},
+			on_close: function() {
 
-			e.preventDefault();
-			e.stopPropagation();
-			$.WS_Form.this.submit_export_columns_start();
+				$.WS_Form.this.submit_export_columns_error_hide();
+			},
+			on_action: function(action, button_obj, e) {
+
+				if(action === 'wsf-submit-export-columns-export') {
+
+					e.preventDefault();
+					e.stopPropagation();
+					$.WS_Form.this.submit_export_columns_start();
+				}
+			}
 		});
 	}
 
@@ -19753,17 +19730,19 @@
 	// Submit export columns modal - Show
 	$.WS_Form.prototype.submit_export_columns_modal_show = function() {
 
-		this.submit_export_columns_error_hide();
-		$('#wsf-submit-export-columns-modal-backdrop').show();
-		$('#wsf-submit-export-columns-modal').show();
+		if(this.submit_export_columns_modal) {
+
+			this.submit_export_columns_modal.open();
+		}
 	}
 
 	// Submit export columns modal - Hide
 	$.WS_Form.prototype.submit_export_columns_modal_hide = function() {
 
-		this.submit_export_columns_error_hide();
-		$('#wsf-submit-export-columns-modal').hide();
-		$('#wsf-submit-export-columns-modal-backdrop').hide();
+		if(this.submit_export_columns_modal) {
+
+			this.submit_export_columns_modal.close();
+		}
 	}
 
 	// Submit export columns modal - Error show
@@ -21284,6 +21263,887 @@
 		return key;
 	}
 
+	// Diagnostics
+	$.WS_Form.prototype.diagnostics_open = function(refresh) {
+
+		this.diagnostics_token = (this.diagnostics_token || 0) + 1;
+
+		var token = this.diagnostics_token;
+
+		this.diagnostics_bind();
+
+		if(this.diagnostics_copy_timeout) {
+
+			clearTimeout(this.diagnostics_copy_timeout);
+			this.diagnostics_copy_timeout = null;
+		}
+
+		var copy_button = $('#wsf-diagnostics-modal [data-action="wsf-diagnostics-copy"]');
+
+		if(copy_button.length && copy_button.attr('data-label-copy')) {
+
+			copy_button.text(copy_button.attr('data-label-copy'));
+		}
+
+		$('#wsf-diagnostics-modal [data-action="wsf-diagnostics-copy"], #wsf-diagnostics-modal [data-action="wsf-diagnostics-download"]').prop('disabled', true);
+
+		var queue = [];
+
+		$('#wsf-diagnostics-results .wsf-diagnostics-row[data-diagnostics-run="1"]').each(function() {
+
+			var row = $(this);
+
+			queue.push({
+
+				id: row.attr('data-check-id'),
+				group: row.attr('data-diagnostics-group'),
+				group_label: row.attr('data-group-label'),
+				label: row.attr('data-check-label') || $('.wsf-diagnostics-name', row).text()
+			});
+		});
+
+		for(var index = 0; index < queue.length; index++) {
+
+			this.diagnostics_render({
+
+				id: queue[index].id,
+				group: queue[index].group,
+				group_label: queue[index].group_label,
+				label: queue[index].label,
+				status: 'pending',
+				message: ''
+			});
+		}
+
+		$('#wsf-diagnostics-results').scrollTop(0);
+		this.diagnostics_queue = queue;
+		this.diagnostics_index = 0;
+		this.diagnostics_modal.open();
+
+		if(queue.length === 0) {
+
+			this.diagnostics_progress(1, 1, this.language('diagnostics_done'), true);
+
+			return;
+		}
+
+		this.diagnostics_next(token, !!refresh);
+	}
+
+	$.WS_Form.prototype.diagnostics_bind = function() {
+
+		if(this.diagnostics_bound) { return; }
+
+		this.diagnostics_bound = true;
+
+		var ws_this = this;
+
+		this.diagnostics_modal = new WS_Form_Modal({
+
+			id: 'wsf-diagnostics-modal',
+			on_close: function() {
+
+				ws_this.diagnostics_token = (ws_this.diagnostics_token || 0) + 1;
+			},
+			on_action: function(action, button_obj, e) {
+
+				if(action === 'wsf-diagnostics-again') {
+
+					e.preventDefault();
+
+					if(button_obj.prop('disabled')) { return; }
+
+					var was_focused = document.activeElement === button_obj[0];
+
+					ws_this.diagnostics_open(true);
+
+					if(was_focused && ws_this.diagnostics_modal) {
+
+						var close_btn = ws_this.diagnostics_modal.cancel_button_obj();
+
+						if(close_btn.length && (typeof close_btn[0].focus === 'function')) {
+
+							close_btn[0].focus();
+						}
+					}
+
+				} else if(action === 'wsf-diagnostics-copy') {
+
+					e.preventDefault();
+
+					if(button_obj.prop('disabled')) { return; }
+
+					ws_this.diagnostics_copy_report(button_obj);
+
+				} else if(action === 'wsf-diagnostics-download') {
+
+					e.preventDefault();
+
+					if(button_obj.prop('disabled')) { return; }
+
+					ws_this.diagnostics_download_report();
+				}
+			}
+		});
+
+		$('#wsf-diagnostics-results').on('click.wsf-diagnostics', '[data-diagnostics-fix]', function(e) {
+
+			e.preventDefault();
+
+			ws_this.diagnostics_fix($(this));
+		});
+
+		$('#wsf-diagnostics-results').on('click.wsf-diagnostics', '[data-diagnostics-retest]', function(e) {
+
+			e.preventDefault();
+
+			ws_this.diagnostics_retest($(this).attr('data-check-id'));
+		});
+
+		$('#wsf-diagnostics-results').on('click.wsf-diagnostics', 'button.wsf-diagnostics-summary', function() {
+
+			var row = $(this).closest('.wsf-diagnostics-row');
+			var open = !row.hasClass('wsf-diagnostics-open');
+
+			row.toggleClass('wsf-diagnostics-open', open);
+			$('.wsf-diagnostics-detail', row).prop('hidden', !open);
+			$(this).attr('aria-expanded', open ? 'true' : 'false');
+		});
+	}
+
+	$.WS_Form.prototype.diagnostics_close = function(reason) {
+
+		if(this.diagnostics_modal && this.diagnostics_modal.is_open()) {
+
+			this.diagnostics_modal.close(reason);
+
+		} else {
+
+			this.diagnostics_token = (this.diagnostics_token || 0) + 1;
+		}
+	}
+
+	$.WS_Form.prototype.diagnostics_next = function(token, refresh) {
+
+		var ws_this = this;
+		var queue = this.diagnostics_queue || [];
+
+		if(token !== this.diagnostics_token) { return; }
+
+		if(this.diagnostics_index >= queue.length) {
+
+			this.diagnostics_progress(queue.length, queue.length, this.diagnostics_summary(), true);
+
+			return;
+		}
+
+		var check = queue[this.diagnostics_index];
+		var status_text = this.language('diagnostics_checking_item', false, false);
+		var group_label = check.group_label ? check.group_label : this.diagnostics_group_label(check.group);
+
+		status_text = String(status_text).replace('%1$s', group_label);
+		status_text = status_text.replace('%2$s', check.label);
+
+		this.diagnostics_render({
+
+			id: check.id,
+			group: check.group,
+			group_label: group_label,
+			label: check.label,
+			status: 'running',
+			message: ''
+		});
+
+		this.diagnostics_progress(this.diagnostics_index, queue.length, status_text, false);
+
+		var list = document.getElementById('wsf-diagnostics-results');
+		var running_row = $('.wsf-diagnostics-row', $('#wsf-diagnostics-results')).filter(function() { return $(this).attr('data-check-id') === String(check.id); });
+
+		if(list && running_row.length) {
+
+			var list_rect = list.getBoundingClientRect();
+			var row_rect = running_row[0].getBoundingClientRect();
+
+			if(row_rect.bottom > (list_rect.bottom - 24)) {
+
+				list.scrollTop += row_rect.bottom - list_rect.bottom + 24;
+
+			} else if(row_rect.top < list_rect.top) {
+
+				list.scrollTop -= list_rect.top - row_rect.top;
+			}
+		}
+
+		this.api_call('form/' + this.form_id + '/diagnostics/', 'POST', {
+
+			check_id: check.id,
+			refresh: refresh ? 1 : 0
+
+		}, function(response) {
+
+			if(token !== ws_this.diagnostics_token) { return; }
+
+			var checks = (response && response.data && Array.isArray(response.data.checks)) ? response.data.checks : [];
+
+			if((checks.length === 0) && (check.id !== 'addons')) {
+
+				ws_this.diagnostics_render({
+
+					id: check.id,
+					group: check.group,
+					label: check.label,
+					status: 'unavailable',
+					message: ''
+				});
+			}
+
+			for(var index = 0; index < checks.length; index++) {
+
+				ws_this.diagnostics_render(checks[index]);
+			}
+
+			ws_this.diagnostics_index++;
+			ws_this.diagnostics_next(token, refresh);
+
+		}, function() {
+
+			if(token !== ws_this.diagnostics_token) { return; }
+
+			ws_this.diagnostics_render({
+
+				id: check.id,
+				group: check.group,
+				label: check.label,
+				status: 'unavailable',
+				message: ''
+			});
+
+			ws_this.diagnostics_index++;
+			ws_this.diagnostics_next(token, refresh);
+
+		}, false, true, true);
+	}
+
+	$.WS_Form.prototype.diagnostics_announce = function(message) {
+
+		var live_obj = $('#wsf-diagnostics-live');
+
+		if(!live_obj.length) { return; }
+
+		live_obj.text('');
+
+		if(!message) { return; }
+
+		setTimeout(function() {
+
+			live_obj.text(String(message));
+
+		}, 20);
+	}
+
+	$.WS_Form.prototype.diagnostics_progress = function(value, max, label, done) {
+
+		if(max < 1) { max = 1; }
+
+		var clamped = Math.max(0, Math.min(max, value));
+		var pct = Math.max(0, Math.min(100, (clamped / max) * 100));
+		var button = this.diagnostics_modal.primary_button_obj();
+
+		$('#wsf-diagnostics-progress').attr({'aria-valuemax': String(max), 'aria-valuenow': String(clamped)});
+		$('#wsf-diagnostics-progress-bar').css('width', pct + '%');
+		$('#wsf-diagnostics-status').text(label);
+		$('#wsf-diagnostics-count').text(clamped + ' / ' + max);
+		button.prop('disabled', !done).text(this.language(done ? 'diagnostics_test_again' : 'diagnostics_running_label', false, false));
+		$('#wsf-diagnostics-modal [data-action="wsf-diagnostics-copy"], #wsf-diagnostics-modal [data-action="wsf-diagnostics-download"]').prop('disabled', !done);
+
+		if(done) {
+
+			this.diagnostics_announce(label);
+
+		} else if(clamped === 0) {
+
+			this.diagnostics_announce(this.language('diagnostics_running_label', false, false));
+		}
+	}
+
+	$.WS_Form.prototype.diagnostics_report_text = function() {
+
+		var clean = function(val) {
+
+			return String(val == null ? '' : val).replace(/[\r\n]+/g, ' ').trim();
+		};
+
+		var lines = [];
+		var modal_title = clean($('#wsf-diagnostics-modal .wsf-modal-title h2').text()) || clean(this.language('diagnostics', false, false));
+		var form_id_safe = parseInt(this.form_id, 10);
+		var form_label = (this.form && this.form.label) ? clean(this.form.label) : '';
+		var form_id_text = (form_id_safe > 0) ? clean(this.language('diagnostics_id', String(form_id_safe), false)) : '';
+		var form_display = form_label ? (form_label + (form_id_text ? (' (' + form_id_text + ')') : '')) : (form_id_text || '-');
+		var summary_parts = this.diagnostics_summary_parts();
+		var summary_text = summary_parts.length ? clean(summary_parts.join(', ')) : clean($('#wsf-diagnostics-status').text());
+
+		lines.push('## ' + modal_title);
+		lines.push(clean(this.language('diagnostics_report_form', false, false)) + ': ' + form_display);
+
+		if(summary_text !== '') {
+
+			lines.push(clean(this.language('diagnostics_report_summary', false, false)) + ': ' + summary_text);
+		}
+
+		lines.push('');
+
+		$('#wsf-diagnostics-results .wsf-diagnostics-group').each(function() {
+
+			var group_obj = $(this);
+			var group_title = clean($('.wsf-diagnostics-group-label', group_obj).first().text());
+			var group_lines = [];
+
+			$('.wsf-diagnostics-row', group_obj).each(function() {
+
+				var row_obj = $(this);
+				var status = row_obj.attr('data-status') || '';
+
+				if(status === 'upgrade') { return; }
+
+				var name = clean($('.wsf-diagnostics-name', row_obj).first().text()) || clean(row_obj.attr('data-check-label'));
+				var state = clean($('.wsf-diagnostics-state', row_obj).first().text());
+
+				if(!name) { return; }
+
+				group_lines.push(name + (state ? (': ' + state) : ''));
+
+				var message = clean($('.wsf-diagnostics-message', row_obj).first().text());
+
+				if(message !== '') {
+
+					group_lines.push('  ' + message);
+				}
+
+				$('dl.wsf-diagnostics-details > dt', row_obj).each(function() {
+
+					var dt_obj = $(this);
+					var dd_obj = dt_obj.next('dd');
+					var detail_label = clean(dt_obj.text());
+					var detail_value = dd_obj.length ? clean(dd_obj.text()) : '';
+
+					if(detail_label && detail_value) {
+
+						group_lines.push('  ' + detail_label + ': ' + detail_value);
+					}
+				});
+			});
+
+			if(group_lines.length) {
+
+				if(group_title !== '') { lines.push('## ' + group_title); }
+
+				lines = lines.concat(group_lines);
+				lines.push('');
+			}
+		});
+
+		return lines.join('\n').trim();
+	}
+
+	$.WS_Form.prototype.diagnostics_copy_report = function(button_obj) {
+
+		var ws_this = this;
+		var text = this.diagnostics_report_text();
+
+		if(!text) { return; }
+
+		var show_copied = function() {
+
+			var label_copy = button_obj.attr('data-label-copy');
+			var label_copied = button_obj.attr('data-label-copied');
+
+			if(!label_copy || !label_copied) { return; }
+
+			button_obj.text(label_copied);
+			ws_this.diagnostics_announce(label_copied);
+
+			if(ws_this.diagnostics_copy_timeout) {
+
+				clearTimeout(ws_this.diagnostics_copy_timeout);
+			}
+
+			ws_this.diagnostics_copy_timeout = setTimeout(function() {
+
+				button_obj.text(label_copy);
+				ws_this.diagnostics_copy_timeout = null;
+
+			}, 1800);
+		};
+
+		var copy_to_obj = $('<textarea></textarea>').prop('readonly', true).css({position: 'fixed', left: '-9999px', top: '0'});
+		$('#wsf-diagnostics-modal').append(copy_to_obj);
+		copy_to_obj.val(text);
+		copy_to_obj[0].select();
+		var copied = false;
+
+		try {
+
+			copied = document.execCommand('copy');
+
+		} catch(e) {
+
+			copied = false;
+		}
+
+		copy_to_obj.remove();
+
+		if(button_obj && button_obj.length && (typeof button_obj[0].focus === 'function')) {
+
+			button_obj[0].focus();
+		}
+
+		if(copied) {
+
+			show_copied();
+
+		} else if(navigator.clipboard && (typeof navigator.clipboard.writeText === 'function')) {
+
+			navigator.clipboard.writeText(text).then(show_copied).catch(function() {});
+		}
+	}
+
+	$.WS_Form.prototype.diagnostics_download_report = function() {
+
+		var text = this.diagnostics_report_text();
+
+		if(!text) { return; }
+
+		var form_id_safe = parseInt(this.form_id, 10);
+		var filename = (form_id_safe > 0) ? ('ws-form-diagnostics-report-' + form_id_safe + '.txt') : 'ws-form-diagnostics-report.txt';
+		var blob = new Blob([text], {type: 'text/plain;charset=utf-8'});
+		var url = (window.URL || window.webkitURL).createObjectURL(blob);
+		var link_obj = document.createElement('a');
+		link_obj.href = url;
+		link_obj.download = filename;
+		link_obj.rel = 'noopener';
+		document.body.appendChild(link_obj);
+		link_obj.click();
+		document.body.removeChild(link_obj);
+		(window.URL || window.webkitURL).revokeObjectURL(url);
+	}
+
+	$.WS_Form.prototype.diagnostics_summary_parts = function() {
+
+		var rows = $('#wsf-diagnostics-results .wsf-diagnostics-row');
+		var pass = rows.filter('[data-status="pass"]').length;
+		var error = rows.filter('[data-status="error"], [data-status="fail"]').length;
+		var warn = rows.filter('[data-status="warn"], [data-status="unavailable"]').length;
+		var recommended = rows.filter('[data-status="recommended"]').length;
+		var parts = [];
+
+		if(pass) { parts.push(this.language('diagnostics_count_passed', String(pass), false)); }
+
+		if(error === 1) { parts.push(this.language('diagnostics_count_error', '1', false)); }
+		else if(error > 1) { parts.push(this.language('diagnostics_count_errors', String(error), false)); }
+
+		if(warn === 1) { parts.push(this.language('diagnostics_count_warning', '1', false)); }
+		else if(warn > 1) { parts.push(this.language('diagnostics_count_warnings', String(warn), false)); }
+
+		if(recommended) { parts.push(this.language('diagnostics_count_recommended', String(recommended), false)); }
+
+		return parts;
+	}
+
+	$.WS_Form.prototype.diagnostics_summary = function() {
+
+		var parts = this.diagnostics_summary_parts();
+
+		if(!parts.length) { return this.language('diagnostics_done', false, false); }
+
+		return this.language('diagnostics_summary', parts.join(', '), false);
+	}
+
+	$.WS_Form.prototype.diagnostics_state_label = function(status) {
+
+		switch(status) {
+
+			case 'pass' : return this.language('diagnostics_passed', false, false);
+			case 'recommended' : return this.language('diagnostics_recommended', false, false);
+			case 'warn' : return this.language('diagnostics_warning', false, false);
+			case 'error' :
+			case 'fail' : return this.language('diagnostics_error', false, false);
+			case 'unavailable' : return this.language('diagnostics_unavailable', false, false);
+			case 'running' : return this.language('diagnostics_checking', false, false);
+		}
+
+		return this.language('diagnostics_waiting', false, false);
+	}
+
+	$.WS_Form.prototype.diagnostics_mark_html = function(status) {
+
+		var svg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">';
+
+		if(status === 'pass') { return svg + '<path d="M20 6 9 17l-5-5"></path></svg>'; }
+		if(status === 'recommended') { return svg + '<path d="M12 19v-9"></path><path d="M12 5h.01"></path></svg>'; }
+		if((status === 'error') || (status === 'fail')) { return svg + '<path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>'; }
+		if((status === 'warn') || (status === 'unavailable')) { return svg + '<path d="M12 5v9"></path><path d="M12 19h.01"></path></svg>'; }
+		if(status === 'running') { return '<span class="wsf-diagnostics-spinner"></span>'; }
+
+		return '';
+	}
+
+	$.WS_Form.prototype.diagnostics_group_label = function(group) {
+
+		switch(group) {
+
+			case 'spam' : return this.language('diagnostics_group_spam');
+			case 'email' : return this.language('diagnostics_group_email');
+			case 'structure' : return this.language('diagnostics_group_structure');
+			default : return this.language('diagnostics_addons');
+		}
+	}
+
+	$.WS_Form.prototype.diagnostics_render = function(check) {
+
+		if(!check || !check.id) { return; }
+
+		var check_id = String(check.id);
+		var detail_id = 'wsf-diagnostics-detail-' + check_id.replace(/[^a-zA-Z0-9_-]/g, '-');
+		var check_label = check.label ? String(check.label) : '';
+		var results_obj = $('#wsf-diagnostics-results');
+		var group = check.group ? String(check.group) : 'addon';
+		var group_label = check.group_label ? String(check.group_label) : String(this.diagnostics_group_label(group) || '');
+
+		var group_obj = $('.wsf-diagnostics-group', results_obj).filter(function() { return $(this).attr('data-diagnostics-group') === group; });
+
+		if(!group_obj.length) {
+
+			results_obj.append('<div class="wsf-diagnostics-group" data-diagnostics-group="' + this.esc_attr(group) + '"><h3 class="wsf-diagnostics-group-label">' + this.esc_html(group_label) + '</h3></div>');
+			group_obj = $('.wsf-diagnostics-group', results_obj).filter(function() { return $(this).attr('data-diagnostics-group') === group; });
+
+		} else if(check.group_label) {
+
+			$('.wsf-diagnostics-group-label', group_obj).first().text(group_label);
+		}
+
+		var existing = $('.wsf-diagnostics-row', results_obj).filter(function() { return $(this).attr('data-check-id') === check_id; });
+		var ws_this = this;
+		var place = function(html) {
+
+			var active = document.activeElement;
+			var had_focus = existing.length && active && existing[0].contains(active);
+			var focus_retest = had_focus && $(active).is('[data-diagnostics-retest]');
+
+			if(existing.length) {
+
+				var old_group = existing.first().closest('.wsf-diagnostics-group');
+
+				if(old_group.length && (old_group.attr('data-diagnostics-group') !== group)) {
+
+					existing.first().remove();
+					group_obj.append(html);
+
+					if(!$('.wsf-diagnostics-row', old_group).length) { old_group.remove(); }
+
+				} else {
+
+					existing.first().replaceWith(html);
+				}
+
+			} else {
+
+				group_obj.append(html);
+			}
+
+			if(had_focus) {
+
+				var updated = $('.wsf-diagnostics-row', results_obj).filter(function() { return $(this).attr('data-check-id') === check_id; }).first();
+				var focus_target = $();
+
+				if(focus_retest) {
+
+					focus_target = $('[data-diagnostics-retest]:not(:disabled)', updated).first();
+				}
+
+				if(!focus_target.length) {
+
+					focus_target = $('button.wsf-diagnostics-summary', updated).first();
+				}
+
+				if(!focus_target.length && ws_this.diagnostics_modal) {
+
+					focus_target = ws_this.diagnostics_modal.cancel_button_obj();
+				}
+
+				if(focus_target.length && (typeof focus_target[0].focus === 'function')) {
+
+					focus_target[0].focus();
+				}
+			}
+		};
+
+		var status = check.status ? String(check.status) : 'unavailable';
+
+		if(status === 'fail') { status = 'error'; }
+		else if(status === 'warning') { status = 'warn'; }
+
+		if(status === 'upgrade') {
+
+			place('<div class="wsf-diagnostics-row" data-diagnostics-run="1" data-check-id="' + this.esc_attr(check_id) + '" data-check-label="' + this.esc_attr(check_label) + '" data-diagnostics-group="' + this.esc_attr(group) + '" data-group-label="' + this.esc_attr(group_label) + '" data-status="upgrade">' + this.sidebar_upgrade_html('diagnostics_email_upgrade', 'diagnostics_email') + '</div>');
+			return;
+		}
+
+		var can_edit = $('#wsf-diagnostics-modal').attr('data-can-edit') === '1';
+		var buttons = '';
+		var fixes = [];
+		var message = check.message ? String(check.message) : '';
+
+		if(check.fix) { fixes.push(check.fix); }
+		if(Array.isArray(check.fixes)) { fixes = fixes.concat(check.fixes); }
+
+		for(var index = 0; index < fixes.length; index++) {
+
+			var fix = fixes[index];
+
+			if(!fix || !fix.type) { continue; }
+
+			if((fix.type !== 'url') && !can_edit) { continue; }
+
+			var fix_label = fix.label ? String(fix.label) : '';
+
+			if(fix.type === 'url') {
+
+				var fix_url = fix.url ? this.esc_url(String(fix.url)) : '';
+
+				if(!fix_url) { continue; }
+
+				buttons += '<a class="button" href="' + this.esc_attr(fix_url) + '">' + this.esc_html(fix_label) + '</a>';
+
+				continue;
+			}
+
+			buttons += '<button type="button" class="button" data-diagnostics-fix="1" data-check-id="' + this.esc_attr(check_id) + '" data-fix="' + this.esc_attr(JSON.stringify(fix)) + '">' + this.esc_html(fix_label) + '</button>';
+		}
+
+		if(check.retest) {
+
+			buttons += '<button type="button" class="button" data-diagnostics-retest="1" data-check-id="' + this.esc_attr(check_id) + '">' + this.esc_html(String(this.language('diagnostics_test_again', false, false) || '')) + '</button>';
+		}
+
+		var details_html = '';
+
+		if(Array.isArray(check.details)) {
+
+			var detail_items = '';
+
+			for(var detail_index = 0; detail_index < check.details.length; detail_index++) {
+
+				var detail = check.details[detail_index];
+
+				if(!detail || !detail.label || !detail.value) { continue; }
+
+				detail_items += '<dt>' + this.esc_html(String(detail.label)) + '</dt><dd>' + this.esc_html(String(detail.value)) + '</dd>';
+			}
+
+			if(detail_items !== '') {
+
+				details_html = '<dl class="wsf-diagnostics-details">' + detail_items + '</dl>';
+			}
+		}
+
+		var expandable = ((status === 'pass') || (status === 'recommended') || (status === 'warn') || (status === 'error') || (status === 'unavailable')) && ((message !== '') || (details_html !== '') || (buttons !== ''));
+		var is_open = expandable && !!check.open;
+		var summary = expandable ? 'button' : 'div';
+		var summary_attr = expandable ? (' type="button" aria-expanded="' + (is_open ? 'true' : 'false') + '" aria-controls="' + this.esc_attr(detail_id) + '"') : '';
+		var chevron = expandable ? '<svg class="wsf-diagnostics-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>' : '';
+		var body_html = ((message !== '') ? '<p class="wsf-diagnostics-message">' + this.esc_html(message) + '</p>' : '') + details_html;
+		var actions_html = (buttons !== '') ? '<div class="wsf-diagnostics-actions">' + buttons + '</div>' : '';
+
+		place(
+
+			'<div class="wsf-diagnostics-row' + (is_open ? ' wsf-diagnostics-open' : '') + '" data-diagnostics-run="1" data-check-id="' + this.esc_attr(check_id) + '" data-check-label="' + this.esc_attr(check_label) + '" data-diagnostics-group="' + this.esc_attr(group) + '" data-group-label="' + this.esc_attr(group_label) + '" data-status="' + this.esc_attr(status) + '">' +
+				'<' + summary + ' class="wsf-diagnostics-summary"' + summary_attr + '>' +
+					'<span class="wsf-diagnostics-mark" aria-hidden="true">' + this.diagnostics_mark_html(status) + '</span>' +
+					'<span class="wsf-diagnostics-name">' + this.esc_html(check_label) + '</span>' +
+					'<span class="wsf-diagnostics-state">' + this.esc_html(String(this.diagnostics_state_label(status) || '')) + '</span>' +
+					chevron +
+				'</' + summary + '>' +
+				'<div id="' + this.esc_attr(detail_id) + '" class="wsf-diagnostics-detail"' + (is_open ? '' : ' hidden') + '><div class="wsf-diagnostics-body">' + body_html + '</div>' + actions_html + '</div>' +
+			'</div>'
+		);
+	}
+
+	$.WS_Form.prototype.diagnostics_fix = function(button_obj) {
+
+		var fix_json = button_obj.attr('data-fix');
+		var check_id = button_obj.attr('data-check-id');
+		var fix;
+
+		try {
+
+			fix = JSON.parse(fix_json);
+
+		} catch(e) {
+
+			return;
+		}
+
+		if(!fix || !fix.type) { return; }
+
+		if(fix.type === 'open_action') {
+
+			this.diagnostics_close('action');
+
+			if(typeof window.sidebar_action_open === 'function') {
+
+				window.sidebar_action_open(this, this.form, button_obj);
+
+				var target_row_id = parseInt(fix.row_id, 10);
+
+				if(
+					(target_row_id > 0) &&
+					this.object_data_scratch &&
+					this.object_data_scratch.meta &&
+					this.object_data_scratch.meta.action &&
+					Array.isArray(this.object_data_scratch.meta.action.groups) &&
+					this.object_data_scratch.meta.action.groups[0] &&
+					Array.isArray(this.object_data_scratch.meta.action.groups[0].rows)
+				) {
+					var action_rows = this.object_data_scratch.meta.action.groups[0].rows;
+
+					for(var row_index = 0; row_index < action_rows.length; row_index++) {
+
+						if(action_rows[row_index] && (parseInt(action_rows[row_index].id, 10) === target_row_id)) {
+
+							$('#wsf-sidebar-action tr[data-index="' + row_index + '"] [data-action="wsf-data-grid-action-edit"]').first().trigger('click');
+							break;
+						}
+					}
+				}
+			}
+
+			return;
+		}
+
+		var ws_this = this;
+
+		button_obj.prop('disabled', true);
+
+		this.api_call('form/' + this.form_id + '/diagnostics/fix/', 'POST', {
+
+			check_id: check_id,
+			fix: fix
+
+		}, function(response) {
+
+			var checks = (response && response.data && Array.isArray(response.data.checks)) ? response.data.checks : [];
+
+			for(var index = 0; index < checks.length; index++) {
+
+				ws_this.diagnostics_render(checks[index]);
+			}
+
+			var queue = ws_this.diagnostics_queue || [];
+
+			if(ws_this.diagnostics_index >= queue.length) {
+
+				ws_this.diagnostics_progress(queue.length, queue.length, ws_this.diagnostics_summary(), true);
+			}
+
+			if(response && response.data && response.data.reload) {
+
+				ws_this.api_call('form/' + ws_this.form_id + '/full/', 'GET', false, function(full_response) {
+
+					if(full_response && full_response.form) {
+
+						ws_this.form = full_response.form;
+						ws_this.form_build();
+
+						if(full_response.form.checksum) {
+
+							ws_this.publish_render(full_response.form.checksum);
+						}
+					}
+
+				}, false, false, true, true);
+			}
+
+		}, function() {
+
+			button_obj.prop('disabled', false);
+
+		}, false, true, true);
+	}
+
+	$.WS_Form.prototype.diagnostics_retest = function(check_id) {
+
+		var ws_this = this;
+		var token = this.diagnostics_token;
+		var existing = $('.wsf-diagnostics-row', $('#wsf-diagnostics-results')).filter(function() { return $(this).attr('data-check-id') === String(check_id); });
+		var row_group = existing.length ? existing.attr('data-diagnostics-group') : '';
+		var row_group_label = existing.length ? existing.attr('data-group-label') : '';
+		var row_label = existing.length ? (existing.attr('data-check-label') || $('.wsf-diagnostics-name', existing).text()) : '';
+
+		if(existing.length) {
+
+			this.diagnostics_render({
+
+				id: check_id,
+				group: row_group,
+				group_label: row_group_label,
+				label: row_label,
+				status: 'running',
+				message: ''
+			});
+		}
+
+		$('#wsf-diagnostics-modal [data-action="wsf-diagnostics-copy"], #wsf-diagnostics-modal [data-action="wsf-diagnostics-download"]').prop('disabled', true);
+
+		this.api_call('form/' + this.form_id + '/diagnostics/', 'POST', {
+
+			check_id: check_id,
+			refresh: 1
+
+		}, function(response) {
+
+			if(token !== ws_this.diagnostics_token) { return; }
+
+			var checks = (response && response.data && Array.isArray(response.data.checks)) ? response.data.checks : [];
+
+			for(var index = 0; index < checks.length; index++) {
+
+				checks[index].open = true;
+				ws_this.diagnostics_render(checks[index]);
+			}
+
+			var queue = ws_this.diagnostics_queue || [];
+
+			if(ws_this.diagnostics_index >= queue.length) {
+
+				ws_this.diagnostics_progress(queue.length, queue.length, ws_this.diagnostics_summary(), true);
+			}
+
+		}, function() {
+
+			if(token !== ws_this.diagnostics_token) { return; }
+
+			ws_this.diagnostics_render({
+
+				id: check_id,
+				group: row_group,
+				group_label: row_group_label,
+				label: row_label,
+				status: 'unavailable',
+				message: '',
+				retest: true,
+				open: true
+			});
+
+			var queue = ws_this.diagnostics_queue || [];
+
+			if(ws_this.diagnostics_index >= queue.length) {
+
+				ws_this.diagnostics_progress(queue.length, queue.length, ws_this.diagnostics_summary(), true);
+			}
+
+		}, false, true, true);
+	}
+
 	// API Call
 	$.WS_Form.prototype.api_call = function(ajax_path, method, params, success_callback, error_callback, checksum_request, bypass_loader, bypass_form_processing, form_parse) {
 
@@ -22363,11 +23223,18 @@
 	// Variable helper modal
 	$.WS_Form.prototype.variable_helper_modal = function() {
 
-		// Get modal object
-		var variables_helper_modal_obj = $('#wsf-variable-helper-modal');
+		// Initialize floating modal (moves to #wpbody for dragging)
+		this.variable_helper_modal_instance = new WS_Form_Modal({
 
-		// Move variable helper to end of body (To ensure draggable works)
-		$('#wpbody').append( variables_helper_modal_obj.detach() );
+			id: 'wsf-variable-helper-modal',
+			backdrop: false,
+			dialog: false,
+			draggable: true,
+			close_on_escape: false,
+			append_to_body: true
+		});
+
+		var variables_helper_modal_obj = this.variable_helper_modal_instance.modal_obj;
 
 		// Build tabs HTML
 		var tabs_html = '';
@@ -22422,21 +23289,12 @@
 			e.preventDefault();
 
 			$.WS_Form.this.variable_helper_modal_tab_show($(this).attr('data-wsf-vh-group-id'));
-		})
-
-		// Close
-		$('[data-action="wsf-close"]', variables_helper_modal_obj).on('click', function() {
-
-			$.WS_Form.this.variable_helper_modal_close();
 		});
 
 		$(window).on('resize', function() {
 
 			$.WS_Form.this.variable_helper_modal_size();
 		});
-
-		// Draggable
-		this.variable_helper_modal_draggable();
 
 		// Change meta key if a different sidebar input focussed
 		$('#wsf-sidebars').on('focus', 'input[type="text"],textarea', function() {
@@ -22454,11 +23312,11 @@
 		// Update field group tab content
 		this.variable_helper_modal_field_group();
 
-		// Show modal
-		$('#wsf-variable-helper-modal').show();
+		// Show and center modal
+		if(this.variable_helper_modal_instance) {
 
-		// Center
-		this.variable_helper_modal_center();
+			this.variable_helper_modal_instance.open();
+		}
 
 		// Resize
 		this.variable_helper_modal_size();
@@ -22484,8 +23342,10 @@
 	// Variable helper modal - Close
 	$.WS_Form.prototype.variable_helper_modal_close = function() {
 
-		// Hide modal
-		$('#wsf-variable-helper-modal').hide();
+		if(this.variable_helper_modal_instance) {
+
+			this.variable_helper_modal_instance.close();
+		}
 	}
 
 	// Variable helper modal - Insert
@@ -22533,97 +23393,10 @@
 	// Variable helper modal - Center
 	$.WS_Form.prototype.variable_helper_modal_center = function() {
 
-		// Get modal object
-		var variables_helper_modal_obj = $('#wsf-variable-helper-modal');
+		if(this.variable_helper_modal_instance) {
 
-		// Get modal size
-		var modal_width = variables_helper_modal_obj.outerWidth();
-		var modal_height = variables_helper_modal_obj.outerHeight();
-
-		// Get viewport size
-		var viewport_width = $(window).width();
-		var viewport_height = $(window).height();
-
-		// Calculate new offsets
-		var offset_top_new = (viewport_height / 2) - (modal_height / 2);
-		var offset_left_new = (viewport_width / 2) - (modal_width / 2);
-
-		// Set new offsets
-		variables_helper_modal_obj.css('top', offset_top_new + 'px');
-		variables_helper_modal_obj.css('left', offset_left_new + 'px');
-	}
-
-	// Variable helper modal - Draggable
-	$.WS_Form.prototype.variable_helper_modal_draggable = function() {
-
-		// Get modal object
-		var modal_obj = $('#wsf-variable-helper-modal');
-
-		// Get modal header object
-		var modal_header_obj = $('#wsf-variable-helper-header');
-
-		// Mouse down event
-		modal_header_obj.on('mousedown', function(mde) {
-
-			mde = mde || window.event;
-			mde.preventDefault();
-
-			// Get initial offset
-			var offset = modal_obj.offset();
-			var offset_top_initial = offset.top;
-			var offset_left_initial = offset.left;
-
-			// Get initial mouse positions
-			var mouse_x_initial = mde.clientX;
-			var mouse_y_initial = mde.clientY;
-
-			// Get window size
-			var window_width = $(window).width();
-			var window_height = $(window).height();
-
-			// Get height of header
-			var modal_header_height = modal_header_obj.outerHeight();
-
-			// Get modal width
-			var modal_width = modal_obj.outerWidth();
-
-			// Event - Mouse move
-			$(document).on('mousemove', function(mme) {
-
-				mme = mme || window.event;
-				mme.preventDefault();
-
-				// Calculate movement
-				var movement_x = mme.clientX - mouse_x_initial;
-				var movement_y = mme.clientY - mouse_y_initial;
-
-				// Calculate offsets
-				var offset_top_new = offset_top_initial + movement_y;
-				var offset_left_new = offset_left_initial + movement_x;
-
-				// Calculate bounds
-				var bound_top_min = 0;
-				var bound_top_max = (window_height - modal_header_height);
-				var bound_left_min = 0;
-				var bound_left_max = (window_width - modal_width);
-
-				// Bounds
-				if(offset_top_new < bound_top_min) { offset_top_new = bound_top_min; }
-				if(offset_top_new > bound_top_max) { offset_top_new = bound_top_max; }
-				if(offset_left_new < bound_left_min) { offset_left_new = bound_left_min; }
-				if(offset_left_new > bound_left_max) { offset_left_new = bound_left_max; }
-
-				// Move modal
-				modal_obj.css('top', offset_top_new + 'px');
-				modal_obj.css('left', offset_left_new + 'px');
-			});
-
-			// Event - Mouse up
-			$(document).on('mouseup', function() {
-
-				$(document).off('mouseup').off('mousemove');
-			});
-		});
+			this.variable_helper_modal_instance.center();
+		}
 	}
 
 	// Variable helper modal - Show tab

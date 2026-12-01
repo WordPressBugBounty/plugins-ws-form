@@ -316,11 +316,22 @@
 				$ws_form_settings['style_id_default'] = $ws_form_style->get_style_id_default();
 			}
 
+			// Modal class - Admin
+			wp_register_script($this->plugin_name . '-admin-modal', sprintf('%sadmin/js/ws-form-admin-modal%s.js', WS_FORM_PLUGIN_DIR_URL, $min), array('jquery'), $this->version, true);
+			wp_localize_script($this->plugin_name . '-admin-modal', 'ws_form_modal_settings', array(
+
+				'icon_svg'			=> WS_Form_Modal::get_icon_svg(),
+				'close_icon_svg'	=> WS_Form_Config::get_icon_16_svg('delete'),
+				'label_close'		=> __('Close', 'ws-form'),
+				'label_cancel'		=> __('Cancel', 'ws-form'),
+				'label_confirm'		=> __('Confirm', 'ws-form')
+			));
+
 			// Form class
 			wp_register_script($this->plugin_name . '-form-common', sprintf('%sshared/js/ws-form%s.js', WS_FORM_PLUGIN_DIR_URL, $min), array('jquery'), $this->version, true);
 
 			// Form class - Admin
-			wp_register_script($this->plugin_name, sprintf('%sadmin/js/ws-form-admin%s.js', WS_FORM_PLUGIN_DIR_URL, $min), array('jquery', $this->plugin_name . '-form-common'), $this->version, true);
+			wp_register_script($this->plugin_name, sprintf('%sadmin/js/ws-form-admin%s.js', WS_FORM_PLUGIN_DIR_URL, $min), array('jquery', $this->plugin_name . '-form-common', $this->plugin_name . '-admin-modal'), $this->version, true);
 
 			// Scripts by hook
 			switch($hook) {
@@ -537,6 +548,8 @@
 					$render_media_button = apply_filters('wsf_render_media_button', true, $post_type);
 					if($render_media_button) {
 
+						wp_enqueue_script($this->plugin_name . '-admin-modal');
+
 						add_action('media_buttons', array($this, 'media_button'));
 						add_action('admin_footer', array($this, 'media_buttons_html'));
 					}
@@ -594,6 +607,7 @@
 				case 'plugins.php' :
 
 					// Feedback
+					wp_enqueue_script($this->plugin_name . '-admin-modal');
 					add_action('admin_footer', array($this, 'feedback'));
 					break;
 			}
@@ -701,28 +715,48 @@
 
 		var wsf_feedback_deactivate_url = false;
 
-		// Close modal
-		function wsf_feedback_modal_close() {
-
-			$('#wsf-feedback-modal').hide();
-			$('#wsf-feedback-modal-backdrop').hide();
-
-			if(wsf_feedback_deactivate_url !== false) {
-
-				location.href = wsf_feedback_deactivate_url;
-			}
-		}
-
 		// On load
 		$(function() {
 
-			// Escape key
-			$(document).on('keydown', function(e) {
+			var feedback_modal = new WS_Form_Modal({
 
-				if(e.keyCode == 27) { 
+				id: 'wsf-feedback-modal',
+				on_close: function() {
 
-					// Close modal
-					wsf_feedback_modal_close();
+					if(wsf_feedback_deactivate_url !== false) {
+
+						location.href = wsf_feedback_deactivate_url;
+					}
+				},
+				on_action: function(action, button_obj, e) {
+
+					if(action !== 'wsf-feedback-submit') { return; }
+
+					e.preventDefault();
+					button_obj.prop('disabled', true);
+
+					$.ajax({
+
+						url: '<?php WS_Form_Common::echo_esc_html(WS_Form_Common::get_api_path('helper/deactivate-feedback-submit/')); ?>',
+						data: {
+
+							'wsf_nonce_field_name' : '<?php WS_Form_Common::echo_esc_attr(WS_FORM_POST_NONCE_FIELD_NAME); ?>',
+							'wsf_nonce': '<?php WS_Form_Common::echo_esc_attr(wp_create_nonce(WS_FORM_POST_NONCE_ACTION_NAME)); ?>',
+							'feedback_reason': $('[name="wsf_feedback_reason"]:checked').val(),
+							'feedback_reason_error': $('[name="wsf_feedback_reason_error"]').val(),
+							'feedback_reason_found_better_plugin': $('[name="wsf_feedback_reason_found_better_plugin"]').val(),
+							'feedback_reason_other': $('[name="wsf_feedback_reason_other"]').val(),
+						},
+						type: 'POST',
+						beforeSend: function(xhr) {
+
+							xhr.setRequestHeader('X-WP-Nonce', '<?php WS_Form_Common::echo_esc_html(wp_create_nonce('wp_rest')); ?>');
+						},
+						complete: function() {
+
+							feedback_modal.close('submit');
+						}
+					});
 				}
 			});
 
@@ -733,30 +767,14 @@
 
 				wsf_feedback_deactivate_url = $(this).attr('href');
 
-				// Show modal
-				$('#wsf-feedback-modal-backdrop').show();
-				$('#wsf-feedback-modal').show();
-				$('[data-action="wsf-feedback-submit"]').attr('disabled', false);
-			});
-
-			// Click modal backdrop
-			$(document).on('click', '#wsf-feedback-modal-backdrop', function(e) {
-
-				// Close modal
-				wsf_feedback_modal_close();
-			});
-
-			// Click close button
-			$('[data-action="wsf-close"]').on('click', function() {
-
-				// Close modal
-				wsf_feedback_modal_close();
+				feedback_modal.primary_button_obj().prop('disabled', false);
+				feedback_modal.open();
 			});
 
 			// Toggle fields
 			$('[name="wsf_feedback_reason"]').on('change', function() {
 
-				var feedback_reason_other = $('#wsf-feedback-reason-other').is(':checked');
+				var feedback_reason_other = $('#wsf-feedback-reason-other').prop('checked');
 
 				if(feedback_reason_other) {
 
@@ -767,7 +785,7 @@
 					$('#wsf-feedback-reason-other-text').hide();
 				}
 
-				var feedback_reason_found_better_plugin = $('#wsf-feedback-reason-found-better-plugin').is(':checked');
+				var feedback_reason_found_better_plugin = $('#wsf-feedback-reason-found-better-plugin').prop('checked');
 
 				if(feedback_reason_found_better_plugin) {
 
@@ -778,7 +796,7 @@
 					$('#wsf-feedback-reason-found-better-plugin-select').hide();
 				}
 
-				var feedback_reason_error = $('#wsf-feedback-reason-error').is(':checked');
+				var feedback_reason_error = $('#wsf-feedback-reason-error').prop('checked');
 
 				if(feedback_reason_error) {
 
@@ -790,35 +808,6 @@
 				}
 			});
 
-			// Submit
-			$('[data-action="wsf-feedback-submit"]').on('click', function() {
-
-				$(this).prop('disabled', true);
-
-				$.ajax({
-
-					url: '<?php WS_Form_Common::echo_esc_html(WS_Form_Common::get_api_path('helper/deactivate-feedback-submit/')); ?>',
-					data: {
-
-						'wsf_nonce_field_name' : '<?php WS_Form_Common::echo_esc_attr(WS_FORM_POST_NONCE_FIELD_NAME); ?>',
-						'wsf_nonce': '<?php WS_Form_Common::echo_esc_attr(wp_create_nonce(WS_FORM_POST_NONCE_ACTION_NAME)); ?>',
-						'feedback_reason': $('[name="wsf_feedback_reason"]:checked').val(),
-						'feedback_reason_error': $('[name="wsf_feedback_reason_error"]').val(),
-						'feedback_reason_found_better_plugin': $('[name="wsf_feedback_reason_found_better_plugin"]').val(),
-						'feedback_reason_other': $('[name="wsf_feedback_reason_other"]').val(),
-					},
-					type: 'POST',
-					beforeSend: function(xhr) {
-
-						xhr.setRequestHeader('X-WP-Nonce', '<?php WS_Form_Common::echo_esc_html(wp_create_nonce('wp_rest')); ?>');
-					},
-					complete: function(data){
-
-						wsf_feedback_modal_close();
-					}
-				});
-			});
-
 			// Defaults
 			$('#wsf-feedback-reason-other-text').hide();
 			$('#wsf-feedback-reason-found-better-plugin-select').hide();
@@ -828,26 +817,13 @@
 	})(jQuery);
 
 </script>
+<?php
+			WS_Form_Modal::render(array(
 
-<!-- WS Form - Modal - Feedback -->
-<div id="wsf-feedback-modal-backdrop" class="wsf-modal-backdrop" style="display: none;"></div>
-
-<div id="wsf-feedback-modal" class="wsf-modal wsf-modal-dialog" style="display: none;">
-
-<div id="wsf-feedback">
-
-<!-- WS Form - Modal - Feedback - Header -->
-<div class="wsf-modal-title"><?php
-
-	WS_Form_Common::echo_get_admin_icon('#002e5f', false);	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-
-?><h2><?php esc_html_e('Feedback', 'ws-form'); ?></h2></div>
-<div class="wsf-modal-close" data-action="wsf-close" title="<?php esc_attr_e('Close', 'ws-form'); ?>"><?php WS_Form_Common::render_icon_16_svg('delete'); ?></div>
-<!-- /WS Form - Modal - Feedback - Header -->
-
-<!-- WS Form - Modal - Feedback - Content -->
-<div class="wsf-modal-content">
-
+				'id'		=> 'wsf-feedback-modal',
+				'title'		=> __('Feedback', 'ws-form'),
+				'content'	=> function() {
+?>
 <form id="wsf-feedback-form">
 
 <fieldset>
@@ -929,29 +905,21 @@
 </fieldset>
 
 </form>
-
-</div>
-<!-- /WS Form - Modal - Feedback - Content -->
-
-<!-- WS Form - Modal - Feedback - Buttons -->
-<div class="wsf-modal-buttons">
-
-<div id="wsf-modal-buttons-cancel" class="wsf-modal-buttons-cancel">
-<a data-action="wsf-close"><?php esc_html_e('Skip &amp; Deactivate', 'ws-form'); ?></a>
-</div>
-
-<div id="wsf-modal-buttons-feedback-submit" class="wsf-modal-buttons-primary">
-<button class="button button-primary" data-action="wsf-feedback-submit"><?php esc_html_e('Submit &amp; Deactivate', 'ws-form'); ?></button>
-</div>
-
-</div>
-<!-- /WS Form - Modal - Feedback - Buttons -->
-
-</div>
-
-</div>
-<!-- /WS Form - Modal - Feedback -->
 <?php
+				},
+				'buttons'	=> array(
+
+					'cancel'	=> array(
+
+						'label'		=> __('Skip &amp; Deactivate', 'ws-form')
+					),
+					'primary'	=> array(
+
+						'label'		=> __('Submit &amp; Deactivate', 'ws-form'),
+						'action'	=> 'wsf-feedback-submit'
+					)
+				)
+			));
 		}
 
 		// Customize register
@@ -987,6 +955,10 @@
 
 		// Media buttons - HTML
 		public function media_buttons_html() {
+
+			// Get forms from API
+			$ws_form_form = new WS_Form_Form();
+			$forms = $ws_form_form->db_read_all('', 'NOT status="trash"', 'label', '', '', false);
 ?>
 <script>
 
@@ -994,63 +966,33 @@
 
 		'use strict';
 
-		function wsf_add_form_modal_close() {
-
-			$('#wsf-add-form-modal').hide();
-			$('#wsf-add-form-modal-backdrop').hide();
-		}
-
 		// On load
 		$(function() {
 
-			// Escape key
-			$(document).on('keydown', function(e) {
+			var add_form_modal = new WS_Form_Modal({
 
-				if(e.keyCode == 27) { 
+				id: 'wsf-add-form-modal',
+				on_action: function(action, button_obj, e) {
 
-					// Close modal
-					wsf_add_form_modal_close();
-				}
-			});
+					e.preventDefault();
 
-			// Modal - Actions
-			$('[data-action]', $('#wsf-add-form-modal')).on('click', function() {
+					switch(action) {
 
-				var action = $(this).attr('data-action');
+						case 'wsf-inject' :
 
-				switch(action) {
+							var id = $('#wsf-post-add-form-id').val();
+							var shortcode = '[<?php WS_Form_Common::echo_esc_html(WS_FORM_SHORTCODE); ?> id="' + id + '"]';
 
-					case 'wsf-close' :
+							wp.media.editor.insert(shortcode);
+							add_form_modal.close('inject');
+							break;
 
-						// Close modal
-						wsf_add_form_modal_close();
+						case 'wsf-add' :
 
-						break;
-
-					case 'wsf-inject' :
-
-						// Get form ID
-						var id = $('#wsf-post-add-form-id').val();
-
-						// Build shortcode
-						var shortcode = '[<?php WS_Form_Common::echo_esc_html(WS_FORM_SHORTCODE); ?> id="' + id + '"]';
-
-						// Insert into editor
-						wp.media.editor.insert(shortcode);
-
-						// Close modal
-						wsf_add_form_modal_close();
-
-						break;
-
-					case 'wsf-add' :
-
-						location.href = '<?php WS_Form_Common::echo_esc_url(WS_Form_Common::get_admin_url('ws-form-add')); ?>';
-
-						// Close modal
-						wsf_add_form_modal_close();
-
-						break;
+							add_form_modal.close('add');
+							location.href = '<?php WS_Form_Common::echo_esc_url(WS_Form_Common::get_admin_url('ws-form-add')); ?>';
+							break;
+					}
 				}
 			});
 
@@ -1058,115 +1000,65 @@
 			$(document).on('click', '.wsf-button-add-form', function(e) {
 
 				e.preventDefault();
-
-				// Show modal
-				$('#wsf-add-form-modal-backdrop').show();
-				$('#wsf-add-form-modal').show();
-			});
-
-			// Click modal backdrop
-			$(document).on('click', '#wsf-add-form-modal-backdrop', function(e) {
-
-				// Close modal
-				wsf_add_form_modal_close();
+				add_form_modal.open();
 			});
 		});
 
 	})(jQuery);
 
 </script>
+<?php
+			WS_Form_Modal::render(array(
 
-<!-- WS Form - Modal - Add Form -->
-<div id="wsf-add-form-modal-backdrop" class="wsf-modal-backdrop" style="display: none;"></div>
+				'id'		=> 'wsf-add-form-modal',
+				'title'		=> sprintf(
 
-<div id="wsf-add-form-modal" class="wsf-modal wsf-modal-dialog" style="display: none;">
-
-<div id="wsf-add-form">
-
-<!-- WS Form - Modal - Add Form - Header -->
-<div class="wsf-modal-title"><?php
-
-	WS_Form_Common::echo_get_admin_icon('#002e5f', false);	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-
-?><h2><?php
-
-	WS_Form_Common::echo_html(sprintf(
-
-		/* translators: %s: WS Form */
-		esc_html__('Add %s', 'ws-form'),
-
-		WS_FORM_NAME_GENERIC
-	));
-
-?></h2></div>
-<div class="wsf-modal-close" data-action="wsf-close" title="<?php esc_attr_e('Close', 'ws-form'); ?>"><?php WS_Form_Common::render_icon_16_svg('delete'); ?></div>
-<!-- /WS Form - Modal - Add Form - Header -->
-
-<!-- WS Form - Modal - Add Form - Content -->
-<div class="wsf-modal-content">
-
+					/* translators: %s: WS Form */
+					__('Add %s', 'ws-form'),
+					WS_FORM_NAME_GENERIC
+				),
+				'content'	=> function() use ($forms) {
+?>
 <form>
 <?php
-
-	// Get forms from API
-	$ws_form_form = new WS_Form_Form();
-	$forms = $ws_form_form->db_read_all('', 'NOT status="trash"', 'label', '', '', false);
-
-	if($forms) {
+					if($forms) {
 ?>
 <label for="wsf-post-add-form-id"><?php esc_html_e('Select the form you want to add...', 'ws-form'); ?></label>
 <select id="wsf-post-add-form-id">
 <?php
-		foreach($forms as $form) {
+						foreach($forms as $form) {
 
 ?><option value="<?php WS_Form_Common::echo_esc_attr($form['id']); ?>"><?php WS_Form_Common::echo_esc_html($form['label']); ?> (<?php esc_html_e('ID', 'ws-form'); ?>: <?php WS_Form_Common::echo_esc_html($form['id']); ?>)</option>
 <?php
-		}
+						}
 ?>
 </select>
 <?php
-	} else {
+					} else {
 ?>
 <p><?php esc_html_e("You haven't created any forms yet.", 'ws-form'); ?></p>
 <p><a href="<?php WS_Form_Common::echo_esc_url(WS_Form_Common::get_admin_url('ws-form-add')); ?>"><?php esc_html_e('Click here to create a form', 'ws-form'); ?></a></p>
 <?php
-	}
+					}
 ?>
 </form>
-
-</div>
-<!-- /WS Form - Modal - Add Form - Content -->
-
-<!-- WS Form - Modal - Add Form - Buttons -->
-<div class="wsf-modal-buttons">
-
-<div id="wsf-modal-buttons-cancel" class="wsf-modal-buttons-cancel">
-<a data-action="wsf-close"><?php esc_html_e('Cancel', 'ws-form'); ?></a>
-</div>
-
-<div id="wsf-modal-buttons-add-form" class="wsf-modal-buttons-primary">
 <?php
+				},
+				'buttons'	=> array(
 
-	if($forms) {
-?>
-<button class="button button-primary" data-action="wsf-inject"><?php esc_html_e('Insert Form', 'ws-form'); ?></button>
-<?php
-	} else {
-?>
-<button class="button button-primary" data-action="wsf-add"><?php esc_html_e('Add Form', 'ws-form'); ?></button>
-<?php
-	}
-?>
-</div>
+					'cancel'	=> true,
+					'primary'	=> $forms ? array(
 
-</div>
-<!-- /WS Form - Modal - Add Form - Buttons -->
+						'label'		=> __('Insert Form', 'ws-form'),
+						'action'	=> 'wsf-inject'
 
-</div>
+					) : array(
 
-</div>
-<!-- /WS Form - Modal - Add Form -->
-<?php
+						'label'		=> __('Add Form', 'ws-form'),
+						'action'	=> 'wsf-add'
+					)
+				)
+			));
 		}
 
 		// Unread submission badge for the admin menu

@@ -22825,3 +22825,368 @@ msgstr ""
 #: includes/config/class-ws-form-config-admin.php:1058
 msgid "Click or drag a field"
 msgstr ""
+
+msgid "Invalid diagnostic fix."
+msgstr ""
+
+msgid "Add Show Message"
+msgstr ""
+
+msgid "Edit Send Email"
+msgstr ""
+
+msgid "This form has no section to add the field to."
+msgstr ""
+
+msgid "The field could not be added."
+msgstr ""
+
+msgid "This form has no actions to update."
+msgstr ""
+
+msgid "The Show Message action could not be added."
+msgstr ""
+
+msgid "Honeypot is enabled."
+msgstr ""
+
+msgid "Honeypot is not enabled."
+msgstr ""
+
+msgid "Enable Honeypot"
+msgstr ""
+
+msgid "Random Text Detection is enabled."
+msgstr ""
+
+msgid "Random Text Detection is not enabled."
+msgstr ""
+
+msgid "Enable Random Text Detection"
+msgstr ""
+
+msgid "Captcha"
+msgstr ""
+
+msgid "No captcha field was found."
+msgstr ""
+
+msgid "A captcha field is missing a secret key."
+msgstr ""
+
+msgid "A captcha field is configured."
+msgstr ""
+
+msgid "Email checks require a valid WS Form PRO license."
+msgstr ""
+
+msgid "No Send Email actions."
+msgstr ""
+
+msgid "Skipped because the Send Email action is not configured."
+msgstr ""
+
+msgid "From"
+msgstr ""
+
+msgid "The Send Email action is configured."
+msgstr ""
+
+#. translators: %s: Comma-separated list of email settings
+msgid "Check the Send Email settings: %s."
+msgstr ""
+
+#. translators: %s: Email domain
+msgid "%s is a consumer email domain. Use an address on your own domain."
+msgstr ""
+
+msgid "DNS lookups are not available on this server."
+msgstr ""
+
+msgid "The DNS lookup could not be completed."
+msgstr ""
+
+#. translators: %s: Comma-separated DNS record names
+msgid "Missing DNS records: %s."
+msgstr ""
+
+msgid "MX, SPF, and DMARC records were found. An SPF record does not prove this server may send."
+msgstr ""
+
+msgid "The delivery test was not sent because the From address uses a consumer email domain."
+msgstr ""
+
+
+msgid "The email delivery test limit has been reached for today."
+msgstr ""
+
+#. translators: %s: Delivery test token
+msgid "WS Form delivery test %s"
+msgstr ""
+
+msgid "WordPress could not send the test email."
+msgstr ""
+
+msgid "The test email was not received."
+msgstr ""
+
+msgid "The test email was received and DKIM verified."
+msgstr ""
+
+msgid "The test email was received, but DKIM did not verify."
+msgstr ""
+
+msgid "Submit Button"
+msgstr ""
+
+msgid "A submit button is on the form."
+msgstr ""
+
+msgid "This form has no section to add a submit button to."
+msgstr ""
+
+msgid "No submit button was found."
+msgstr ""
+
+msgid "Add Submit Button"
+msgstr ""
+
+msgid "Submit Action"
+msgstr ""
+
+msgid "A Show Message or Redirect action is enabled."
+msgstr ""
+
+msgid "No Show Message or Redirect action is enabled."
+msgstr ""
+
+msgid "Diagnostics"
+msgstr ""
+
+msgid "Running checks..."
+msgstr ""
+
+msgid "Checks finished."
+msgstr ""
+
+msgid "Test Again"
+msgstr ""
+
+msgid "Add-ons"
+msgstr ""
+
+msgid "Check From address DNS and email delivery with WS Form PRO."
+msgstr ""
+
+msgid "Form diagnostics"
+msgstr ""
+
+msgid "Runs the diagnostics for a form and returns the results as JSON. It may send one test email per Send Email action. A cached delivery result is reused for 12 hours."
+msgstr ""
+
+#. translators: %s: Error message
+msgid "Error running form diagnostics: %s"
+msgstr ""
+
+msgid "Running..."
+msgstr ""
+
+msgid "Waiting"
+msgstr ""
+
+msgid "Checking..."
+msgstr ""
+
+msgid "Passed"
+msgstr ""
+
+msgid "Unavailable"
+msgstr ""
+
+#. translators: %s: Passed, failed, and warning counts
+msgid "Checks finished: %s"
+msgstr ""
+
+#. translators: %s: Number of checks
+msgid "%s passed"
+msgstr ""
+
+#. translators: %s: Number of checks
+msgid "%s recommended"
+msgstr ""
+
+#. translators: %s: Number of checks
+msgid "%s error"
+msgstr ""
+
+#. translators: %s: Number of checks
+msgid "%s errors"
+msgstr ""
+
+#. translators: %s: Number of checks
+msgid "%s warning"
+msgstr ""
+
+#. translators: %s: Number of checks
+msgid "%s warnings"
+msgstr ""
+
+msgid "The delivery service could not be reached."
+msgstr ""
+
+#. translators: %s: Connection error returned by WordPress
+msgid "The delivery service could not be reached. %s"
+msgstr ""
+
+msgid "The delivery service rejected the request."
+msgstr ""
+
+msgid "The delivery service rejected the site URL or From address."
+msgstr ""
+
+msgid "The delivery service is temporarily unavailable."
+msgstr ""
+
+msgid "The delivery service could not find this test."
+msgstr ""
+
+msgid "The delivery service returned an unexpected response."
+msgstr ""
+
+msgid "The delivery service did not return a test."
+msgstr ""
+
+msgid "Configured"
+msgstr ""
+
+msgid "Not found"
+msgstr ""
+
+msgid "Verified"
+msgstr ""
+
+msgid "Not verified"
+msgstr ""
+
+msgid "Sent"
+msgstr ""
+
+msgid "Delivery"
+msgstr ""
+
+msgid "Received"
+msgstr ""
+
+msgid "Not received"
+msgstr ""
+
+msgid "Received From"
+msgstr ""
+
+msgid "Rewritten by mailer"
+msgstr ""
+
+msgid "Soft fail"
+msgstr ""
+
+msgid "Not signed"
+msgstr ""
+
+msgid "DNS key not found"
+msgstr ""
+
+msgid "Key revoked"
+msgstr ""
+
+msgid "Invalid DNS key"
+msgstr ""
+
+msgid "Body modified in transit"
+msgstr ""
+
+msgid "Signature expired"
+msgstr ""
+
+msgid "Unsupported algorithm"
+msgstr ""
+
+msgid "DKIM Alignment"
+msgstr ""
+
+msgid "Aligned"
+msgstr ""
+
+msgid "Not aligned"
+msgstr ""
+
+msgid "policy"
+msgstr ""
+
+msgid "The test email was received, but it was not signed with DKIM."
+msgstr ""
+
+msgid "The test email was received, but the DKIM domain does not align with the From address."
+msgstr ""
+
+msgid "The test email was received, but DMARC failed."
+msgstr ""
+
+#. translators: %s: Rewritten From email address
+msgid "The test email was received, but the mailer changed the From address to %s."
+msgstr ""
+
+msgid "The test email was received and DKIM verified, but SPF did not pass."
+msgstr ""
+
+msgid "The test email was received and SPF, DKIM, and DMARC passed."
+msgstr ""
+
+msgid "A captcha field is missing a site key."
+msgstr ""
+
+#: includes/diagnostics/class-ws-form-diagnostic-submit.php:91
+msgid "A checkout button is on the form."
+msgstr ""
+
+#: includes/diagnostics/class-ws-form-diagnostic-submit.php:108
+msgid "A checkout button on this form requires an active and configured add-on."
+msgstr ""
+
+#. translators: %s: Action label
+#: includes/diagnostics/class-ws-form-diagnostic-email.php:18
+msgid "Action: %s"
+msgstr ""
+
+#: includes/diagnostics/class-ws-form-diagnostic-email.php:76
+msgid "From Address DNS"
+msgstr ""
+
+#: includes/diagnostics/class-ws-form-diagnostic-email.php:77
+msgid "Email Delivery"
+msgstr ""
+
+#: includes/diagnostics/class-ws-form-diagnostic-email.php:345
+#: includes/diagnostics/class-ws-form-diagnostic-submit-action.php:58
+msgid "Content found"
+msgstr ""
+
+#: includes/diagnostics/class-ws-form-diagnostic-submit-action.php:129
+msgid "The submit action is missing required settings."
+msgstr ""
+
+#: includes/diagnostics/class-ws-form-diagnostic-email.php:75
+msgid "Configuration"
+msgstr ""
+
+#: includes/diagnostics/class-ws-form-diagnostic-submit-action.php:236
+msgid "Edit Redirect"
+msgstr ""
+
+#: includes/diagnostics/class-ws-form-diagnostic-submit-action.php:236
+msgid "Edit Show Message"
+msgstr ""
+
+#. translators: %1$s: Group label, %2$s: Check name
+#: includes/config/class-ws-form-config-admin.php:1070
+msgid "Checking %1$s - %2$s..."
+msgstr ""

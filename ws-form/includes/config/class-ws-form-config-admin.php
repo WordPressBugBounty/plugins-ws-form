@@ -547,6 +547,7 @@
 					'section'			=> self::get_icon_16_svg('section'),
 					'settings'			=> self::get_icon_16_svg('settings'),
 					'sort'				=> self::get_icon_16_svg('sort'),
+					'clipboard'		=> self::get_icon_16_svg('clipboard'),
 					'table'				=> self::get_icon_16_svg('table'),
 					'tools'				=> self::get_icon_16_svg('tools'),
 					'undo'				=> self::get_icon_16_svg('undo'),
@@ -831,6 +832,45 @@
 					'sidebar_button_media'					=>	_x('Select', 'Select media button', 'ws-form'),
 					'sidebar_placeholder_global_setting'	=>	__('Defaults to global setting', 'ws-form'),
 
+					// Diagnostics
+					'diagnostics'							=>	__('Diagnostics', 'ws-form'),
+					'diagnostics_running'					=>	__('Running checks...', 'ws-form'),
+					'diagnostics_running_label'				=>	__('Running...', 'ws-form'),
+					'diagnostics_done'						=>	__('Checks finished.', 'ws-form'),
+					'diagnostics_waiting'					=>	__('Waiting', 'ws-form'),
+					'diagnostics_checking'					=>	__('Checking...', 'ws-form'),
+					'diagnostics_passed'					=>	__('Passed', 'ws-form'),
+					'diagnostics_recommended'				=>	__('Recommended', 'ws-form'),
+					'diagnostics_warning'					=>	__('Warning', 'ws-form'),
+					'diagnostics_error'						=>	__('Error', 'ws-form'),
+					'diagnostics_unavailable'				=>	__('Unavailable', 'ws-form'),
+					/* translators: %1$s: Group label, %2$s: Check name */
+					'diagnostics_checking_item'				=>	__('Checking %1$s - %2$s...', 'ws-form'),
+					/* translators: %s: Passed, error, warning, and recommended counts */
+					'diagnostics_summary'					=>	__('Checks finished: %s', 'ws-form'),
+					/* translators: %s: Number of checks */
+					'diagnostics_count_passed'				=>	__('%s passed', 'ws-form'),
+					/* translators: %s: Number of checks */
+					'diagnostics_count_recommended'			=>	__('%s recommended', 'ws-form'),
+					/* translators: %s: Number of checks */
+					'diagnostics_count_error'				=>	__('%s error', 'ws-form'),
+					/* translators: %s: Number of checks */
+					'diagnostics_count_errors'				=>	__('%s errors', 'ws-form'),
+					/* translators: %s: Number of checks */
+					'diagnostics_count_warning'				=>	__('%s warning', 'ws-form'),
+					/* translators: %s: Number of checks */
+					'diagnostics_count_warnings'			=>	__('%s warnings', 'ws-form'),
+					'diagnostics_test_again'				=>	__('Test Again', 'ws-form'),
+					'diagnostics_addons'					=>	__('Add-ons', 'ws-form'),
+					'diagnostics_group_spam'				=>	__('Spam Protection', 'ws-form'),
+					/* translators: %s: Action label */
+					'diagnostics_group_email'				=>	sprintf(__('Action: %s', 'ws-form'), __('Send Email', 'ws-form')),
+					'diagnostics_group_structure'			=>	__('Form', 'ws-form'),
+					/* translators: %s: ID */
+					'diagnostics_id'						=>	__('ID: %s', 'ws-form'),
+					'diagnostics_report_form'				=>	__('Form', 'ws-form'),
+					'diagnostics_report_summary'			=>	__('Summary', 'ws-form'),
+
 					// Search
 					'field_search'							=>	__('Field search...', 'ws-form'),
 					'field_selector_hint'					=>	__('Click or drag a field', 'ws-form'),
@@ -841,6 +881,7 @@
 					'field_selector_upgrade'		=>	__('65+ field types, Conditional Logic, 110+ integrations, and more.', 'ws-form'),
 					'section_selector_upgrade'		=>	__('More sections, conditional logic & more', 'ws-form'),
 					'action_upgrade'				=>	__('More actions. More automation. More possibilities.', 'ws-form'),
+					'diagnostics_email_upgrade'		=>	__('Check From address DNS and email delivery with WS Form PRO.', 'ws-form'),
 
 					'upgrade_to_pro'				=>	__('Upgrade', 'ws-form'),
 					'calc_upgrade_title'			=>	__('Calculated Fields', 'ws-form'),

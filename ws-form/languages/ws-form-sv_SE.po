@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: WS Form\n"
 "Report-Msgid-Bugs-To: https://wsform.com/support\n"
 "POT-Creation-Date: 2026-10-13T03:43:56+00:00\n"
-"PO-Revision-Date: 2026-11-19T22:45:00-05:00\n"
+"PO-Revision-Date: 2026-11-30T14:30:00-05:00\n"
 "Last-Translator: WS Form\n"
 "Language-Team: WS Form\n"
 "Language: sv_SE\n"
@@ -26254,3 +26254,368 @@ msgstr "Publicera formulär"
 #: includes/config/class-ws-form-config-admin.php:1058
 msgid "Click or drag a field"
 msgstr "Klicka eller dra ett fält"
+
+msgid "Invalid diagnostic fix."
+msgstr "Ogiltig diagnostisk korrigering."
+
+msgid "Add Show Message"
+msgstr "Lägg till Visa ett meddelande"
+
+msgid "Edit Send Email"
+msgstr "Redigera Skicka E-post"
+
+msgid "This form has no section to add the field to."
+msgstr "Det här formuläret har inget avsnitt att lägga till fältet i."
+
+msgid "The field could not be added."
+msgstr "Fältet kunde inte läggas till."
+
+msgid "This form has no actions to update."
+msgstr "Det här formuläret har inga åtgärder att uppdatera."
+
+msgid "The Show Message action could not be added."
+msgstr "Åtgärden Visa ett meddelande kunde inte läggas till."
+
+msgid "Honeypot is enabled."
+msgstr "Honeypot är aktiverat."
+
+msgid "Honeypot is not enabled."
+msgstr "Honeypot är inte aktiverat."
+
+msgid "Enable Honeypot"
+msgstr "Aktivera Honeypot"
+
+msgid "Random Text Detection is enabled."
+msgstr "Identifiering av slumpmässig text är aktiverad."
+
+msgid "Random Text Detection is not enabled."
+msgstr "Identifiering av slumpmässig text är inte aktiverad."
+
+msgid "Enable Random Text Detection"
+msgstr "Aktivera identifiering av slumpmässig text"
+
+msgid "Captcha"
+msgstr "Captcha"
+
+msgid "No captcha field was found."
+msgstr "Inget captcha-fält hittades."
+
+msgid "A captcha field is missing a secret key."
+msgstr "Ett captcha-fält saknar en hemlig nyckel."
+
+msgid "A captcha field is configured."
+msgstr "Ett captcha-fält är konfigurerat."
+
+msgid "Email checks require a valid WS Form PRO license."
+msgstr "E-postkontrollerna kräver en giltig WS Form PRO-licens."
+
+msgid "No Send Email actions."
+msgstr "Inga åtgärder för Skicka E-post."
+
+msgid "Skipped because the Send Email action is not configured."
+msgstr "Hoppades över eftersom åtgärden Skicka E-post inte är konfigurerad."
+
+msgid "From"
+msgstr "Från"
+
+msgid "The Send Email action is configured."
+msgstr "Åtgärden Skicka E-post är konfigurerad."
+
+#. translators: %s: Comma-separated list of email settings
+msgid "Check the Send Email settings: %s."
+msgstr "Kontrollera inställningarna för Skicka E-post: %s."
+
+#. translators: %s: Email domain
+msgid "%s is a consumer email domain. Use an address on your own domain."
+msgstr "%s är en konsumentdomän för e-post. Använd en adress på din egen domän."
+
+msgid "DNS lookups are not available on this server."
+msgstr "DNS-uppslag är inte tillgängliga på den här servern."
+
+msgid "The DNS lookup could not be completed."
+msgstr "DNS-uppslaget kunde inte slutföras."
+
+#. translators: %s: Comma-separated DNS record names
+msgid "Missing DNS records: %s."
+msgstr "DNS-poster saknas: %s."
+
+msgid "MX, SPF, and DMARC records were found. An SPF record does not prove this server may send."
+msgstr "MX-, SPF- och DMARC-poster hittades. En SPF-post bevisar inte att den här servern får skicka."
+
+msgid "The delivery test was not sent because the From address uses a consumer email domain."
+msgstr "Leveranstestet skickades inte eftersom avsändaradressen använder en konsumentdomän."
+
+
+msgid "The email delivery test limit has been reached for today."
+msgstr "Gränsen för testet av e-postleverans är nådd för idag."
+
+#. translators: %s: Delivery test token
+msgid "WS Form delivery test %s"
+msgstr "WS Form-leveranstest %s"
+
+msgid "WordPress could not send the test email."
+msgstr "WordPress kunde inte skicka testmeddelandet."
+
+msgid "The test email was not received."
+msgstr "Testmeddelandet togs inte emot."
+
+msgid "The test email was received and DKIM verified."
+msgstr "Testmeddelandet togs emot och DKIM verifierades."
+
+msgid "The test email was received, but DKIM did not verify."
+msgstr "Testmeddelandet togs emot, men DKIM verifierades inte."
+
+msgid "Submit Button"
+msgstr "Skicka-knapp"
+
+msgid "A submit button is on the form."
+msgstr "Det finns en skicka-knapp i formuläret."
+
+msgid "This form has no section to add a submit button to."
+msgstr "Det här formuläret har inget avsnitt att lägga till en skicka-knapp i."
+
+msgid "No submit button was found."
+msgstr "Ingen skicka-knapp hittades."
+
+msgid "Add Submit Button"
+msgstr "Lägg till skicka-knapp"
+
+msgid "Submit Action"
+msgstr "Åtgärd vid skickande"
+
+msgid "A Show Message or Redirect action is enabled."
+msgstr "En åtgärd för Visa ett meddelande eller Omdirigera är aktiverad."
+
+msgid "No Show Message or Redirect action is enabled."
+msgstr "Ingen åtgärd för Visa ett meddelande eller Omdirigera är aktiverad."
+
+msgid "Diagnostics"
+msgstr "Diagnostik"
+
+msgid "Running checks..."
+msgstr "Kör kontroller..."
+
+msgid "Checks finished."
+msgstr "Kontroller klara."
+
+msgid "Test Again"
+msgstr "Testa igen"
+
+msgid "Add-ons"
+msgstr "Tillägg"
+
+msgid "Check From address DNS and email delivery with WS Form PRO."
+msgstr "Kontrollera DNS för avsändaradressen och e-postleverans med WS Form PRO."
+
+msgid "Form diagnostics"
+msgstr "Formulärdiagnostik"
+
+msgid "Runs the diagnostics for a form and returns the results as JSON. It may send one test email per Send Email action. A cached delivery result is reused for 12 hours."
+msgstr "Kör diagnostiken för ett formulär och returnerar resultaten som JSON. Den kan skicka ett testmeddelande per åtgärd för Skicka E-post. Ett sparat leveransresultat återanvänds i 12 timmar."
+
+#. translators: %s: Error message
+msgid "Error running form diagnostics: %s"
+msgstr "Fel vid körning av formulärdiagnostik: %s"
+
+msgid "Running..."
+msgstr "Körs..."
+
+msgid "Waiting"
+msgstr "Väntar"
+
+msgid "Checking..."
+msgstr "Kontrollerar..."
+
+msgid "Passed"
+msgstr "Godkänd"
+
+msgid "Unavailable"
+msgstr "Inte tillgänglig"
+
+#. translators: %s: Passed, failed, and warning counts
+msgid "Checks finished: %s"
+msgstr "Kontroller klara: %s"
+
+#. translators: %s: Number of checks
+msgid "%s passed"
+msgstr "%s godkända"
+
+#. translators: %s: Number of checks
+msgid "%s recommended"
+msgstr "%s rekommenderas"
+
+#. translators: %s: Number of checks
+msgid "%s error"
+msgstr "%s fel"
+
+#. translators: %s: Number of checks
+msgid "%s errors"
+msgstr "%s fel"
+
+#. translators: %s: Number of checks
+msgid "%s warning"
+msgstr "%s varning"
+
+#. translators: %s: Number of checks
+msgid "%s warnings"
+msgstr "%s varningar"
+
+msgid "The delivery service could not be reached."
+msgstr "Leveranstjänsten kunde inte nås."
+
+#. translators: %s: Connection error returned by WordPress
+msgid "The delivery service could not be reached. %s"
+msgstr "Leveranstjänsten kunde inte nås. %s"
+
+msgid "The delivery service rejected the request."
+msgstr "Leveranstjänsten avvisade begäran."
+
+msgid "The delivery service rejected the site URL or From address."
+msgstr "Leveranstjänsten avvisade webbplatsens URL eller avsändaradressen."
+
+msgid "The delivery service is temporarily unavailable."
+msgstr "Leveranstjänsten är tillfälligt inte tillgänglig."
+
+msgid "The delivery service could not find this test."
+msgstr "Leveranstjänsten kunde inte hitta det här testet."
+
+msgid "The delivery service returned an unexpected response."
+msgstr "Leveranstjänsten returnerade ett oväntat svar."
+
+msgid "The delivery service did not return a test."
+msgstr "Leveranstjänsten returnerade inget test."
+
+msgid "Configured"
+msgstr "Konfigurerad"
+
+msgid "Not found"
+msgstr "Hittades inte"
+
+msgid "Verified"
+msgstr "Verifierad"
+
+msgid "Not verified"
+msgstr "Inte verifierad"
+
+msgid "Sent"
+msgstr "Skickat"
+
+msgid "Delivery"
+msgstr "Leverans"
+
+msgid "Received"
+msgstr "Mottaget"
+
+msgid "Not received"
+msgstr "Inte mottaget"
+
+msgid "Received From"
+msgstr "Mottaget från"
+
+msgid "Rewritten by mailer"
+msgstr "Omskriven av e-posttjänst"
+
+msgid "Soft fail"
+msgstr "Soft fail"
+
+msgid "Not signed"
+msgstr "Inte signerad"
+
+msgid "DNS key not found"
+msgstr "DNS-nyckel hittades inte"
+
+msgid "Key revoked"
+msgstr "Nyckel återkallad"
+
+msgid "Invalid DNS key"
+msgstr "Ogiltig DNS-nyckel"
+
+msgid "Body modified in transit"
+msgstr "Innehållet ändrades under överföringen"
+
+msgid "Signature expired"
+msgstr "Signaturen har gått ut"
+
+msgid "Unsupported algorithm"
+msgstr "Algoritmen stöds inte"
+
+msgid "DKIM Alignment"
+msgstr "DKIM-justering"
+
+msgid "Aligned"
+msgstr "Justerad"
+
+msgid "Not aligned"
+msgstr "Inte justerad"
+
+msgid "policy"
+msgstr "policy"
+
+msgid "The test email was received, but it was not signed with DKIM."
+msgstr "Testmejlet togs emot, men det var inte signerat med DKIM."
+
+msgid "The test email was received, but the DKIM domain does not align with the From address."
+msgstr "Testmejlet togs emot, men DKIM-domänen stämmer inte överens med From-adressen."
+
+msgid "The test email was received, but DMARC failed."
+msgstr "Testmejlet togs emot, men DMARC misslyckades."
+
+#. translators: %s: Rewritten From email address
+msgid "The test email was received, but the mailer changed the From address to %s."
+msgstr "Testmejlet togs emot, men e-posttjänsten ändrade From-adressen till %s."
+
+msgid "The test email was received and DKIM verified, but SPF did not pass."
+msgstr "Testmejlet togs emot och DKIM verifierades, men SPF godkändes inte."
+
+msgid "The test email was received and SPF, DKIM, and DMARC passed."
+msgstr "Testmejlet togs emot och SPF, DKIM och DMARC godkändes."
+
+msgid "A captcha field is missing a site key."
+msgstr "Ett captcha-fält saknar en webbplatsnyckel."
+
+#: includes/diagnostics/class-ws-form-diagnostic-submit.php:91
+msgid "A checkout button is on the form."
+msgstr "Det finns en utcheckningsknapp i formuläret."
+
+#: includes/diagnostics/class-ws-form-diagnostic-submit.php:108
+msgid "A checkout button on this form requires an active and configured add-on."
+msgstr "En utcheckningsknapp i detta formulär kräver ett aktivt och konfigurerat tillägg."
+
+#. translators: %s: Action label
+#: includes/diagnostics/class-ws-form-diagnostic-email.php:18
+msgid "Action: %s"
+msgstr "Åtgärd: %s"
+
+#: includes/diagnostics/class-ws-form-diagnostic-email.php:76
+msgid "From Address DNS"
+msgstr "DNS för avsändaradressen"
+
+#: includes/diagnostics/class-ws-form-diagnostic-email.php:77
+msgid "Email Delivery"
+msgstr "E-postleverans"
+
+#: includes/diagnostics/class-ws-form-diagnostic-email.php:345
+#: includes/diagnostics/class-ws-form-diagnostic-submit-action.php:58
+msgid "Content found"
+msgstr "Innehåll hittades"
+
+#: includes/diagnostics/class-ws-form-diagnostic-submit-action.php:129
+msgid "The submit action is missing required settings."
+msgstr "Skicka-åtgärden saknar obligatoriska inställningar."
+
+#: includes/diagnostics/class-ws-form-diagnostic-email.php:75
+msgid "Configuration"
+msgstr "Konfiguration"
+
+#: includes/diagnostics/class-ws-form-diagnostic-submit-action.php:236
+msgid "Edit Redirect"
+msgstr "Redigera Omdirigera"
+
+#: includes/diagnostics/class-ws-form-diagnostic-submit-action.php:236
+msgid "Edit Show Message"
+msgstr "Redigera Visa ett meddelande"
+
+#. translators: %1$s: Group label, %2$s: Check name
+#: includes/config/class-ws-form-config-admin.php:1070
+msgid "Checking %1$s - %2$s..."
+msgstr "Kontrollerar %1$s - %2$s..."

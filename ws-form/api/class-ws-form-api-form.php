@@ -495,4 +495,52 @@
 
 			), false, false, false);
 		}
+
+		// API - POST - Form diagnostics
+		public function api_post_diagnostics($parameters) {
+
+			WS_Form_Common::user_must('read_form');
+
+			$form_id = self::api_get_id($parameters);
+			$check_id = WS_Form_Common::get_query_var_nonce('check_id', '', $parameters);
+			$refresh = WS_Form_Common::get_query_var_nonce('refresh', '', $parameters);
+
+			if(!is_string($check_id)) { $check_id = ''; }
+
+			try {
+
+				$result = WS_Form_Diagnostic::run($form_id, $check_id, !empty($refresh));
+
+			} catch (Exception $e) {
+
+				parent::api_throw_error($e->getMessage());
+			}
+
+			parent::api_json_response($result, 0, false, false);
+		}
+
+		// API - POST - Apply a diagnostic fix
+		public function api_post_diagnostics_fix($parameters) {
+
+			WS_Form_Common::user_must('edit_form');
+
+			$form_id = self::api_get_id($parameters);
+			$check_id = WS_Form_Common::get_query_var_nonce('check_id', '', $parameters);
+			$fix = WS_Form_Common::get_query_var_nonce('fix', array(), $parameters);
+
+			if(is_object($fix)) { $fix = (array) $fix; }
+			if(!is_string($check_id)) { $check_id = ''; }
+			if(!is_array($fix)) { $fix = array(); }
+
+			try {
+
+				$result = WS_Form_Diagnostic::fix($form_id, $check_id, $fix);
+
+			} catch (Exception $e) {
+
+				parent::api_throw_error($e->getMessage());
+			}
+
+			parent::api_json_response($result, 0, false, false);
+		}
 	}
