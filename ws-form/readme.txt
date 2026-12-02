@@ -3,7 +3,7 @@ Contributors: westguard
 Tags: contact-form, form-builder, forms, custom-form, gdpr
 Requires at least: 5.5
 Tested up to: 7.1
-Stable tag: 1.12.22
+Stable tag: 1.12.23
 Requires PHP: 7.2
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -383,6 +383,10 @@ For support, please visit the WS Form LITE [support forum](https://wordpress.org
 
 == Changelog ==
 
+= 1.12.23 - 12/01/2026 =
+* Added: Improved security of calculation expressions
+* Bug Fix: Variables in select, checkbox, and radio options, including HTML fields and image checkboxes
+
 = 1.12.22 - 11/30/2026 =
 * Added: Improved security of post variables when loading the config
 * Bug Fix: Date/time field type and left/right label column widths
@@ -398,11 +402,5 @@ For support, please visit the WS Form LITE [support forum](https://wordpress.org
 * Bug Fix: Visual Form Builder migration keeps file names and field values as they were stored
 * Bug Fix: Private file downloads when the uploads directory is not a local folder
 * Bug Fix: Google Address placeholder and inside label position
-
-= 1.12.20 - 11/09/2026 =
-* Added: Improved accessibility of the rating field
-* Bug Fix: Code tab on message fields in form settings not accepting input
-* Bug Fix: WordPress Search action uses the current language with Polylang and WPML
-* Bug Fix: File uploads are checked against their contents, and only images and PDF are displayed when a submission file is opened
 
 [View full changelog](https://wsform.com/changelog/?utm_source=wp_plugins&utm_medium=readme)

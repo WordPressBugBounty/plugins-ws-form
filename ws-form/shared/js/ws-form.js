@@ -2626,6 +2626,10 @@
 
 									var parse_variables_process_return = this.parse_variables_process(value, section_repeatable_index, calc_type, field_from, field_part, calc_register, section_id, depth + 1, parse_string_original, field_to_original, esc_html_output);
 									variable_dependencies_merge(parse_variables_process_return);
+
+									// Author HTML in a choice cell. Nested values were encoded by the parse above.
+									if((field_part === 'data_grid_row') && field_type_config_from.html_in) { esc_html = false; }
+
 									parsed_variable = [parse_variables_process_return.output];
 
 									break;
@@ -4054,6 +4058,12 @@
 
 		try {
 
+			// Numbers and operators only. Allowed strings still use new Function.
+			if(!this.calc_string_allowed(calc_input)) {
+
+				throw new Error('Invalid calculation');
+			}
+
 			// Attempt to calculate
 			var calc_output = new Function('return ' + calc_input)();
 
@@ -4081,6 +4091,175 @@
 
 			return 0;
 		}
+	}
+
+	// True when calc_input is only numbers and operators
+	$.WS_Form.prototype.calc_string_allowed = function(calc_input) {
+
+		if(typeof calc_input !== 'string') { return false; }
+
+		var index = 0;
+		var length = calc_input.length;
+		var saw_token = false;
+
+		while(index < length) {
+
+			if(/\s/.test(calc_input.charAt(index))) {
+
+				index++;
+				continue;
+			}
+
+			var number_index = this.calc_string_read_number(calc_input, index);
+
+			if(number_index > index) {
+
+				index = number_index;
+				saw_token = true;
+				continue;
+			}
+
+			// Comments are not operators
+			if(
+				(calc_input.charAt(index) === '/') &&
+				(
+					(calc_input.charAt(index + 1) === '/') ||
+					(calc_input.charAt(index + 1) === '*')
+				)
+			) {
+				return false;
+			}
+
+			var operator_index = this.calc_string_read_operator(calc_input, index);
+
+			if(operator_index > index) {
+
+				index = operator_index;
+				saw_token = true;
+				continue;
+			}
+
+			return false;
+		}
+
+		return saw_token;
+	}
+
+	// JavaScript number literal, including separators and 0x / 0b / 0o
+	$.WS_Form.prototype.calc_string_read_number = function(calc_input, index) {
+
+		var length = calc_input.length;
+
+		if(index >= length) { return index; }
+
+		var read_separated_digits = function(from_index, digit_test) {
+
+			if((from_index >= length) || !digit_test(calc_input.charAt(from_index))) { return from_index; }
+
+			from_index++;
+
+			while(from_index < length) {
+
+				if(calc_input.charAt(from_index) === '_') {
+
+					if(((from_index + 1) < length) && digit_test(calc_input.charAt(from_index + 1))) {
+
+						from_index += 2;
+						continue;
+					}
+
+					break;
+				}
+
+				if(!digit_test(calc_input.charAt(from_index))) { break; }
+
+				from_index++;
+			}
+
+			return from_index;
+		};
+
+		var is_digit = function(character) { return (character >= '0') && (character <= '9'); };
+		var is_hex = function(character) { return is_digit(character) || ((character >= 'a') && (character <= 'f')) || ((character >= 'A') && (character <= 'F')); };
+		var is_binary = function(character) { return (character === '0') || (character === '1'); };
+		var is_octal = function(character) { return (character >= '0') && (character <= '7'); };
+
+		var character = calc_input.charAt(index);
+
+		if((character === '0') && ((index + 1) < length)) {
+
+			var prefix = calc_input.charAt(index + 1);
+			var prefix_test = false;
+
+			if((prefix === 'x') || (prefix === 'X')) { prefix_test = is_hex; }
+			else if((prefix === 'b') || (prefix === 'B')) { prefix_test = is_binary; }
+			else if((prefix === 'o') || (prefix === 'O')) { prefix_test = is_octal; }
+
+			if(prefix_test !== false) {
+
+				var prefixed_index = read_separated_digits(index + 2, prefix_test);
+
+				if(prefixed_index > (index + 2)) { return prefixed_index; }
+			}
+		}
+
+		var cursor = index;
+
+		if(character === '.') {
+
+			cursor = read_separated_digits(index + 1, is_digit);
+
+			if(cursor === (index + 1)) { return index; }
+
+		} else if(is_digit(character)) {
+
+			cursor = read_separated_digits(index, is_digit);
+
+			if((cursor < length) && (calc_input.charAt(cursor) === '.')) {
+
+				var fraction_index = read_separated_digits(cursor + 1, is_digit);
+
+				cursor = (fraction_index > (cursor + 1)) ? fraction_index : (cursor + 1);
+			}
+
+		} else {
+
+			return index;
+		}
+
+		if((cursor < length) && ((calc_input.charAt(cursor) === 'e') || (calc_input.charAt(cursor) === 'E'))) {
+
+			var exponent_index = cursor + 1;
+
+			if((exponent_index < length) && ((calc_input.charAt(exponent_index) === '+') || (calc_input.charAt(exponent_index) === '-'))) {
+
+				exponent_index++;
+			}
+
+			var exponent_end = read_separated_digits(exponent_index, is_digit);
+
+			if(exponent_end > exponent_index) { cursor = exponent_end; }
+		}
+
+		return cursor;
+	}
+
+	// Operator token. Longest match first. '=' alone is assignment and is not listed.
+	$.WS_Form.prototype.calc_string_read_operator = function(calc_input, index) {
+
+		var operators = ['>>>', '===', '!==', '<<', '>>', '<=', '>=', '==', '!=', '&&', '||', '**', '?', ':', '~', '!', '%', '^', '&', '|', '<', '>', '+', '-', '*', '/', '(', ')', ','];
+
+		for(var operator_index = 0; operator_index < operators.length; operator_index++) {
+
+			var operator = operators[operator_index];
+
+			if(calc_input.substring(index, index + operator.length) === operator) {
+
+				return index + operator.length;
+			}
+		}
+
+		return index;
 	}
 
 	// Find closing string
@@ -6356,6 +6535,8 @@
 						mask_values_row.data_grid_row_woocommerce_cart = '';
 
 						// Mask values - Data mask fields
+						var data_grid_row_cell_expand = [];
+
 						for(var mask_row_lookup in mask_row_lookup_array) {
 
 							if(!mask_row_lookup_array.hasOwnProperty(mask_row_lookup)) { continue; }
@@ -6371,7 +6552,19 @@
 							var mask_row_lookup_value = data_row.data[data_column_index];
 							if(mask_row_lookup_value === null) { mask_row_lookup_value = ''; }
 
-							mask_row_lookup_value = this.parse_variables_process(mask_row_lookup_value.toString(), section_repeatable_index, false, field, 'data_grid_row', calc_register).output;
+							var mask_row_lookup_value_raw = mask_row_lookup_value.toString();
+
+							mask_row_lookup_value = this.parse_variables_process(mask_row_lookup_value_raw, section_repeatable_index, false, field, 'data_grid_row', calc_register).output;
+
+							// Author wrote #data_grid_row in this cell. Expand it after every column is parsed.
+							if((typeof mask_row_lookup_value === 'string') && (mask_row_lookup_value_raw.indexOf('#data_grid_row') !== -1)) {
+
+								data_grid_row_cell_expand.push({
+
+									key: mask_row_lookup,
+									value: mask_row_lookup_value
+								});
+							}
 
 							// HTML version of lookup (This is used for encoding labels in values, e.g. price_select option values)
 							mask_values_row[mask_row_lookup + '_html'] = this.esc_html(mask_row_lookup_value);
@@ -6448,6 +6641,103 @@
 							if(mask_row_lookup.indexOf('_field_parse_variable') !== -1) { mask_values_row.data_grid_row_action_variable = mask_row_lookup_value; }
 							if(mask_row_lookup.indexOf('_field_label') !== -1) { mask_values_row.data_grid_row_label = mask_row_lookup_value; }
 							if(mask_row_lookup.indexOf('_field_wc') !== -1) { mask_values_row.data_grid_row_woocommerce_cart = mask_row_lookup_value; }
+						}
+
+						// Author #data_grid_row tokens. One pass over the keys from this row, then the same encode.
+						if(data_grid_row_cell_expand.length) {
+
+							var data_grid_row_lookups = {};
+
+							for(var data_grid_row_lookup_key in mask_values_row) {
+
+								if(!mask_values_row.hasOwnProperty(data_grid_row_lookup_key)) { continue; }
+								if(data_grid_row_lookup_key.indexOf('data_grid_row') !== 0) { continue; }
+
+								data_grid_row_lookups[data_grid_row_lookup_key] = mask_values_row[data_grid_row_lookup_key];
+							}
+
+							for(var data_grid_row_cell_expand_index = 0; data_grid_row_cell_expand_index < data_grid_row_cell_expand.length; data_grid_row_cell_expand_index++) {
+
+								var data_grid_row_cell_expand_item = data_grid_row_cell_expand[data_grid_row_cell_expand_index];
+								var mask_row_lookup = data_grid_row_cell_expand_item.key;
+								var mask_row_lookup_value = this.mask_parse(data_grid_row_cell_expand_item.value, data_grid_row_lookups);
+
+								// HTML version of lookup (This is used for encoding labels in values, e.g. price_select option values)
+								mask_values_row[mask_row_lookup + '_html'] = this.esc_html(mask_row_lookup_value);
+
+								// Range slider percentage
+								switch(field.type) {
+
+									case 'range' :
+									case 'price_range' :
+
+										// Get min values
+										var range_min = this.get_object_meta_value(field, 'min', 0);
+										if((range_min == '') || isNaN(range_min)) { range_min = 0; }
+
+										// Get max value
+										var range_max = this.get_object_meta_value(field, 'max', 100);
+										if((range_max == '') || isNaN(range_max)) { range_max = 100; }
+
+										// Get range value
+										var range_value = this.get_number(mask_row_lookup_value, true);
+
+										// Get range
+										var range = parseFloat(range_max) - parseFloat(range_min);
+
+										// Get percentage
+										var range_percentage = (range > 0) ? (((range_value - range_min) / range) * 100) : 0;
+
+										var mask_row_lookup_percentage = mask_row_lookup + '_percentage';
+										mask_values_row[mask_row_lookup_percentage] = range_percentage;
+
+										// Build datagrid row variable
+										if(mask_row_lookup.indexOf('_field_percentage') !== -1) { mask_values_row.data_grid_row_value_percentage = range_percentage; }
+
+										break;
+								}
+
+								// Store before any encoding
+								mask_values_row[mask_row_lookup + '_compare'] = this.esc_html(mask_row_lookup_value);
+
+								// Check for HTML encoding or a price
+								var price = false;
+								if(typeof $.WS_Form.meta_keys[mask_row_lookup] !== 'undefined') {
+
+									// Get meta key config
+									var mask_row_lookup_config = $.WS_Form.meta_keys[mask_row_lookup];
+
+									// Check for HTML encoding
+									var esc_html = (typeof mask_row_lookup_config.h !== 'undefined') ? mask_row_lookup_config.h : false;
+									if(esc_html) { mask_row_lookup_value = this.esc_html(mask_row_lookup_value); }
+
+									// Check for price
+									var price = (typeof mask_row_lookup_config.pr !== 'undefined') ? mask_row_lookup_config.pr : false;
+								}
+
+								if(price) {
+
+									var mask_row_lookup_value_number = this.get_number(mask_row_lookup_value);
+									var mask_row_lookup_currency = mask_row_lookup + '_currency';
+									var mask_row_lookup_value_currency= this.get_price(mask_row_lookup_value_number);
+									mask_values_row[mask_row_lookup_currency] = mask_row_lookup_value_currency;
+									mask_values_row[mask_row_lookup] = mask_row_lookup_value_number;
+
+									// Build datagrid row variable
+									if(mask_row_lookup.indexOf('_price_field_price') !== -1) { mask_values_row.data_grid_row_price = mask_row_lookup_value_number; }
+									if(mask_row_lookup_currency.indexOf('_price_field_price_currency') !== -1) { mask_values_row.data_grid_row_price_currency = mask_row_lookup_value_currency; }
+
+								} else {
+
+									mask_values_row[mask_row_lookup] = mask_row_lookup_value;
+								}
+
+								// Build datagrid row variables
+								if(mask_row_lookup.indexOf('_field_value') !== -1) { mask_values_row.data_grid_row_value = mask_row_lookup_value; }
+								if(mask_row_lookup.indexOf('_field_parse_variable') !== -1) { mask_values_row.data_grid_row_action_variable = mask_row_lookup_value; }
+								if(mask_row_lookup.indexOf('_field_label') !== -1) { mask_values_row.data_grid_row_label = mask_row_lookup_value; }
+								if(mask_row_lookup.indexOf('_field_wc') !== -1) { mask_values_row.data_grid_row_woocommerce_cart = mask_row_lookup_value; }
+							}
 						}
 
 						// Check for row value mask (Used by price_select, price_radio and price_checkbox)

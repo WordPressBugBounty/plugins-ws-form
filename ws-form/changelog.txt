@@ -2,6 +2,10 @@
 
 Some changes only applicable to WS Form PRO.
 
+= 1.12.23 - 12/01/2026 =
+* Added: Improved security of calculation expressions
+* Bug Fix: Variables in select, checkbox, and radio options, including HTML fields and image checkboxes
+
 = 1.12.22 - 11/30/2026 =
 * Added: Improved security of post variables when loading the config
 * Bug Fix: Date/time field type and left/right label column widths
