@@ -415,6 +415,9 @@
 			// Form
 			$this->form_object = $this->form_translate_object($this->form_object, 'form', $meta_keys);
 
+			// Conditional then/else text is applied here. The browser reads meta.conditional.
+			$this->form_translate_conditional_action_strings($this->form_object);
+
 			// Groups
 			if(property_exists($this->form_object, 'groups')) {
 
@@ -576,6 +579,9 @@
 
 				// Form actions: register strings stored inside the action data grid JSON.
 				$this->form_register_form_action_rows($form_object, $meta_keys);
+
+				// Conditional then/else text (set custom validity, set value, set HTML, …).
+				$this->form_register_conditional_action_strings($form_object);
 
 				// Process groups
 				if(property_exists($form_object, 'groups')) {
@@ -970,29 +976,283 @@
 		}
 
 		/**
-		 * Form Actions data grid rows (each row is normalized to an object for stable reads/writes).
+		 * Register visitor-facing text stored on conditional Then / Else actions.
 		 *
-		 * After {@see WS_Form_Form::db_read()}, `meta.action` may be arrays or objects depending on
+		 * @param object $form_object Form object.
+		 * @return void
+		 */
+		private function form_register_conditional_action_strings($form_object) {
+
+			$this->form_conditional_action_strings($form_object, false);
+		}
+
+		/**
+		 * Translate conditional Then / Else text in memory for the parsed form.
+		 *
+		 * @param object $form_object Form object.
+		 * @return void
+		 */
+		private function form_translate_conditional_action_strings($form_object) {
+
+			$this->form_conditional_action_strings($form_object, true);
+		}
+
+		/**
+		 * Walk conditional Then / Else values. Register on save, or replace with the translation when parsing.
+		 *
+		 * String name: form_{form_id}_conditional_{row_id}_{then|else}_{item_id}_{action}.
+		 *
+		 * @param object $form_object Form object.
+		 * @param bool   $translate   True to apply translations. False to register the default-language strings.
+		 * @return void
+		 */
+		private function form_conditional_action_strings($form_object, $translate) {
+
+			$rows = $this->get_form_action_rows($form_object, 'conditional');
+			if($rows === null) {
+
+				return;
+			}
+
+			$form_label = (is_object($form_object) && property_exists($form_object, 'label')) ? $form_object->label : '';
+
+			foreach($rows as $row) {
+
+				if(!is_object($row) || !isset($row->id)) {
+
+					continue;
+				}
+
+				$row_id = absint($row->id);
+				if(
+					($row_id < 1) ||
+					!isset($row->data) ||
+					!is_array($row->data) ||
+					!isset($row->data[1]) ||
+					!is_string($row->data[1]) ||
+					($row->data[1] === '')
+				) {
+
+					continue;
+				}
+
+				$data = json_decode($row->data[1]);
+				if(!is_object($data)) {
+
+					continue;
+				}
+
+				$row_label = (
+					isset($row->data[0]) &&
+					is_string($row->data[0]) &&
+					($row->data[0] !== '')
+				) ? $row->data[0] : __('Condition', 'ws-form');
+
+				$changed = false;
+
+				foreach(array('then', 'else') as $side) {
+
+					if(!isset($data->{$side}) || !is_array($data->{$side})) {
+
+						continue;
+					}
+
+					foreach($data->{$side} as $index => $item) {
+
+						if(is_array($item)) {
+
+							$item = (object) $item;
+							$data->{$side}[$index] = $item;
+						}
+
+						if(!is_object($item)) {
+
+							continue;
+						}
+
+						$action = (isset($item->action) && is_string($item->action)) ? $item->action : '';
+						$type = $this->conditional_action_string_type($action);
+						if($type === '') {
+
+							continue;
+						}
+
+						$item_id = isset($item->id) ? absint($item->id) : 0;
+						if($item_id < 1) {
+
+							continue;
+						}
+
+						if(
+							!isset($item->value) ||
+							$this->is_scalar_meta_value_blank($item->value) ||
+							is_array($item->value) ||
+							is_object($item->value)
+						) {
+
+							continue;
+						}
+
+						$value = (string) $item->value;
+						$string_name = $this->get_string_name(
+
+							'form',
+							sprintf('conditional_%u_%s_%u_%s', $row_id, $side, $item_id, $action),
+							false
+						);
+
+						if($translate) {
+
+							$translated = $this->translate($value, $string_name);
+							if(is_string($translated) && ($translated !== $value)) {
+
+								$item->value = $translated;
+								$changed = true;
+							}
+
+							continue;
+						}
+
+						$side_label = ($side === 'then') ? __('Then', 'ws-form') : __('Else', 'ws-form');
+
+						$condition_label = sprintf(
+
+							/* translators: 1: Condition row label, 2: Then or Else, 3: Action name (e.g. Set custom validity) */
+							__('Condition: %1$s - %2$s: %3$s', 'ws-form'),
+							$row_label,
+							$side_label,
+							$this->conditional_action_label($action)
+						);
+
+						$this->register(
+
+							$string_name,
+							$this->get_string_label('form', false, $form_label, $condition_label),
+							$type,
+							$value
+						);
+					}
+				}
+
+				if(!$changed) {
+
+					continue;
+				}
+
+				$encoded = wp_json_encode($data);
+				if(is_string($encoded) && ($encoded !== '')) {
+
+					$row->data[1] = $encoded;
+				}
+			}
+		}
+
+		/**
+		 * WS Form string type for a visitor-facing conditional action. Empty when the value is machine data.
+		 *
+		 * @param string $action Conditional action id.
+		 * @return string text, html_editor, text_editor, or empty.
+		 */
+		private function conditional_action_string_type($action) {
+
+			switch($action) {
+
+				case 'set_custom_validity':
+				case 'value_row_set_custom_validity':
+				case 'button_html':
+				case 'value':
+				case 'value_textarea':
+				case 'value_email':
+				case 'value_tel':
+				case 'value_url':
+
+					return 'text';
+
+				case 'html':
+
+					return 'html_editor';
+
+				case 'text_editor':
+
+					return 'text_editor';
+			}
+
+			return '';
+		}
+
+		/**
+		 * Admin label for an allowlisted conditional action. Strings already exist in the catalog.
+		 *
+		 * @param string $action Conditional action id.
+		 * @return string
+		 */
+		private function conditional_action_label($action) {
+
+			switch($action) {
+
+				case 'set_custom_validity':
+
+					return __('Set custom validity', 'ws-form');
+
+				case 'value_row_set_custom_validity':
+
+					return __('Set row custom validity', 'ws-form');
+
+				case 'button_html':
+
+					return __('Set label', 'ws-form');
+
+				case 'html':
+
+					return __('Set HTML', 'ws-form');
+
+				case 'text_editor':
+
+					return __('Set content', 'ws-form');
+
+				case 'value':
+				case 'value_textarea':
+				case 'value_email':
+				case 'value_tel':
+				case 'value_url':
+
+					return __('Set value', 'ws-form');
+			}
+
+			return $action;
+		}
+
+		/**
+		 * Data grid rows for a form meta key (each row is normalized to an object for stable reads/writes).
+		 *
+		 * After {@see WS_Form_Form::db_read()}, the grid may be arrays or objects depending on
 		 * serialize/JSON round-trips; previously we required strict objects and skipped every row.
 		 *
-		 * @param object $form_object Form object (mutated: canonical object tree written to meta.action).
+		 * @param object $form_object Form object (mutated: canonical object tree written to meta.{key}).
+		 * @param string $meta_key    Form meta key. `action` or `conditional`.
 		 * @return array<int, object>|null
 		 */
-		private function get_form_action_rows($form_object) {
+		private function get_form_action_rows($form_object, $meta_key = 'action') {
+
+			$meta_key = is_string($meta_key) ? $meta_key : '';
+			if(!preg_match('/^[a-z_]+$/', $meta_key)) {
+
+				return null;
+			}
 
 			if(
 				!is_object($form_object) ||
 				!property_exists($form_object, 'meta') ||
 				!is_object($form_object->meta) ||
-				!property_exists($form_object->meta, 'action') ||
-				!isset($form_object->meta->action)
+				!property_exists($form_object->meta, $meta_key) ||
+				!isset($form_object->meta->{$meta_key})
 			) {
 
 				return null;
 			}
 
 			// Single canonical tree: avoids array-vs-object mismatches from DB unserialize + json_encode decode.
-			$encoded = wp_json_encode($form_object->meta->action);
+			$encoded = wp_json_encode($form_object->meta->{$meta_key});
 			if(
 				($encoded === false) ||
 				($encoded === '') ||
@@ -1008,7 +1268,7 @@
 				return null;
 			}
 
-			$form_object->meta->action = $normalized;
+			$form_object->meta->{$meta_key} = $normalized;
 
 			if(!isset($normalized->groups)) {
 

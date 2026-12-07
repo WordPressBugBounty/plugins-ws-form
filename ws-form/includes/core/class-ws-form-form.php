@@ -1589,6 +1589,9 @@
 			$count_submit = $this->count_update_ws_form_submit->db_get_count_submit_cached($bypass_user_capability_check);
 			$count_submit_unread = $this->count_update_ws_form_submit->db_get_count_submit_unread_cached($bypass_user_capability_check);
 
+			// Leave the stored count alone when the grouped query fails
+			if($count_submit === null) { return $form; }
+
 			// Check if new values are different from existing values
 			$data_same = (
 
@@ -1659,6 +1662,42 @@
 
 			if($update_result === false) { 
 				parent::db_wpdb_handle_error(__('Error resetting counts', 'ws-form')); 
+			}
+		}
+
+		// Set count_submit from this form's non-trash rows
+		public function db_update_count_submit($bypass_user_capability_check = false) {
+
+			global $wpdb;
+
+			self::db_check_id();
+
+			// User capability check
+			WS_Form_Common::user_must('read_submission', $bypass_user_capability_check);
+
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom database table
+			$count_submit = $wpdb->get_var($wpdb->prepare(
+
+				"SELECT COUNT(id) FROM {$wpdb->prefix}wsf_submit WHERE form_id = %d AND NOT (status = 'trash')",
+				$this->id
+			));
+
+			// Failed query. Do not write zero.
+			if(is_null($count_submit)) { return; }
+
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom database table
+			$update_result = $wpdb->update(
+				"{$wpdb->prefix}wsf_form",
+				array(
+					'count_submit' => absint($count_submit),
+				),
+				array( 'id' => $this->id ),
+				array( '%d' ),
+				array( '%d' )
+			);
+
+			if($update_result === false) {
+				parent::db_wpdb_handle_error(__('Error updating counts', 'ws-form'));
 			}
 		}
 

@@ -23190,3 +23190,8 @@ msgstr ""
 #: includes/config/class-ws-form-config-admin.php:1070
 msgid "Checking %1$s - %2$s..."
 msgstr ""
+
+#. translators: 1: Condition row label, 2: Then or Else, 3: Action name (e.g. Set custom validity)
+#: includes/core/class-ws-form-translate.php:1121
+msgid "Condition: %1$s - %2$s: %3$s"
+msgstr ""

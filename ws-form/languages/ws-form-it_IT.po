@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: WS Form\n"
 "Report-Msgid-Bugs-To: https://wsform.com/support\n"
 "POT-Creation-Date: 2026-10-13T03:43:56+00:00\n"
-"PO-Revision-Date: 2026-11-30T14:30:00-05:00\n"
+"PO-Revision-Date: 2026-12-02T01:29:09-05:00\n"
 "Last-Translator: WS Form\n"
 "Language-Team: WS Form\n"
 "Language: it_IT\n"
@@ -26831,3 +26831,8 @@ msgstr "Modifica Mostra Messaggio"
 #: includes/config/class-ws-form-config-admin.php:1070
 msgid "Checking %1$s - %2$s..."
 msgstr "Controllo di %1$s - %2$s..."
+
+#. translators: 1: Condition row label, 2: Then or Else, 3: Action name (e.g. Set custom validity)
+#: includes/core/class-ws-form-translate.php:1121
+msgid "Condition: %1$s - %2$s: %3$s"
+msgstr "Condizione: %1$s - %2$s: %3$s"

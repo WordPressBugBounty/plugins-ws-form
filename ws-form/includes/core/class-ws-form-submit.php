@@ -119,7 +119,7 @@
 		}
 
 		// Create
-		public function db_create($update_count_submit_unread = true) {
+		public function db_create($update_count_submit_unread = true, $update_count_submit = true) {
 
 			// No capabilities required, this is a public method
 
@@ -183,12 +183,22 @@
 				parent::db_wpdb_handle_error(__('Error updating submit.', 'ws-form')); 
 			}
 
-			// Update form submit unread count statistic
-			if($update_count_submit_unread) {
+			// Update form submission counts
+			if($update_count_submit_unread || ($update_count_submit && ($this->status !== 'trash'))) {
 
 				$ws_form_form = new WS_Form_Form();
 				$ws_form_form->id = $this->form_id;
-				$ws_form_form->db_update_count_submit_unread(true);
+
+				if($update_count_submit_unread) {
+
+					$ws_form_form->db_update_count_submit_unread(true);
+				}
+
+				// Trash is excluded from count_submit
+				if($update_count_submit && ($this->status !== 'trash')) {
+
+					$ws_form_form->db_update_count_submit(true);
+				}
 			}
 
 			// Flush pending notes queued before submit ID existed
@@ -1400,20 +1410,28 @@
 
 				global $wpdb;
 
-				// Build cache
-				$this->form_count_submit_cache = array();
-
 				// Get total number of form submissions
 				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom database table
 				$rows = $wpdb->get_results("SELECT form_id, COUNT(id) AS count_submit FROM {$wpdb->prefix}wsf_submit WHERE NOT (status = 'trash') GROUP BY form_id;");
 
-				if(is_null($rows)) { return 0; }
+				// Failed query. Do not cache an empty map or report zero.
+				if(is_null($rows)) {
 
-				foreach($rows as $row) {
+					$this->form_count_submit_cache = null;
 
-					$this->form_count_submit_cache[absint($row->form_id)] = absint($row->count_submit);
+				} else {
+
+					// Build cache
+					$this->form_count_submit_cache = array();
+
+					foreach($rows as $row) {
+
+						$this->form_count_submit_cache[absint($row->form_id)] = absint($row->count_submit);
+					}
 				}
 			}
+
+			if(!is_array($this->form_count_submit_cache)) { return null; }
 
 			return isset($this->form_count_submit_cache[$this->form_id]) ? $this->form_count_submit_cache[$this->form_id] : 0;
 		}

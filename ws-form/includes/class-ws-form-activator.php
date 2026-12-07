@@ -15,9 +15,14 @@
 
 			// These are set here to avoid problems if someone has both plugins installed and migrates from basic to PRO without de-activating the basic edition first. This ensures the PRO options are set up.
 			$ws_form_edition = 'basic';
-			$ws_form_version = '1.12.23';
+			$ws_form_version = '1.12.25';
 
 			$run_version_check = true;
+
+			// A failed read must not be treated as a fresh install
+			WS_Form_Common::option_get('version');
+
+			if(WS_Form_Common::options_read_failed()) { return; }
 
 			// Check for edition change
 			$edition = WS_Form_Common::option_get('edition');

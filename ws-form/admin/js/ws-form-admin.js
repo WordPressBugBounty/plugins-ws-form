@@ -2819,8 +2819,8 @@
 		// Loader on
 		this.loader_on();
 
-		// Blur any labels that are being edited to save them
-		$('li.wsf-field-wrapper[data-id] input:not([readonly])').trigger('blur');
+		// Commit an open label edit before the new field is added
+		$('.wsf-field-label input:focus').trigger('blur');
 
 		// Get section ID
 		var section_id = obj.parent().attr('data-id');

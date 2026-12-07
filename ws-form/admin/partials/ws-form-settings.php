@@ -950,8 +950,9 @@
 			if(!empty($ws_form_config['class_row'])) { $ws_form_class_row_array[] = $ws_form_config['class_row']; }
 			$ws_form_class_row = implode(' ', $ws_form_class_row_array);
 
-			$ws_form_default = isset($ws_form_config['default']) ? $ws_form_config['default'] : false;
-			$ws_form_value = WS_Form_Common::option_get($ws_form_field, $ws_form_default, true);
+			$ws_form_has_default = isset($ws_form_config['default']);
+			$ws_form_default = $ws_form_has_default ? $ws_form_config['default'] : false;
+			$ws_form_value = WS_Form_Common::option_get($ws_form_field, $ws_form_default, $ws_form_has_default);
 			if(!is_array($ws_form_value)) { $ws_form_value = esc_html($ws_form_value); }
 
 			// Check for license related field

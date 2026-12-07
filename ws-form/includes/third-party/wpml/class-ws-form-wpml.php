@@ -444,7 +444,8 @@
 
 			switch($type) {
 
-				case 'textarea':	return 'AREA';
+				case 'textarea':
+				case 'html_editor':	return 'AREA';
 				case 'text_editor':	return 'VISUAL';
 				default:			return 'LINE';
 			}

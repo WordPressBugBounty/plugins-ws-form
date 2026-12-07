@@ -25,6 +25,9 @@
 		// Options cache (Don't use WordPress option caching as it is so slow)
 		public static $options = array();
 
+		// loaded, missing, or failed. A failed read is not stored in $options.
+		private static $options_read_status = array();
+
 		// Groups cache
 		public static $groups = false;
 
@@ -136,6 +139,83 @@
 			self::echo_esc_attr(implode(' ', $wrapper_classes_array));
 		}
 
+		// Did this option name fail to load?
+		public static function options_read_failed($option_name = null) {
+
+			if($option_name === null) { $option_name = WS_FORM_OPTION_NAME; }
+
+			return (self::options_read_state($option_name) === 'failed');
+		}
+
+		// loaded, missing, failed, or not read yet
+		private static function options_read_state($option_name) {
+
+			return isset(self::$options_read_status[$option_name]) ? self::$options_read_status[$option_name] : '';
+		}
+
+		// Load one option row. A non-array get_option is checked in the database before it is treated as empty.
+		private static function options_load($option_name) {
+
+			$options = get_option($option_name, false);
+
+			if(is_array($options)) {
+
+				self::$options_read_status[$option_name] = 'loaded';
+
+				return $options;
+			}
+
+			global $wpdb;
+
+			$error_before = $wpdb->last_error;
+
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Object cache can report a miss for an existing row
+			$raw = $wpdb->get_var($wpdb->prepare(
+
+				"SELECT option_value FROM {$wpdb->options} WHERE option_name = %s LIMIT 1",
+				$option_name
+			));
+
+			if($wpdb->last_error !== $error_before) {
+
+				self::$options_read_status[$option_name] = 'failed';
+
+				return array();
+			}
+
+			if($raw === null) {
+
+				self::$options_read_status[$option_name] = 'missing';
+
+				return array();
+			}
+
+			$options = maybe_unserialize($raw);
+
+			if(!is_array($options)) {
+
+				self::$options_read_status[$option_name] = 'failed';
+
+				return array();
+			}
+
+			// Clear the stale notoptions entry and store the raw row the way get_option does
+			$notoptions = wp_cache_get('notoptions', 'options');
+
+			if(is_array($notoptions) && isset($notoptions[$option_name])) {
+
+				unset($notoptions[$option_name]);
+
+				wp_cache_set('notoptions', $notoptions, 'options');
+			}
+
+			wp_cache_set($option_name, $raw, 'options');
+
+			self::$options_read_status[$option_name] = 'loaded';
+
+			return $options;
+		}
+
 		// Get option name and options
 		public static function get_options($key, $enable_cache) {
 
@@ -199,66 +279,75 @@
 			// Load options if they haven't been loaded already
 			if($options === false) {
 
-				// Check cache
+				// Check cache. A failed read is never stored here.
 				if(
 					$enable_cache &&
 					isset(self::$options[$option_name]) &&
-					is_array(self::$options[$option_name])
+					is_array(self::$options[$option_name]) &&
+					(self::options_read_state($option_name) !== 'failed')
 				) {
 
 					$options = self::$options[$option_name];
 
 				} else {
 
-					// Clear cache
-					wp_cache_delete($option_name, 'options');
+					$options = self::options_load($option_name);
 
-					// Get fresh copy of options
-					$options = get_option($option_name, false);
+					if(self::options_read_state($option_name) !== 'failed') {
 
-					// Check options
-					if(!is_array($options)) { $options = array(); }
-
-					// Cache options
-					self::$options[$option_name] = $options;
+						self::$options[$option_name] = $options;
+					}
 				}
 			}
 
+			$read = self::options_read_state($option_name);
+
+			if($read === '') { $read = 'loaded'; }
+
 			// Return option name
-			return array('name' => $option_name, 'options' => $options);
+			return array('name' => $option_name, 'options' => $options, 'read' => $read);
 		}
 
 		// Migrate check
 		public static function get_options_by_option_name($option_name, $key_prefix, $enable_cache) {
 
-			// Check cache
+			// Check cache. A failed read is never stored here.
 			if(
 				$enable_cache &&
 				isset(self::$options[$option_name]) &&
-				is_array(self::$options[$option_name])
+				is_array(self::$options[$option_name]) &&
+				(self::options_read_state($option_name) !== 'failed')
 			) {
 
 				return self::$options[$option_name];
 
 			} else {
 
-				// Clear cache
-				wp_cache_delete($option_name, 'options');
+				$options = self::options_load($option_name);
 
-				// Check if options have already been migrated
-				$options = get_option($option_name, false);
-
-				// If no options found, migrate any existing options to the new option name
-				if($options === false) {
+				// Move keys out of the main option only when this row is really absent
+				if(self::options_read_state($option_name) === 'missing') {
 
 					$options = self::options_migrate($option_name, $key_prefix);
+
+					// Main row could not be read. Do not create a partial side option.
+					if(self::options_read_failed(WS_FORM_OPTION_NAME)) {
+
+						self::$options_read_status[$option_name] = 'failed';
+
+						return array();
+					}
+
+					if(self::options_read_state(WS_FORM_OPTION_NAME) === 'loaded') {
+
+						self::$options_read_status[$option_name] = 'loaded';
+					}
 				}
 
-				// Check options
-				if(!is_array($options)) { $options = array(); }
+				if(self::options_read_state($option_name) !== 'failed') {
 
-				// Cache options
-				self::$options[$option_name] = $options;
+					self::$options[$option_name] = $options;
+				}
 
 				return $options;
 			}
@@ -268,39 +357,44 @@
 		public static function options_migrate($option_name_new, $key_prefix) {
 
 			// Get main options data
-			$options = get_option(WS_FORM_OPTION_NAME, false);
+			$options = self::options_load(WS_FORM_OPTION_NAME);
 
 			// Build old and new options array
 			$options_old = array();
 			$options_new = array();
 
+			// Skip when the main row is missing or the read failed
+			if(self::options_read_state(WS_FORM_OPTION_NAME) !== 'loaded') {
+
+				return $options_new;
+			}
+
 			// If options exist, extract keys that start with key_prefix
-			if(is_array($options)) {
+			foreach($options as $key => $value) {
 
-				foreach($options as $key => $value) {
+				if(strpos($key, $key_prefix) === 0) {
 
-					if(strpos($key, $key_prefix) === 0) {
+					$options_new[$key] = $value;
 
-						$options_new[$key] = $value;
+				} else {
 
-					} else {
-
-						$options_old[$key] = $value;
-					}
+					$options_old[$key] = $value;
 				}
+			}
 
-				// Write new options
-				if(update_option($option_name_new, $options_new, 'no')) {
+			// Write new options
+			if(update_option($option_name_new, $options_new, 'no')) {
 
-					// Cache new options
-					self::$options[$option_name_new] = $options_new;
+				// Cache new options
+				self::$options[$option_name_new] = $options_new;
+				self::$options_read_status[$option_name_new] = 'loaded';
 
-					// Write old options
-					update_option(WS_FORM_OPTION_NAME, $options_old, 'no');
+				// Write old options
+				update_option(WS_FORM_OPTION_NAME, $options_old, 'no');
 
-					// Cache old options
-					self::$options[WS_FORM_OPTION_NAME] = $options_old;
-				}
+				// Cache old options
+				self::$options[WS_FORM_OPTION_NAME] = $options_old;
+				self::$options_read_status[WS_FORM_OPTION_NAME] = 'loaded';
 			}
 
 			return $options_new;
@@ -313,6 +407,7 @@
 			$option_name_return = self::get_options($key, $enable_cache);
 			$option_name = $option_name_return['name'];
 			$options = $option_name_return['options'];
+			$read = isset($option_name_return['read']) ? $option_name_return['read'] : 'loaded';
 
 			// Return default
 			$value = $default;
@@ -324,8 +419,8 @@
 
 			} else {
 
-				// Set value
-				if($default_set) { self::option_set($key, $default); }
+				// Set only when the row was actually read. false means set if the key is still missing.
+				if($default_set && ($read !== 'failed')) { self::option_set($key, $default, false); }
 			}
 
 			// If value is blank check to see if we should return the default value
@@ -345,13 +440,28 @@
 			$option_name_return = self::get_options($key, false);
 			$option_name = $option_name_return['name'];
 			$options = $option_name_return['options'];
+			$read = isset($option_name_return['read']) ? $option_name_return['read'] : 'loaded';
 
-			// Set value
+			if($read === 'failed') { return; }
+
+			// Set value. $update false fills a missing key and does not replace one that is already set.
 			if((isset($options[$key]) && $update) || (!isset($options[$key]))) {
 
 				// Set key to value in options array
 				// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- All hooks prefixed with wsf_
 				$options[$key] = apply_filters('wsf_option_set', $value, $key);
+
+				// Row is not there. add_option does not replace an existing row.
+				if($read === 'missing') {
+
+					if(add_option($option_name, $options, '', 'no')) {
+
+						self::$options_read_status[$option_name] = 'loaded';
+						self::$options[$option_name] = $options;
+					}
+
+					return;
+				}
 
 				// Cache options
 				if(
@@ -374,6 +484,9 @@
 			$option_name_return = self::get_options($key, false);
 			$option_name = $option_name_return['name'];
 			$options = $option_name_return['options'];
+			$read = isset($option_name_return['read']) ? $option_name_return['read'] : 'loaded';
+
+			if($read !== 'loaded') { return false; }
 
 			// If key exists, unset it
 			if(isset($options[$key])) {

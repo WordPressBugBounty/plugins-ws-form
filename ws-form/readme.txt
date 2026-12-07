@@ -3,7 +3,7 @@ Contributors: westguard
 Tags: contact-form, form-builder, forms, custom-form, gdpr
 Requires at least: 5.5
 Tested up to: 7.1
-Stable tag: 1.12.23
+Stable tag: 1.12.25
 Requires PHP: 7.2
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -383,24 +383,17 @@ For support, please visit the WS Form LITE [support forum](https://wordpress.org
 
 == Changelog ==
 
+= 1.12.25 - 12/07/2026 =
+* Bug Fix: Adding a field in the layout editor saved the other fields on the form
+* Bug Fix: Validation message on a radio field when the label is hidden
+
+= 1.12.24 - 12/04/2026 =
+* Added: Faroese translation
+* Bug Fix: Submission count in the form selector on the submissions screen
+* Bug Fix: Plugin settings are kept if the object cache reports them as missing
+
 = 1.12.23 - 12/01/2026 =
 * Added: Improved security of calculation expressions
 * Bug Fix: Variables in select, checkbox, and radio options, including HTML fields and image checkboxes
-
-= 1.12.22 - 11/30/2026 =
-* Added: Improved security of post variables when loading the config
-* Bug Fix: Date/time field type and left/right label column widths
-* Bug Fix: Select, checkbox, and radio values that do not match a field option are escaped in HTML emails and messages
-
-= 1.12.21 - 11/24/2026 =
-* Added: WordPress 7.2 compatibility
-* Added: Improved unpublished form card
-* Added: Improved UI on fields when editing label and moving
-* Added: Change a field to a different field type https://wsform.com/knowledgebase/how-to-change-a-field-type-in-ws-form/
-* Bug Fix: Mask parsing now runs in a single pass so replaced values are not parsed again
-* Bug Fix: Restoring HTTP filters after license checks
-* Bug Fix: Visual Form Builder migration keeps file names and field values as they were stored
-* Bug Fix: Private file downloads when the uploads directory is not a local folder
-* Bug Fix: Google Address placeholder and inside label position
 
 [View full changelog](https://wsform.com/changelog/?utm_source=wp_plugins&utm_medium=readme)

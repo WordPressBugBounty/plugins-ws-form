@@ -6997,15 +6997,27 @@
 						mask_values_group_wrapper.attributes = ' class="' + this.esc_attr(orientation_group_wrapper_class) + '"';
 					}
 
+					// Hidden radio label still needs radiogroup so invalid feedback can show
+					var group_has_label = label_render && (mask_field_label.indexOf('#attributes') !== -1);
+
 					if(
 						!mask_group_use &&
-						label_render &&
 						(mask_group_wrapper_role !== false) &&
-						(mask_field_label.indexOf('#attributes') !== -1)
+						(group_has_label || (mask_group_wrapper_role === 'radiogroup'))
 					) {
 
 						if(mask_group_wrapper.indexOf(' role=') === -1) { mask_values_group_wrapper.attributes = this.attribute_modify(mask_values_group_wrapper.attributes, 'role', mask_group_wrapper_role); }
-						mask_values_group_wrapper.attributes = this.attribute_modify(mask_values_group_wrapper.attributes, 'aria-labelledby', this.form_id_prefix + 'label-' + field.id + repeatable_suffix);
+
+						if(group_has_label) {
+
+							mask_values_group_wrapper.attributes = this.attribute_modify(mask_values_group_wrapper.attributes, 'aria-labelledby', this.form_id_prefix + 'label-' + field.id + repeatable_suffix);
+
+						} else {
+
+							var group_aria_label = this.strip_html(this.get_object_meta_value(field, 'aria_label', '', false, true));
+							if(group_aria_label === '') { group_aria_label = this.strip_html(field.label); }
+							if(group_aria_label !== '') { mask_values_group_wrapper.attributes = this.attribute_modify(mask_values_group_wrapper.attributes, 'aria-label', group_aria_label); }
+						}
 					}
 					if(mask_group_use && (mask_group_wrapper_role !== false)) {
 

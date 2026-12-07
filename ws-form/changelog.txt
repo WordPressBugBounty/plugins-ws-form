@@ -2,6 +2,15 @@
 
 Some changes only applicable to WS Form PRO.
 
+= 1.12.25 - 12/07/2026 =
+* Bug Fix: Adding a field in the layout editor saved the other fields on the form
+* Bug Fix: Validation message on a radio field when the label is hidden
+
+= 1.12.24 - 12/04/2026 =
+* Added: Faroese translation
+* Bug Fix: Submission count in the form selector on the submissions screen
+* Bug Fix: Plugin settings are kept if the object cache reports them as missing
+
 = 1.12.23 - 12/01/2026 =
 * Added: Improved security of calculation expressions
 * Bug Fix: Variables in select, checkbox, and radio options, including HTML fields and image checkboxes
