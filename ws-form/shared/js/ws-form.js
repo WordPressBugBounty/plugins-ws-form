@@ -289,6 +289,15 @@
 		this.form_instance_id = parseInt(this.form_canvas_obj.attr('data-instance-id'), 10);
 		if(this.form_instance_id === 0) { return; }
 
+		// Canvas id must be a safe selector. The block editor can set it from post content.
+		if(!/^[A-Za-z][A-Za-z0-9_-]*$/.test(typeof this.form_obj_id === 'string' ? this.form_obj_id : '')) {
+
+			var form_obj_id_safe = 'ws-form-' + ((this.form_instance_id > 0) ? this.form_instance_id : this.form_id);
+
+			this.form_canvas_obj.attr('id', form_obj_id_safe);
+			this.form_obj_id = form_obj_id_safe;
+		}
+
 		// Form ID prefix
 		this.form_id_prefix = this.is_admin ? 'wsf-' : 'wsf-' + this.form_instance_id + '-';
 		this.form_id_prefix_function = this.is_admin ? 'wsf_' : 'wsf_' + this.form_instance_id + '_';
@@ -1096,7 +1105,7 @@
 
 			var label_mask_section = !this.is_admin ? this.get_object_meta_value(this.form, 'label_mask_section', '') : '';
 			var mask = (label_mask_section != '') ? label_mask_section : ((typeof framework_sections.mask_label !== 'undefined') ? framework_sections.mask_label : '');
-			var mask_values = {'label': section_label};
+			var mask_values = {'label': section_label, 'data_id': section.id};
 			var label_html_parsed = this.mask_parse(mask, mask_values);
 
 		} else {
@@ -4055,6 +4064,12 @@
 
 	// Calculate string
 	$.WS_Form.prototype.calc_string = function(calc_input, parse_string_original, decimals, field, field_part) {
+
+		// Blank or missing argument is 0
+		if(
+			(calc_input == null) ||
+			((typeof calc_input === 'string') && (calc_input.trim() === ''))
+		) { return 0; }
 
 		try {
 

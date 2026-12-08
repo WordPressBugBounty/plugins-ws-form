@@ -4358,6 +4358,29 @@
 			default :
 
 				meta_value = obj.val();
+
+				// Textarea value can lose emoji after Twemoji rewrites it
+				var editor_obj = obj.first();
+
+				if(editor_obj.is('textarea')) {
+
+					var editor_id = editor_obj.attr('id');
+
+					if(
+						editor_id &&
+						(typeof wp !== 'undefined') &&
+						(typeof wp.editor !== 'undefined') &&
+						(typeof wp.editor.getContent === 'function') &&
+						(typeof window.tinymce !== 'undefined') &&
+						(typeof window.tinymce.get === 'function') &&
+						window.tinymce.get(editor_id)
+					) {
+
+						var editor_content = wp.editor.getContent(editor_id);
+
+						if(editor_content != null) { meta_value = editor_content; }
+					}
+				}
 		}
 
 		// Check for null values (e.g. from unpopulated selects)

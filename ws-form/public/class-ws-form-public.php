@@ -1866,11 +1866,19 @@ CSS;
 			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- All hooks prefixed with wsf_
 			$form_method = apply_filters('wsf_shortcode_form_method', $form_method);
 
-			// Form attribute - id
-			$form_attr_id = ($element_id === false) ? 'ws-form-' . $form_instance : $element_id;
+			// Allow-list canvas id
+			$element_id_valid = false;
+
+			if(is_string($element_id)) {
+
+				$element_id = trim($element_id);
+				$element_id_valid = (preg_match('/^[A-Za-z][A-Za-z0-9_-]*$/', $element_id) === 1);
+			}
+
+			$form_attr_id = $element_id_valid ? $element_id : 'ws-form-' . $form_instance;
 
 			// Form attribute - data-wsf-custom-id
-			if($element_id !== false) {
+			if($element_id_valid) {
 				$attributes['data-wsf-custom-id'] = '';
 			}
 

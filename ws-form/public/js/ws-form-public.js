@@ -2693,6 +2693,26 @@
 
 		var ws_this = this;
 
+		// Copy visual editor content into the textarea. Twemoji can strip emoji from the textarea value.
+		if(
+			(typeof wp !== 'undefined') &&
+			(typeof wp.editor !== 'undefined') &&
+			(typeof wp.editor.getContent === 'function') &&
+			(typeof window.tinymce !== 'undefined') &&
+			(typeof window.tinymce.get === 'function')
+		) {
+
+			$('textarea[data-textarea-type="tinymce"]', this.form_obj).each(function() {
+
+				var editor_id = $(this).attr('id');
+
+				if(editor_id && window.tinymce.get(editor_id)) {
+
+					wp.editor.getContent(editor_id);
+				}
+			});
+		}
+
 		// Build form data
 		this.form_add_hidden_input('wsf_form_id', this.form_id);
 		this.form_add_hidden_input('wsf_hash', this.hash);

@@ -2,6 +2,12 @@
 
 Some changes only applicable to WS Form PRO.
 
+= 1.12.26 - 12/07/2026 =
+* Added: Faster conditional logic icons in the layout editor
+* Added: Improved security of the element_id attribute on the [ws_form] shortcode
+* Bug Fix: Emoji in text editor fields are saved
+* Bug Fix: #abs of a blank value returns 0
+
 = 1.12.25 - 12/07/2026 =
 * Bug Fix: Adding a field in the layout editor saved the other fields on the form
 * Bug Fix: Validation message on a radio field when the label is hidden

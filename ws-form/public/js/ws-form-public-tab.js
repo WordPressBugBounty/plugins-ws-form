@@ -339,6 +339,10 @@
 		// Check that tabs exist
 		if(Object.keys(this.form.groups).length <= 1) { return false; }
 
+		// Index is spliced unquoted into activate_js
+		group_index = parseInt(group_index, 10);
+		if(!Number.isFinite(group_index)) { return false; }
+
 		var framework_tabs = this.framework.tabs.public;
 
 		if(typeof framework_tabs.activate_js !== 'undefined') {
