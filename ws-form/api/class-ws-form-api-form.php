@@ -504,12 +504,19 @@
 			$form_id = self::api_get_id($parameters);
 			$check_id = WS_Form_Common::get_query_var_nonce('check_id', '', $parameters);
 			$refresh = WS_Form_Common::get_query_var_nonce('refresh', '', $parameters);
+			$form = false;
+
+			// Layout editor sends the current form so unsaved action changes are included
+			if(WS_Form_Common::can_user('edit_form')) {
+
+				$form = WS_Form_Common::get_query_var_nonce('form', false, $parameters);
+			}
 
 			if(!is_string($check_id)) { $check_id = ''; }
 
 			try {
 
-				$result = WS_Form_Diagnostic::run($form_id, $check_id, !empty($refresh));
+				$result = WS_Form_Diagnostic::run($form_id, $check_id, !empty($refresh), $form);
 
 			} catch (Exception $e) {
 
@@ -541,6 +548,7 @@
 				parent::api_throw_error($e->getMessage());
 			}
 
-			parent::api_json_response($result, 0, false, false);
+			// Admin form. GET form/full/ is the public form and drops the action data grid.
+			parent::api_json_response($result, $form_id, false, true, false, false, false);
 		}
 	}

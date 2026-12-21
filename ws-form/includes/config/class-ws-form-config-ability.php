@@ -25,7 +25,7 @@
 				WS_FORM_ABILITY_API_NAMESPACE . 'forms' => [
 
 					'label' => __('List forms', 'ws-form'),
-					'description' => __('Returns a list of forms in WS Form. Each form includes folder_id. 0 means the form is not in a folder. Pass folder_id to list only the forms assigned to that folder. Omit folder_id to list every form. A parent folder does not include forms in its subfolders.', 'ws-form'),
+					'description' => __('Returns a list of forms in WS Form. Each form includes folder_id and spam protection (honeypot, random text, spam threshold, and captcha field types). 0 means the form is not in a folder. Pass folder_id to list only the forms assigned to that folder. Omit folder_id to list every form. A parent folder does not include forms in its subfolders.', 'ws-form'),
 					'category' => 'ws-form',
 					'permission_callback' => function() use ( $ws_form_ability ) {
 
@@ -103,6 +103,42 @@
 
 											'type' => 'number',
 											'description' => 'The folder ID. 0 means the form is not in a folder.'
+										],
+
+										'spam' => [
+
+											'type' => 'object',
+											'description' => 'Form spam protection. captcha lists captcha field types on the form.',
+											'properties' => [
+
+												'honeypot' => [
+
+													'type' => 'boolean',
+													'description' => 'Whether the honeypot is enabled.'
+												],
+
+												'random_text' => [
+
+													'type' => 'boolean',
+													'description' => 'Whether random text spam detection is enabled.'
+												],
+
+												'spam_threshold' => [
+
+													'type' => 'number',
+													'description' => 'Minimum spam score (0 to 100) that moves a submission to the spam folder.'
+												],
+
+												'captcha' => [
+
+													'type' => 'array',
+													'description' => 'Captcha field types on the form: recaptcha, hcaptcha, turnstile, captchafox.',
+													'items' => [
+
+														'type' => 'string'
+													]
+												]
+											]
 										]
 									]
 								]
@@ -228,8 +264,7 @@
 							'label' => [
 
 								'type' => 'string',
-								'description' => 'The folder name.',
-								'required' => true
+								'description' => 'The folder name.'
 							],
 
 							'parent_id' => [
@@ -243,7 +278,9 @@
 								),
 								'default' => 0
 							]
-						]
+						],
+
+						'required' => array('label')
 					],
 					'output_schema' => [
 
@@ -308,17 +345,17 @@
 							'id' => [
 
 								'type' => 'number',
-								'description' => 'The folder ID.',
-								'required' => true
+								'description' => 'The folder ID.'
 							],
 
 							'label' => [
 
 								'type' => 'string',
-								'description' => 'The new folder name.',
-								'required' => true
+								'description' => 'The new folder name.'
 							]
-						]
+						],
+
+						'required' => array('id', 'label')
 					],
 					'output_schema' => [
 
@@ -377,10 +414,11 @@
 							'id' => [
 
 								'type' => 'number',
-								'description' => 'The folder ID.',
-								'required' => true
+								'description' => 'The folder ID.'
 							]
-						]
+						],
+
+						'required' => array('id')
 					],
 					'output_schema' => [
 
@@ -446,7 +484,6 @@
 
 								'type' => 'array',
 								'description' => 'The form IDs to move.',
-								'required' => true,
 
 								'items' => [
 
@@ -457,10 +494,11 @@
 							'folder_id' => [
 
 								'type' => 'number',
-								'description' => 'The folder ID. 0 removes the forms from their folder.',
-								'required' => true
+								'description' => 'The folder ID. 0 removes the forms from their folder.'
 							]
-						]
+						],
+
+						'required' => array('form_ids', 'folder_id')
 					],
 					'output_schema' => [
 
@@ -524,8 +562,7 @@
 							'id' => [
 
 								'type' => 'number',
-								'description' => 'The folder ID.',
-								'required' => true
+								'description' => 'The folder ID.'
 							],
 
 							'parent_id' => [
@@ -536,8 +573,7 @@
 									/* translators: %d: Maximum folder depth. 0 is a top-level folder. */
 									__('The new parent folder ID. 0 is the top level. Folders cannot be nested deeper than depth %d.', 'ws-form'),
 									WS_FORM_FORM_FOLDERS_DEPTH_MAX
-								),
-								'required' => true
+								)
 							],
 
 							'next_sibling_id' => [
@@ -546,7 +582,9 @@
 								'description' => 'The folder that should come after this one, under the same parent. 0 puts it last.',
 								'default' => 0
 							]
-						]
+						],
+
+						'required' => array('id', 'parent_id')
 					],
 					'output_schema' => [
 
@@ -751,7 +789,7 @@
 				WS_FORM_ABILITY_API_NAMESPACE . 'form-diagnostics' => [
 
 					'label' => __('Form diagnostics', 'ws-form'),
-					'description' => __('Runs the diagnostics for a form and returns the results as JSON. It may send one test email per Send Email action. A cached delivery result is reused for 12 hours.', 'ws-form'),
+					'description' => __('Runs the diagnostics for the published form and returns the results as JSON. It may send one test email per Send Email action. A cached delivery result is reused for 12 hours.', 'ws-form'),
 					'category' => 'ws-form',
 					'permission_callback' => function() use ( $ws_form_ability ) {
 
@@ -812,7 +850,7 @@
 				WS_FORM_ABILITY_API_NAMESPACE . 'form-update-json' => [
 
 					'label' => __('Update a form from a JSON string', 'ws-form'),
-					'description' => __('Use this tool to modify an existing form using JSON from form-get-json. Prefer field-update for single-field label or meta changes. Use this tool to add or edit form email notifications by updating the actions array (Send Email actions). Notifications are not in form settings. To email the person completing the form, set an email action meta.to to #field(id) for their email field. To add a new field, use field-add instead. Keep the same groups/sections/fields structure. When actions or conditionals are included, they replace the form actions or conditionals.', 'ws-form'),
+					'description' => __('Use this tool to modify an existing form using JSON from form-get-json. Prefer field-update for single-field label or meta changes. Use this tool to add or edit form email notifications by updating the actions array (Send Email actions). Notifications are not in form settings. To email the person completing the form, set an email action meta.to to #field(id) for their email field. To add a new field, use field-add instead. Keep the same groups/sections/fields structure. When actions or conditionals are included, they replace the form actions or conditionals. Conditionals with supported set to false must be included unchanged.', 'ws-form'),
 					'category' => 'ws-form',
 					'permission_callback' => function() use ( $ws_form_ability ) {
 
@@ -1008,7 +1046,7 @@
 				WS_FORM_ABILITY_API_NAMESPACE . 'form-lock' => [
 
 					'label' => __('Lock form', 'ws-form'),
-					'description' => __('Lock a form by ID so it cannot be edited. Unlock is a separate action.', 'ws-form'),
+					'description' => __('Lock a form by ID so it cannot be edited. Requires the lock_form capability. edit_form is not enough. Unlock is a separate action.', 'ws-form'),
 					'category' => 'ws-form',
 					'permission_callback' => function() use ( $ws_form_ability ) {
 
@@ -1069,7 +1107,7 @@
 				WS_FORM_ABILITY_API_NAMESPACE . 'form-unlock' => [
 
 					'label' => __('Unlock form', 'ws-form'),
-					'description' => __('Unlock a form by ID so it can be edited again.', 'ws-form'),
+					'description' => __('Unlock a form by ID so it can be edited again. Requires the unlock_form capability. edit_form is not enough.', 'ws-form'),
 					'category' => 'ws-form',
 					'permission_callback' => function() use ( $ws_form_ability ) {
 
@@ -1327,7 +1365,7 @@
 				WS_FORM_ABILITY_API_NAMESPACE . 'form-stats' => [
 
 					'label' => __('Get statistical data about a form by ID', 'ws-form'),
-					'description' => __('Returns statistical data about a form by ID including total views, saves, submissions, daily figures, as well as the total number of submission records and how many of those are unread.', 'ws-form'),
+					'description' => __('Returns statistical data about a form by ID including total views, saves, submissions, and how many submission records are unread. Daily figures are included only when date_from or date_to is set. With no dates, totals are returned and daily is empty.', 'ws-form'),
 					'category' => 'ws-form',
 					'permission_callback' => function() use ( $ws_form_ability ) {
 
@@ -2672,13 +2710,13 @@
 				WS_FORM_ABILITY_API_NAMESPACE . 'field-delete' => [
 
 					'label' => __('Delete field', 'ws-form'),
-					'description' => __('Use this tool to delete a field from a form.', 'ws-form'),
+					'description' => __('Use this tool to delete a field from a form. Requires Allow Deletes.', 'ws-form'),
 					'category' => 'ws-form',
 					'permission_callback' => function() use ( $ws_form_ability ) {
 
 						return (
 
-							WS_Form_Common::option_get( 'abilities_api_edit_form', false ) &&
+							WS_Form_Common::option_get( 'abilities_api_delete_form', false ) &&
 							$ws_form_ability->permission_callback( 'edit_form' )
 						);
 					},

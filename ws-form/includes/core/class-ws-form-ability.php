@@ -99,6 +99,30 @@
 					$forms[$key]['folder_id'] = isset($form['folder_id']) ? (int) $form['folder_id'] : 0;
 				}
 
+				$form_ids = array();
+
+				foreach($forms as $form) {
+
+					if(isset($form['id'])) {
+
+						$form_ids[] = (int) $form['id'];
+					}
+				}
+
+				$spam_summaries = (new WS_Form_Form_AI())->spam_summaries_for_form_ids($form_ids);
+
+				foreach($forms as $key => $form) {
+
+					$form_id = isset($form['id']) ? (int) $form['id'] : 0;
+					$forms[$key]['spam'] = isset($spam_summaries[$form_id]) ? $spam_summaries[$form_id] : array(
+
+						'honeypot' => false,
+						'random_text' => false,
+						'spam_threshold' => 50,
+						'captcha' => array()
+					);
+				}
+
 				// Return data
 				return [
 
@@ -392,7 +416,24 @@
 					throw new Exception(esc_html__('Invalid form ID.', 'ws-form'));
 				}
 
-				return WS_Form_Diagnostic::run($form_id, 'all', false);
+				$ws_form_form = new WS_Form_Form();
+				$ws_form_form->id = $form_id;
+				$published = $ws_form_form->db_read_published(false);
+
+				if($published === false) {
+
+					return array(
+
+						'error' => array(
+
+							'code' => 'ws_form_error',
+							'message' => __('Form has not been published', 'ws-form'),
+							'data' => $this->input,
+						),
+					);
+				}
+
+				return WS_Form_Diagnostic::run($form_id, 'all', false, $published);
 
 			} catch(Exception $e) {
 
@@ -757,8 +798,8 @@
 					$return_data['count_stat_submit'] = (int) $form_stats['count_submit_total'];
 				}
 
-				// Daily statistics (empty array if no stats / range available)
-				$return_data['daily'] = $ws_form_form_stat->db_get_daily($time_from_utc, $time_to_utc);
+				// Daily rows only for an explicit range. No dates returns totals only.
+				$return_data['daily'] = ($time_from_utc || $time_to_utc) ? $ws_form_form_stat->db_get_daily($time_from_utc, $time_to_utc) : array();
 
 				// Return data
 				return $return_data;

@@ -416,6 +416,7 @@
 			$plugin_api_sidebar = new WS_Form_API_Sidebar();
 
 			register_rest_route(WS_FORM_RESTFUL_NAMESPACE, '/sidebar/width/', array('methods' => 'POST', 'callback' => array($plugin_api_sidebar, 'api_sidebar_width'), 'permission_callback' => function () { return WS_Form_Common::can_user('edit_form'); }));
+			register_rest_route(WS_FORM_RESTFUL_NAMESPACE, '/sidebar/upgrade/dismiss/', array('methods' => 'POST', 'callback' => array($plugin_api_sidebar, 'api_sidebar_upgrade_dismiss'), 'permission_callback' => function () { return WS_Form_Common::can_user('edit_form'); }));
 
 		}
 
@@ -429,8 +430,20 @@
 			$exposed_resources = array();
 			$exposed_prompts = array();
 
+			$user_id = get_current_user_id();
+
 			// Process each ability
 			foreach($abilities as $ability_name => $ability) {
+
+				// Hide tools the current user cannot call. No user yet: keep the full list.
+				if(
+					($user_id > 0) &&
+					isset($ability['permission_callback']) &&
+					is_callable($ability['permission_callback']) &&
+					!$ability['permission_callback']()
+				) {
+					continue;
+				}
 
 				// Get type
 				$type =	(

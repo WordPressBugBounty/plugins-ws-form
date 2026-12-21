@@ -27,11 +27,21 @@
 
 			return array(
 
+				'turnstile' => 'Turnstile',
 				'recaptcha' => 'reCAPTCHA',
 				'hcaptcha' => 'hCaptcha',
-				'turnstile' => 'Turnstile',
 				'captchafox' => 'CaptchaFox',
 			);
+		}
+
+		public static function keys_set($type) {
+
+			if(!isset(self::types()[$type])) { return false; }
+
+			$site_key = WS_Form_Common::option_get($type . '_site_key', '');
+			$secret_key = WS_Form_Common::option_get($type . '_secret_key', '');
+
+			return self::key_set($site_key) && self::key_set($secret_key);
 		}
 
 		public static function run($form, $check, $refresh, $context) {
@@ -42,6 +52,7 @@
 			$captcha_fields = array();
 			$missing_site = false;
 			$missing_secret = false;
+			$settings_section = '';
 
 			if(is_array($fields)) {
 
@@ -67,18 +78,22 @@
 					$field_site = WS_Form_Common::get_object_meta_value($field, $site_key, '');
 					$global_site = WS_Form_Common::option_get($site_key, '');
 
-					if(($field_site === '') && (($global_site === '') || ($global_site === false))) {
+					if(!self::key_set($field_site) && !self::key_set($global_site)) {
 
 						$missing_site = true;
+
+						if($settings_section === '') { $settings_section = $field->type; }
 					}
 
 					$secret_key = $field->type . '_secret_key';
 					$field_secret = WS_Form_Common::get_object_meta_value($field, $secret_key, '');
 					$global_secret = WS_Form_Common::option_get($secret_key, '');
 
-					if(($field_secret === '') && (($global_secret === '') || ($global_secret === false))) {
+					if(!self::key_set($field_secret) && !self::key_set($global_secret)) {
 
 						$missing_secret = true;
+
+						if($settings_section === '') { $settings_section = $field->type; }
 					}
 				}
 			}
@@ -89,9 +104,7 @@
 
 				foreach($types as $type => $label) {
 
-					$site_key = WS_Form_Common::option_get($type . '_site_key', '');
-
-					if(($site_key === '') || ($site_key === false)) { continue; }
+					if(!self::keys_set($type)) { continue; }
 
 					$fixes[] = array(
 
@@ -104,11 +117,16 @@
 
 				if(count($fixes) === 0) {
 
-					$fixes[] = array(
+					return array(
 
-						'type' => 'url',
-						'url' => WS_Form_Common::get_admin_url('ws-form-settings', false, 'tab=spam_protection&section=recaptcha'),
-						'label' => __('Settings', 'ws-form'),
+						'status' => 'recommended',
+						'message' => __('To set up a captcha, first enter your keys in the global settings.', 'ws-form'),
+						'fix' => array(
+
+							'type' => 'url',
+							'url' => self::settings_url('turnstile'),
+							'label' => __('Settings', 'ws-form'),
+						),
 					);
 				}
 
@@ -149,7 +167,7 @@
 					'fix' => array(
 
 						'type' => 'url',
-						'url' => WS_Form_Common::get_admin_url('ws-form-settings', false, 'tab=spam_protection&section=recaptcha'),
+						'url' => self::settings_url($settings_section),
 						'label' => __('Settings', 'ws-form'),
 					),
 				);
@@ -161,6 +179,20 @@
 				'message' => __('A captcha field is configured.', 'ws-form'),
 				'details' => $details,
 			);
+		}
+
+		public static function settings_url($section = 'turnstile') {
+
+			if(!isset(self::types()[$section])) { $section = 'turnstile'; }
+
+			return WS_Form_Common::get_admin_url('ws-form-settings', false, 'tab=spam_protection&section=' . $section);
+		}
+
+		private static function key_set($value) {
+
+			if(!is_string($value) && !is_numeric($value)) { return false; }
+
+			return (trim((string) $value) !== '');
 		}
 	}
 

@@ -22,7 +22,7 @@
 				$format_set = false;
 
 				// Set value if found
-				if(property_exists($object, $field)) { $value = $object->{$field}; }
+				if(is_object($object) && property_exists($object, $field)) { $value = $object->{$field}; }
 
 				// Check for arrays
 				if(is_array($value)) { $value = serialize($value); }

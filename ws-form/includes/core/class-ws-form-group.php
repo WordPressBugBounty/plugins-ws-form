@@ -617,7 +617,7 @@
 				$ws_form_meta = new WS_Form_Meta();
 				$ws_form_meta->object = 'group';
 				$ws_form_meta->parent_id = $this->id;
-				$ws_form_meta->db_update_from_object($group_object->meta, false, false, $replace_meta);
+				$ws_form_meta->db_update_from_object($group_object->meta, false, false, $replace_meta, ($new && !$replace_meta));
 			}
 
 			if($full) {

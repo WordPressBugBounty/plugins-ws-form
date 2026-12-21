@@ -7,8 +7,6 @@
 
 	class WS_Form_Diagnostic_Email {
 
-		const DELIVERY_URL = 'https://wsform.com/plugin-support/email_deliverability.php';
-		const DELIVERY_RECIPIENT = 'check@wsformdiagnostics.com';
 
 		public static function register($checks, $form, $check_id, $refresh, $context) {
 

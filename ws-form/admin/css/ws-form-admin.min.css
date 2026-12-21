@@ -4936,6 +4936,248 @@ body.admin_page_ws-form-edit.mobile .wsf-offset {
           margin-inline-start: auto;
 }
 
+#wsf-sidebars .wsf-upgrade-banner,
+#wsf-sidebars .wsf-upgrade-panel {
+  box-sizing: border-box;
+  font-style: normal;
+}
+#wsf-sidebars .wsf-upgrade-banner .wsf-upgrade-icon,
+#wsf-sidebars .wsf-upgrade-panel .wsf-upgrade-icon {
+  align-items: center;
+  background: #fff;
+  border: 1px solid #c9dcf0;
+  border-radius: 10px;
+  box-sizing: border-box;
+  color: #002E5D;
+  display: flex;
+  flex-shrink: 0;
+  height: 44px;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  width: 44px;
+}
+#wsf-sidebars .wsf-upgrade-banner .wsf-upgrade-icon svg,
+#wsf-sidebars .wsf-upgrade-panel .wsf-upgrade-icon svg {
+  display: block;
+  fill: currentColor;
+  height: 22px;
+  width: 22px;
+}
+#wsf-sidebars .wsf-upgrade-banner .wsf-upgrade-title,
+#wsf-sidebars .wsf-upgrade-panel .wsf-upgrade-title {
+  color: #002E5D;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0;
+  padding: 0;
+}
+#wsf-sidebars .wsf-upgrade-banner .wsf-upgrade-copy,
+#wsf-sidebars .wsf-upgrade-panel .wsf-upgrade-copy {
+  color: #50575e;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 4px 0 0;
+  padding: 0;
+}
+#wsf-sidebars .wsf-upgrade-banner .wsf-upgrade-buttons,
+#wsf-sidebars .wsf-upgrade-panel .wsf-upgrade-buttons {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin: 12px 0 0;
+}
+#wsf-sidebars .wsf-upgrade-banner a.wsf-upgrade-button.button,
+#wsf-sidebars .wsf-upgrade-panel a.wsf-upgrade-button.button {
+  align-items: center;
+  border-color: var(--wsf-color-dark-blue);
+  box-sizing: border-box;
+  color: var(--wsf-color-dark-blue);
+  display: inline-flex;
+  flex: 0 0 auto;
+  float: none;
+  font-size: 13px;
+  font-weight: 400;
+  gap: 4px;
+  height: 32px;
+  line-height: 2.15384615;
+  margin: 0;
+  min-height: 32px;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+#wsf-sidebars .wsf-upgrade-banner a.wsf-upgrade-button.button svg,
+#wsf-sidebars .wsf-upgrade-panel a.wsf-upgrade-button.button svg {
+  display: block;
+  flex-shrink: 0;
+  height: 16px;
+  width: 16px;
+}
+#wsf-sidebars .wsf-upgrade-banner a.wsf-upgrade-button.button svg path,
+#wsf-sidebars .wsf-upgrade-panel a.wsf-upgrade-button.button svg path {
+  fill: currentColor;
+}
+#wsf-sidebars .wsf-upgrade-banner a.wsf-upgrade-button.button,
+#wsf-sidebars .wsf-upgrade-panel a.wsf-upgrade-button.button {
+  background: #fff;
+  text-decoration: none;
+}
+#wsf-sidebars .wsf-upgrade-banner a.wsf-upgrade-button.button:hover, #wsf-sidebars .wsf-upgrade-banner a.wsf-upgrade-button.button:focus,
+#wsf-sidebars .wsf-upgrade-panel a.wsf-upgrade-button.button:hover,
+#wsf-sidebars .wsf-upgrade-panel a.wsf-upgrade-button.button:focus {
+  background: #f0f0f1;
+  border-color: var(--wsf-color-accent-blue);
+  color: var(--wsf-color-accent-blue);
+}
+#wsf-sidebars .wsf-upgrade-banner a.wsf-upgrade-button.button:focus,
+#wsf-sidebars .wsf-upgrade-panel a.wsf-upgrade-button.button:focus {
+  box-shadow: none;
+}
+#wsf-sidebars .wsf-upgrade-banner a.wsf-upgrade-button.button:focus-visible,
+#wsf-sidebars .wsf-upgrade-panel a.wsf-upgrade-button.button:focus-visible {
+  box-shadow: 0 0 0 1px #fff, 0 0 0 3px var(--wsf-color-accent-blue);
+}
+#wsf-sidebars .wsf-upgrade-banner a.wsf-upgrade-button.button.button-primary,
+#wsf-sidebars .wsf-upgrade-panel a.wsf-upgrade-button.button.button-primary {
+  background: var(--wsf-color-dark-blue);
+  border-color: var(--wsf-color-dark-blue);
+  color: #fff;
+}
+#wsf-sidebars .wsf-upgrade-banner a.wsf-upgrade-button.button.button-primary:hover, #wsf-sidebars .wsf-upgrade-banner a.wsf-upgrade-button.button.button-primary:focus,
+#wsf-sidebars .wsf-upgrade-panel a.wsf-upgrade-button.button.button-primary:hover,
+#wsf-sidebars .wsf-upgrade-panel a.wsf-upgrade-button.button.button-primary:focus {
+  background: var(--wsf-color-accent-blue);
+  border-color: var(--wsf-color-accent-blue);
+  color: #fff;
+}
+#wsf-sidebars .wsf-upgrade-banner a.wsf-upgrade-button.button.button-primary:focus,
+#wsf-sidebars .wsf-upgrade-panel a.wsf-upgrade-button.button.button-primary:focus {
+  box-shadow: none;
+}
+#wsf-sidebars .wsf-upgrade-banner a.wsf-upgrade-button.button.button-primary:focus-visible,
+#wsf-sidebars .wsf-upgrade-panel a.wsf-upgrade-button.button.button-primary:focus-visible {
+  box-shadow: 0 0 0 1px #fff, 0 0 0 3px var(--wsf-color-accent-blue);
+}
+#wsf-sidebars .wsf-upgrade-banner a.wsf-upgrade-button.button.button-primary:disabled, #wsf-sidebars .wsf-upgrade-banner a.wsf-upgrade-button.button.button-primary.disabled, #wsf-sidebars .wsf-upgrade-banner a.wsf-upgrade-button.button.button-primary[disabled],
+#wsf-sidebars .wsf-upgrade-panel a.wsf-upgrade-button.button.button-primary:disabled,
+#wsf-sidebars .wsf-upgrade-panel a.wsf-upgrade-button.button.button-primary.disabled,
+#wsf-sidebars .wsf-upgrade-panel a.wsf-upgrade-button.button.button-primary[disabled] {
+  background: var(--wsf-color-dark-blue) !important;
+  border-color: var(--wsf-color-dark-blue) !important;
+  color: #fff !important;
+  opacity: 0.5;
+}
+#wsf-sidebars .wsf-upgrade-banner {
+  align-items: flex-start;
+  background: #f2f7fc;
+  border: 1px solid #c9dcf0;
+  border-radius: 8px;
+  display: flex;
+  flex-shrink: 0;
+  gap: 12px;
+  margin: 12px;
+  padding: 16px 40px 16px 16px;
+  position: relative;
+}
+#wsf-sidebars .wsf-upgrade-banner .wsf-upgrade-content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+#wsf-sidebars .wsf-upgrade-banner .wsf-upgrade-dismiss {
+  align-items: center;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  box-shadow: none;
+  color: #646970;
+  cursor: pointer;
+  display: flex;
+  height: 28px;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  width: 28px;
+}
+#wsf-sidebars .wsf-upgrade-banner .wsf-upgrade-dismiss svg {
+  display: block;
+  height: 16px;
+  width: 16px;
+}
+#wsf-sidebars .wsf-upgrade-banner .wsf-upgrade-dismiss:hover {
+  color: #002E5D;
+}
+#wsf-sidebars .wsf-upgrade-banner .wsf-upgrade-dismiss:focus-visible {
+  box-shadow: 0 0 0 2px var(--wsf-color-accent-blue);
+  outline: none;
+}
+#wsf-sidebars .wsf-upgrade-panel {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  margin: auto;
+  max-width: 400px;
+  padding: 24px 12px;
+  text-align: center;
+  width: 100%;
+}
+#wsf-sidebars .wsf-upgrade-panel .wsf-upgrade-icon {
+  margin-bottom: 20px;
+}
+#wsf-sidebars .wsf-upgrade-panel .wsf-upgrade-title {
+  font-size: 18px;
+}
+#wsf-sidebars .wsf-upgrade-panel .wsf-upgrade-copy {
+  margin-top: 8px;
+}
+#wsf-sidebars .wsf-upgrade-panel .wsf-upgrade-features {
+  background: #f2f7fc;
+  border: 1px solid #c9dcf0;
+  border-radius: 8px;
+  box-sizing: border-box;
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 12px 16px;
+  text-align: start;
+  width: 100%;
+}
+#wsf-sidebars .wsf-upgrade-panel .wsf-upgrade-features li {
+  align-items: center;
+  color: #1d2327;
+  display: flex;
+  font-size: 13px;
+  gap: 12px;
+  line-height: 1.4;
+  margin: 0;
+  padding: 4px 0;
+}
+#wsf-sidebars .wsf-upgrade-panel .wsf-upgrade-feature-icon {
+  align-items: center;
+  background: #fff;
+  border: 1px solid #c9dcf0;
+  border-radius: 6px;
+  box-sizing: border-box;
+  color: #002E5D;
+  display: flex;
+  flex-shrink: 0;
+  height: 28px;
+  justify-content: center;
+  width: 28px;
+}
+#wsf-sidebars .wsf-upgrade-panel .wsf-upgrade-feature-icon svg {
+  display: block;
+  height: 15px;
+  width: 15px;
+}
+#wsf-sidebars .wsf-upgrade-panel .wsf-upgrade-buttons {
+  justify-content: center;
+  margin-top: 20px;
+}
+
 #wsf-field-draggable .wsf-field-inner {
   cursor: move;
 }
@@ -12006,6 +12248,7 @@ body.ws-form_page_ws-form-submit .wsf-form-folder-empty.wsf-submissions-empty p.
 }
 
 #wsf-diagnostics-modal {
+  max-height: calc(100vh - 80px);
   width: 640px;
 }
 #wsf-diagnostics-modal .wsf-modal-content {
@@ -12023,6 +12266,7 @@ body.ws-form_page_ws-form-submit .wsf-form-folder-empty.wsf-submissions-empty p.
 #wsf-diagnostics-modal .wsf-diagnostics-track {
   background: #e6e7e8;
   border-radius: 3px;
+  flex: 0 0 auto;
   height: 6px;
   overflow: hidden;
 }
@@ -12036,6 +12280,7 @@ body.ws-form_page_ws-form-submit .wsf-form-folder-empty.wsf-submissions-empty p.
   align-items: center;
   color: #67686b;
   display: flex;
+  flex: 0 0 auto;
   flex-wrap: wrap;
   font-size: 15px;
   gap: 4px 12px;
@@ -12054,15 +12299,90 @@ body.ws-form_page_ws-form-submit .wsf-form-folder-empty.wsf-submissions-empty p.
   font-family: Consolas, Monaco, monospace;
   font-size: 13px;
 }
+#wsf-diagnostics-modal #wsf-diagnostics-prepare {
+  color: #67686b;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+#wsf-diagnostics-modal #wsf-diagnostics-prepare p {
+  margin: 0;
+}
 #wsf-diagnostics-modal #wsf-diagnostics-results {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
   gap: 16px;
   margin-right: -12px;
-  max-height: 460px;
+  max-height: calc(100vh - 80px);
   min-height: 0;
+  overflow-anchor: none;
   overflow-y: auto;
   padding-right: 12px;
+  transition: max-height 0.4s ease;
+}
+#wsf-diagnostics-modal.wsf-diagnostics-preparing .wsf-diagnostics-meta {
+  justify-content: center;
+}
+#wsf-diagnostics-modal.wsf-diagnostics-preparing #wsf-diagnostics-status {
+  color: #1d2327;
+  flex: 1 1 100%;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow: visible;
+  text-align: center;
+  text-overflow: clip;
+  white-space: normal;
+}
+#wsf-diagnostics-modal.wsf-diagnostics-preparing #wsf-diagnostics-count {
+  display: none;
+}
+#wsf-diagnostics-modal.wsf-diagnostics-preparing #wsf-diagnostics-results {
+  margin-right: 0;
+  max-height: 0;
+  overflow: hidden;
+  padding-right: 0;
+}
+#wsf-diagnostics-modal #wsf-diagnostics-promo.wsf-diagnostics-promo {
+  align-items: center;
+  border-top: 1px solid #e6e7e8;
+  box-sizing: border-box;
+  display: flex;
+  flex: 0 0 auto;
+  gap: 16px;
+  margin: 0 -24px -20px;
+  padding: 14px 24px;
+}
+#wsf-diagnostics-modal #wsf-diagnostics-promo.wsf-diagnostics-promo img {
+  display: block;
+  flex: 0 0 auto;
+  height: auto;
+  margin: 0 0 0 -4px;
+  max-width: none;
+  width: 68px;
+}
+#wsf-diagnostics-modal #wsf-diagnostics-promo.wsf-diagnostics-promo p {
+  color: #1d2327;
+  flex: 1 1 auto;
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 0;
+  padding: 0;
+}
+#wsf-diagnostics-modal #wsf-diagnostics-promo.wsf-diagnostics-promo a {
+  color: #002e5d;
+  flex: 0 0 auto;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+#wsf-diagnostics-modal #wsf-diagnostics-promo.wsf-diagnostics-promo a:hover, #wsf-diagnostics-modal #wsf-diagnostics-promo.wsf-diagnostics-promo a:focus {
+  color: #1d2327;
+}
+#wsf-diagnostics-modal.wsf-diagnostics-preparing #wsf-diagnostics-promo.wsf-diagnostics-promo {
+  display: none;
 }
 #wsf-diagnostics-modal .wsf-diagnostics-group-label {
   background: #fff;
@@ -12263,12 +12583,32 @@ body.ws-form_page_ws-form-submit .wsf-form-folder-empty.wsf-submissions-empty p.
 #wsf-diagnostics-modal .wsf-diagnostics-row[data-status=fail] .wsf-diagnostics-state {
   color: #b3392f;
 }
+#wsf-diagnostics-modal .wsf-diagnostics-row[data-status=upgrade] .wsf-diagnostics-mark {
+  background: #002e5d;
+  border-color: #002e5d;
+  color: #fff;
+}
+#wsf-diagnostics-modal .wsf-diagnostics-row[data-status=upgrade] .wsf-diagnostics-state {
+  align-items: center;
+  background: #002e5d;
+  border-radius: 999px;
+  color: #fff;
+  display: inline-flex;
+  font-size: 11px;
+  font-weight: 700;
+  gap: 4px;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  padding: 4px 10px;
+  text-transform: uppercase;
+}
 #wsf-diagnostics-modal .wsf-sidebar-upgrade {
   margin: 0;
   width: 100%;
 }
 @media (prefers-reduced-motion: reduce) {
   #wsf-diagnostics-modal #wsf-diagnostics-progress-bar,
+  #wsf-diagnostics-modal #wsf-diagnostics-results,
   #wsf-diagnostics-modal .wsf-diagnostics-chevron {
     transition: none;
   }

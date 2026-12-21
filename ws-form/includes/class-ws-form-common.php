@@ -896,7 +896,7 @@
 			foreach($groups as $group_index => $group) {
 
 				// Get rows
-				if(!property_exists($group, 'rows')) { continue; }
+				if(!is_object($group) || !property_exists($group, 'rows')) { continue; }
 				if(!is_array($group->rows)) { continue; }
 
 				$rows = $group->rows;
@@ -904,7 +904,7 @@
 				foreach($rows as $row_index => $row) {
 
 					// Get data
-					if(!property_exists($row, 'data')) { continue; }
+					if(!is_object($row) || !property_exists($row, 'data')) { continue; }
 					if(!is_array($row->data)) { continue; }
 
 					$data = $row->data;
@@ -3047,6 +3047,14 @@
 											$wpautop = self::wpautop_parse_variable($field, $field_type_config);
 											$html_encode = !($wpautop && ($content_type == 'text/html'));
 
+											// Default textarea: escape, then wpautop
+											if(
+												($field_type === 'textarea') &&
+												(self::get_object_meta_value($field, 'input_type_textarea', '') === '')
+											) {
+												$html_encode = true;
+											}
+
 											// Defaults
 											$index = false;
 											$delimiter_row = null;	// New line used by default
@@ -4518,6 +4526,14 @@
 						$wpautop = self::wpautop_parse_variable($field, $field_type_config);
 						$html_encode = !$wpautop;
 
+						// Default textarea: escape, then wpautop
+						if(
+							($field_type === 'textarea') &&
+							(self::get_object_meta_value($field, 'input_type_textarea', '') === '')
+						) {
+							$html_encode = true;
+						}
+
 						if(isset($submit->meta[$field_name])) {
 
 							// Get submit meta
@@ -5190,7 +5206,7 @@
 			$system_report_html  = '<div class="wsf-system-report">';
 
 			// Actions
-			$label_copy = __('Copy Report', 'ws-form');
+			$label_copy = __('Copy', 'ws-form');
 			$label_copied = __('Copied!', 'ws-form');
 			$system_report_html .= '<div class="wsf-system-report-actions">';
 			$system_report_html .= sprintf(
@@ -5201,7 +5217,7 @@
 			);
 			$system_report_html .= sprintf(
 				'<button type="button" class="button button-primary wsf-system-report-download" data-action="wsf-system-report-download">%s</button>',
-				esc_html(__('Download Report', 'ws-form'))
+				esc_html(__('Download', 'ws-form'))
 			);
 			$system_report_html .= '</div>';
 

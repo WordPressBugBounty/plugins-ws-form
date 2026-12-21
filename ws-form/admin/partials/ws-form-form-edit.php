@@ -294,9 +294,19 @@
 ?>
 <div id="wsf-diagnostics-progress" class="wsf-diagnostics-track" role="progressbar" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-labelledby="wsf-diagnostics-status"><div id="wsf-diagnostics-progress-bar"></div></div>
 <div class="wsf-diagnostics-meta"><span id="wsf-diagnostics-status"></span><span id="wsf-diagnostics-count" aria-hidden="true"></span></div>
+<div id="wsf-diagnostics-prepare" hidden><p id="wsf-diagnostics-prepare-note"></p></div>
 <div id="wsf-diagnostics-live" class="screen-reader-text" role="status" aria-live="polite" aria-atomic="true"></div>
 <div id="wsf-diagnostics-results"><?php WS_Form_Diagnostic::echo_framework($ws_form_form_id); ?></div>
 <?php
+			if(defined('WS_FORM_DIAGNOSTICS_ATARIM') && WS_FORM_DIAGNOSTICS_ATARIM) {
+?>
+<div id="wsf-diagnostics-promo" class="wsf-diagnostics-promo">
+<img src="<?php echo esc_url(WS_FORM_PLUGIN_DIR_URL . 'includes/third-party/atarim/images/logo.svg'); ?>" width="68" height="26" alt="Atarim" />
+<p><?php esc_html_e('Automate daily diagnostics with Atarim via MCP.', 'ws-form'); ?></p>
+<a href="https://wsform.com/atarim/" target="_blank" rel="noopener"><?php esc_html_e('Learn how', 'ws-form'); ?><span aria-hidden="true"> &rarr;</span></a>
+</div>
+<?php
+			}
 		},
 		'buttons'		=> array(
 
@@ -308,18 +318,18 @@
 				),
 				array(
 
-					'label'			=> __('Copy Report', 'ws-form'),
+					'label'			=> __('Copy', 'ws-form'),
 					'action'		=> 'wsf-diagnostics-copy',
 					'disabled'		=> true,
 					'attributes'	=> array(
 
-						'data-label-copy'	=> __('Copy Report', 'ws-form'),
+						'data-label-copy'	=> __('Copy', 'ws-form'),
 						'data-label-copied'	=> __('Copied!', 'ws-form')
 					)
 				),
 				array(
 
-					'label'		=> __('Download Report', 'ws-form'),
+					'label'		=> __('Download', 'ws-form'),
 					'action'	=> 'wsf-diagnostics-download',
 					'disabled'	=> true
 				)

@@ -60,4 +60,29 @@
 				'sidebar_width' => $sidebar_width
 			);
 		}
+		// API - POST - Sidebar upgrade banner dismiss
+		public function api_sidebar_upgrade_dismiss($parameters) {
+
+			$upgrade_id = sanitize_key(WS_Form_Common::get_query_var_nonce('upgrade_id', '', $parameters));
+
+			if(!in_array($upgrade_id, array('field_selector', 'action'), true)) {
+
+				return array('error' => true);
+			}
+
+			$upgrade_dismissed = WS_Form_Common::option_get('upgrade_dismissed', array());
+			if(!is_array($upgrade_dismissed)) { $upgrade_dismissed = array(); }
+
+			if(!in_array($upgrade_id, $upgrade_dismissed, true)) {
+
+				$upgrade_dismissed[] = $upgrade_id;
+				WS_Form_Common::option_set('upgrade_dismissed', $upgrade_dismissed);
+			}
+
+			return array(
+
+				'error' => false,
+				'upgrade_dismissed' => $upgrade_dismissed
+			);
+		}
 	}

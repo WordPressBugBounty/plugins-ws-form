@@ -7,6 +7,8 @@
 
 	class WS_Form_Diagnostic {
 
+		const CACHE_VERSION = 2;
+
 		public static function load() {
 
 			require_once WS_FORM_PLUGIN_DIR_PATH . 'includes/diagnostics/class-ws-form-diagnostic-honeypot.php';
@@ -15,6 +17,9 @@
 			require_once WS_FORM_PLUGIN_DIR_PATH . 'includes/diagnostics/class-ws-form-diagnostic-email.php';
 			require_once WS_FORM_PLUGIN_DIR_PATH . 'includes/diagnostics/class-ws-form-diagnostic-submit.php';
 			require_once WS_FORM_PLUGIN_DIR_PATH . 'includes/diagnostics/class-ws-form-diagnostic-submit-action.php';
+			require_once WS_FORM_PLUGIN_DIR_PATH . 'includes/diagnostics/class-ws-form-diagnostic-publish.php';
+			require_once WS_FORM_PLUGIN_DIR_PATH . 'includes/diagnostics/class-ws-form-diagnostic-destination.php';
+			require_once WS_FORM_PLUGIN_DIR_PATH . 'includes/diagnostics/class-ws-form-diagnostic-actions.php';
 		}
 
 		public static function context() {
@@ -50,22 +55,387 @@
 			return $ws_form_form->db_read(true, true);
 		}
 
+		// Editor form from the layout editor. Falls back to the saved form.
+		private static function form_override($form_id, $form) {
+
+			if(is_array($form)) {
+
+				$form = json_decode(wp_json_encode($form));
+			}
+
+			if(!is_object($form)) { return self::form($form_id); }
+
+			$form->id = absint($form_id);
+
+			if(!isset($form->meta) || !is_object($form->meta)) {
+
+				$form->meta = new stdClass();
+			}
+
+			if(!isset($form->groups) || (!is_array($form->groups) && !is_object($form->groups))) {
+
+				$form->groups = array();
+			}
+
+			return $form;
+		}
+
 		public static function checks($form, $check_id, $refresh, $context) {
 
 			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- All hooks prefixed with wsf_
 			$checks = apply_filters('wsf_form_diagnostics', array(), $form, $check_id, $refresh, $context);
 
-			return is_array($checks) ? $checks : array();
+			if(!is_array($checks)) { $checks = array(); }
+
+			$addon_checks = self::addon_checks(array(), $form, $check_id, $refresh, $context);
+
+			return self::order_checks($checks, $addon_checks);
 		}
 
-		public static function run($form_id, $check_id = '', $refresh = false) {
+		// Form checks first. Send Email, then add-on actions, last.
+		private static function order_checks($checks, $addon_checks) {
+
+			$form_checks = array();
+			$action_checks = array();
+
+			foreach($checks as $check) {
+
+				if(self::is_action_check($check)) {
+
+					$action_checks[] = $check;
+
+				} else {
+
+					$form_checks[] = $check;
+				}
+			}
+
+			if(is_array($addon_checks)) {
+
+				foreach($addon_checks as $check) {
+
+					$action_checks[] = $check;
+				}
+			}
+
+			return array_merge($form_checks, $action_checks);
+		}
+
+		private static function is_action_check($check) {
+
+			if(!is_array($check)) { return false; }
+
+			$group = (isset($check['group']) && is_scalar($check['group'])) ? (string) $check['group'] : '';
+
+			return ($group === 'email') || (strpos($group, 'email_') === 0) || ($group === 'actions');
+		}
+
+		// IDs that exist on the form (field value is the field object)
+		public static function valid_ids($form) {
+
+			$valid = array(
+
+				'field' => array(),
+				'section' => array(),
+				'group' => array(),
+				'action' => array(),
+			);
+
+			if(!is_object($form) || !isset($form->groups) || !is_array($form->groups)) { return $valid; }
+
+			$fields = WS_Form_Common::get_fields_from_form($form, true);
+
+			if(is_array($fields)) {
+
+				foreach($fields as $field) {
+
+					if(is_object($field) && !empty($field->id)) { $valid['field'][absint($field->id)] = $field; }
+				}
+			}
+
+			$sections = WS_Form_Common::get_sections_from_form($form, true, false, false);
+
+			if(is_array($sections)) {
+
+				foreach($sections as $section_id => $section) { $valid['section'][absint($section_id)] = true; }
+			}
+
+			foreach($form->groups as $group) {
+
+				if(is_object($group) && !empty($group->id)) { $valid['group'][absint($group->id)] = true; }
+			}
+
+			// Value is true when the action row is enabled
+			$action = WS_Form_Common::get_object_meta_value($form, 'action', false);
+
+			if(is_string($action)) { $action = json_decode($action); }
+
+			if(is_object($action) && isset($action->groups[0]->rows) && is_array($action->groups[0]->rows)) {
+
+				foreach($action->groups[0]->rows as $row) {
+
+					if(!is_object($row) || empty($row->id)) { continue; }
+
+					$valid['action'][absint($row->id)] = empty($row->disabled);
+				}
+			}
+
+			return $valid;
+		}
+
+		private static $variable_config = null;
+
+		// Variables that take a field or section ID
+		private static function variable_config() {
+
+			if(self::$variable_config !== null) { return self::$variable_config; }
+
+			$config = array();
+			$groups = WS_Form_Config::get_parse_variables(false);
+
+			if(is_array($groups)) {
+
+				foreach($groups as $group_config) {
+
+					if(!is_array($group_config) || empty($group_config['variables']) || !is_array($group_config['variables'])) { continue; }
+
+					foreach($group_config['variables'] as $name => $variable_config) {
+
+						if(
+							!is_array($variable_config) ||
+							empty($variable_config['repair_group']) ||
+							empty($variable_config['attributes']) ||
+							!is_array($variable_config['attributes']) ||
+							!in_array($variable_config['repair_group'], array('field', 'section'), true)
+						) { continue; }
+
+						foreach($variable_config['attributes'] as $attribute) {
+
+							if(isset($attribute['id']) && in_array($attribute['id'], array('id', 'field_id', 'section_id'), true)) {
+
+								$config[strtolower((string) $name)] = array(
+
+									'group' => $variable_config['repair_group'],
+									'recurring' => !empty($attribute['recurring']),
+								);
+
+								break;
+							}
+						}
+					}
+				}
+			}
+
+			uksort($config, function($a, $b) { return strlen($b) - strlen($a); });
+
+			self::$variable_config = $config;
+
+			return $config;
+		}
+
+		// Variables such as #field(123) whose ID is not on the form
+		public static function variable_issues($value, $valid) {
+
+			$issues = array();
+
+			if(!is_string($value) || (strpos($value, '#') === false)) { return $issues; }
+
+			$config = self::variable_config();
+
+			if(count($config) === 0) { return $issues; }
+
+			$pattern = '/#(' . implode('|', array_map(function($name) { return preg_quote($name, '/'); }, array_keys($config))) . ')\(\s*(\d+(?:\s*,\s*\d+)*)/i';
+
+			if(!preg_match_all($pattern, $value, $matches, PREG_SET_ORDER)) { return $issues; }
+
+			foreach($matches as $match) {
+
+				$name = strtolower($match[1]);
+
+				if(!isset($config[$name])) { continue; }
+
+				$ids = preg_split('/\s*,\s*/', trim($match[2]));
+
+				if(!$config[$name]['recurring']) { $ids = array($ids[0]); }
+
+				foreach($ids as $id) {
+
+					$id = absint($id);
+
+					if(isset($valid[$config[$name]['group']][$id])) { continue; }
+
+					$issues['#' . $name . '(' . $id . ')'] = true;
+				}
+			}
+
+			return array_keys($issues);
+		}
+
+		// Variable and field mapping IDs that are not on the form
+		public static function meta_issues($value, $valid, $depth = 0) {
+
+			$issues = array();
+
+			if($depth > 10) { return $issues; }
+
+			if(is_string($value)) {
+
+				$issues = self::variable_issues($value, $valid);
+
+				$first = substr(ltrim($value), 0, 1);
+
+				if(($first === '[') || ($first === '{')) {
+
+					$decoded = json_decode($value, true);
+
+					if(is_array($decoded)) { $issues = array_merge($issues, self::meta_issues($decoded, $valid, $depth + 1)); }
+				}
+
+				return array_values(array_unique($issues));
+			}
+
+			if(is_object($value)) { $value = (array) $value; }
+
+			if(!is_array($value)) { return $issues; }
+
+			foreach($value as $key => $item) {
+
+				if(
+					is_string($key) &&
+					(strpos($key, 'ws_form_field') === 0) &&
+					(is_string($item) || is_int($item)) &&
+					ctype_digit((string) $item) &&
+					(absint($item) > 0) &&
+					!isset($valid['field'][absint($item)])
+				) {
+
+					/* translators: %1$s: Label, %2$u: ID */
+					$issues[] = sprintf(__('%1$s (ID: %2$u)', 'ws-form'), __('Field', 'ws-form'), absint($item));
+
+					continue;
+				}
+
+				$issues = array_merge($issues, self::meta_issues($item, $valid, $depth + 1));
+			}
+
+			return array_values(array_unique($issues));
+		}
+
+		// Fire wsf_form_diagnostics_{action_id} once per enabled action id
+		private static function addon_checks($checks, $form, $check_id, $refresh, $context) {
+
+			if(!class_exists('WS_Form_Action')) { return $checks; }
+
+			$actions = WS_Form_Action::get_form_actions($form, false, 0, false);
+
+			if(!is_array($actions) || (count($actions) === 0)) { return $checks; }
+
+			$by_id = array();
+			$seen = array();
+
+			foreach($actions as $action) {
+
+				if(!is_array($action) || empty($action['id']) || !is_scalar($action['id'])) { continue; }
+
+				$action_id = (string) $action['id'];
+				$row_id = isset($action['row_id']) ? absint($action['row_id']) : 0;
+				$seen_key = $action_id . ':' . $row_id;
+
+				if(isset($seen[$seen_key])) { continue; }
+
+				$seen[$seen_key] = true;
+
+				if(!isset($by_id[$action_id])) { $by_id[$action_id] = array(); }
+
+				$by_id[$action_id][] = $action;
+			}
+
+			foreach($by_id as $action_id => $rows) {
+
+				if(count($rows) === 0) { continue; }
+
+				$hook = 'wsf_form_diagnostics_' . $action_id;
+
+				if(!has_filter($hook)) { continue; }
+
+				// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound,WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- All hooks prefixed with wsf_
+				$filtered = apply_filters($hook, $checks, $form, $check_id, $refresh, $context, $rows);
+
+				if(is_array($filtered)) { $checks = $filtered; }
+			}
+
+			return $checks;
+		}
+
+		public static function cache_get($check_id, $form, $refresh) {
+
+			if($refresh) { return false; }
+
+			$key = self::cache_key($check_id, $form);
+
+			if($key === '') { return false; }
+
+			$cached = get_transient($key);
+
+			return is_array($cached) ? $cached : false;
+		}
+
+		public static function cache_set($check_id, $form, $result) {
+
+			if(!is_array($result)) { return; }
+
+			$key = self::cache_key($check_id, $form);
+
+			if($key === '') { return; }
+
+			$timeout = self::cache_timeout($check_id, $form);
+
+			if($timeout < 1) { return; }
+
+			set_transient($key, $result, $timeout);
+		}
+
+		private static function cache_timeout($check_id, $form) {
+
+			$form_id = (is_object($form) && isset($form->id)) ? absint($form->id) : 0;
+
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- All hooks prefixed with wsf_
+			$timeout = (int) apply_filters('wsf_form_diagnostics_cache_timeout', 10 * MINUTE_IN_SECONDS, $check_id, $form_id);
+
+			return ($timeout > 0) ? $timeout : 0;
+		}
+
+		private static function cache_key($check_id, $form) {
+
+			if(!is_string($check_id) || ($check_id === '') || !is_object($form) || !class_exists('WS_Form_Form')) { return ''; }
+
+			$form_id = isset($form->id) ? absint($form->id) : 0;
+
+			if($form_id === 0) { return ''; }
+
+			$copy = clone $form;
+
+			if(isset($copy->meta) && is_object($copy->meta)) {
+
+				$copy->meta = clone $copy->meta;
+			}
+
+			$ws_form_form = new WS_Form_Form();
+			$checksum = $ws_form_form->db_checksum_process($copy);
+
+			if(!is_string($checksum) || ($checksum === '')) { return ''; }
+
+			return 'wsf_diag_' . self::CACHE_VERSION . '_' . $check_id . '_' . $form_id . '_' . $checksum;
+		}
+
+		public static function run($form_id, $check_id = '', $refresh = false, $form = null) {
 
 			if(!WS_Form_Common::can_user('read_form') && !WS_Form_Common::can_user('edit_form')) {
 
 				WS_Form_Common::user_must('read_form');
 			}
 
-			$form = self::form($form_id);
+			$form = self::form_override($form_id, $form);
 			$context = self::context();
 			$checks = self::checks($form, $check_id, $refresh, $context);
 			$check_id = is_string($check_id) ? $check_id : '';
@@ -76,6 +446,7 @@
 
 					'form_id' => absint($form_id),
 					'checks' => self::list_checks($checks),
+					'addons' => self::finished_results(self::checks($form, 'addons', false, $context), 'addons'),
 				);
 			}
 
@@ -116,6 +487,7 @@
 			$form_id = absint($form_id);
 			$form = self::form($form_id);
 			WS_Form_Form::db_throw_if_locked($form_id);
+			$checksum = true;
 
 			switch($fix['type']) {
 
@@ -134,14 +506,23 @@
 					self::fix_add_action($form, $form_id, $fix);
 					break;
 
+				case 'publish' :
+
+					self::fix_publish($form_id);
+					$checksum = false;
+					break;
+
 				default :
 
 					throw new Exception(esc_html__('Invalid diagnostic fix.', 'ws-form'));
 			}
 
-			$ws_form_form = new WS_Form_Form();
-			$ws_form_form->id = $form_id;
-			$ws_form_form->db_checksum();
+			if($checksum) {
+
+				$ws_form_form = new WS_Form_Form();
+				$ws_form_form->id = $form_id;
+				$ws_form_form->db_checksum();
+			}
 
 			$result = self::run($form_id, $check_id, true);
 			$result['reload'] = true;
@@ -348,7 +729,17 @@
 
 						'type' => 'open_action',
 						'row_id' => absint(isset($fix['row_id']) ? $fix['row_id'] : 0),
-						'label' => (isset($fix['label']) && is_scalar($fix['label'])) ? (string) $fix['label'] : __('Actions', 'ws-form'),
+						'label' => (isset($fix['label']) && is_scalar($fix['label'])) ? (string) $fix['label'] : __('Edit Action', 'ws-form'),
+					);
+
+				case 'publish' :
+
+					if(!WS_Form_Common::can_user('publish_form')) { return false; }
+
+					return array(
+
+						'type' => 'publish',
+						'label' => (isset($fix['label']) && is_scalar($fix['label'])) ? (string) $fix['label'] : __('Publish', 'ws-form'),
 					);
 
 				case 'url' :
@@ -374,13 +765,7 @@
 
 			if($type === 'submit') { return true; }
 
-			$captcha_types = array('recaptcha', 'hcaptcha', 'turnstile', 'captchafox');
-
-			if(!in_array($type, $captcha_types, true)) { return false; }
-
-			$site_key = WS_Form_Common::option_get($type . '_site_key', '');
-
-			return ($site_key !== '') && ($site_key !== false);
+			return WS_Form_Diagnostic_Captcha::keys_set($type);
 		}
 
 		private static function fix_enable_meta($form_id, $fix) {
@@ -534,6 +919,15 @@
 
 				throw new Exception(esc_html__('The field could not be added.', 'ws-form'));
 			}
+		}
+
+		private static function fix_publish($form_id) {
+
+			WS_Form_Common::user_must('publish_form');
+
+			$ws_form_form = new WS_Form_Form();
+			$ws_form_form->id = $form_id;
+			$ws_form_form->db_publish();
 		}
 
 		private static function fix_add_action($form, $form_id, $fix) {

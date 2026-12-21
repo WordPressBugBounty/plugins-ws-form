@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: WS Form\n"
 "Report-Msgid-Bugs-To: https://wsform.com/support\n"
 "POT-Creation-Date: 2026-10-13T03:43:56+00:00\n"
-"PO-Revision-Date: 2026-12-02T14:40:00-05:00\n"
+"PO-Revision-Date: 2026-12-21T02:02:05-05:00\n"
 "Last-Translator: WS Form\n"
 "Language-Team: WS Form\n"
 "Language: fo\n"
@@ -4477,17 +4477,11 @@ msgstr "Nei takk"
 msgid "Week"
 msgstr "Vika"
 
-#: includes/class-ws-form-common.php:5923
-msgid "Copy Report"
-msgstr "Avrita frágreiðing"
 
 #: includes/class-ws-form-common.php:5924
 msgid "Copied!"
 msgstr "Avritað!"
 
-#: includes/class-ws-form-common.php:5934
-msgid "Download Report"
-msgstr "Tak frágreiðing niður"
 
 #: includes/class-ws-form-common.php:5968
 msgid "Show plugins"
@@ -13906,10 +13900,6 @@ msgstr "Dagfør heitið á einum spjaldri við spjaldurs-ID. Brúka tabs-amboði
 msgid "Delete tab"
 msgstr "Strika spjaldur"
 
-#: includes/config/class-ws-form-config-ability-structure.php:327
-msgid "Permanently delete a tab and its sections/fields. Cannot delete the last tab on a form. Use the tabs tool to get tab IDs."
-msgstr "Strika eitt spjaldur og tess partar/teigar endaliga. Síðsta spjaldrið í einum oyðublaði kann ikki strikast. Brúka tabs-amboðið til at fáa spjaldurs-ID."
-
 #: includes/config/class-ws-form-config-ability-structure.php:362
 msgid "Add section"
 msgstr "Legg part afturat"
@@ -13930,17 +13920,9 @@ msgstr "Dagfør eitt partsheiti og/ella meta (label_render). Brúka sections-amb
 msgid "Delete section"
 msgstr "Strika part"
 
-#: includes/config/class-ws-form-config-ability-structure.php:483
-msgid "Permanently delete a section and its fields. Cannot delete the last section on a tab. Use the sections tool to get section IDs."
-msgstr "Strika ein part og tess teigar endaliga. Síðsti parturin á einum spjaldri kann ikki strikast. Brúka sections-amboðið til at fáa parts-ID."
-
 #: includes/config/class-ws-form-config-ability-structure.php:522
 msgid "List actions"
 msgstr "Vís gerðir"
-
-#: includes/config/class-ws-form-config-ability-structure.php:523
-msgid "Returns form actions (including Send Email notifications) with row_id, index, type id, label, and meta_summary. Prefer row_id for action-update and action-delete. Form notifications are Send Email actions, not form settings."
-msgstr "Letur oyðublaðsgerðir (eisini „Send teldupost“-fráboðanir) við row_id, indeksi, slags-id, heiti og meta_summary. Brúka helst row_id til action-update og action-delete. Oyðublaðsfráboðanir eru „Send teldupost“-gerðir og ikki oyðublaðsstillingar."
 
 #: includes/config/class-ws-form-config-ability-structure.php:565
 msgid "Add action"
@@ -13962,17 +13944,9 @@ msgstr "Dagfør eina gerð eftir row_id (viðmælt), indeksi ella einstøkum lab
 msgid "Delete action"
 msgstr "Strika gerð"
 
-#: includes/config/class-ws-form-config-ability-structure.php:672
-msgid "Delete an action by row_id (preferred), index, or unique label_match. Cannot delete the last email, message, or database action."
-msgstr "Strika eina gerð eftir row_id (viðmælt), indeksi ella einstøkum label_match. Síðsta telduposts-, boð- ella dátugrunnsgerðin kann ikki strikast."
-
 #: includes/config/class-ws-form-config-ability-structure.php:707
 msgid "List conditionals"
 msgstr "Vís treytareglur"
-
-#: includes/config/class-ws-form-config-ability-structure.php:708
-msgid "Returns form conditionals with row_id, index, label, and a short IF/THEN summary. Prefer row_id for conditional-update and conditional-delete."
-msgstr "Letur treytareglur hjá oyðublaðnum við row_id, indeksi, heiti og stuttum IF/THEN-samandrátti. Brúka helst row_id til conditional-update og conditional-delete."
 
 #: includes/config/class-ws-form-config-ability-structure.php:749
 msgid "Add conditional"
@@ -13994,17 +13968,9 @@ msgstr "Skift eina treytareglu út eftir row_id (viðmælt), indeksi ella einst�
 msgid "Delete conditional"
 msgstr "Strika treytareglu"
 
-#: includes/config/class-ws-form-config-ability-structure.php:836
-msgid "Delete a conditional by row_id (preferred), index, or unique label_match. Use the conditionals tool first."
-msgstr "Strika eina treytareglu eftir row_id (viðmælt), indeksi ella einstøkum label_match. Brúka fyrst conditionals-amboðið."
-
 #: includes/config/class-ws-form-config-ability.php:27
 msgid "List forms"
 msgstr "Vís oyðubløð"
-
-#: includes/config/class-ws-form-config-ability.php:28
-msgid "Returns a list of forms in WS Form. Each form includes folder_id. 0 means the form is not in a folder. Pass folder_id to list only the forms assigned to that folder. Omit folder_id to list every form. A parent folder does not include forms in its subfolders."
-msgstr "Letur ein lista yvir oyðubløð í WS Form. Hvørt oyðublað hevur folder_id. 0 merkir, at oyðublaðið ikki er í einari mappu. Gev folder_id til bert at vísa oyðubløð í tí mappuni. Lat folder_id vera burtur fyri at vísa øll oyðubløð. Ein foreldramappa tekur ikki oyðubløð í undirmappum við."
 
 #: includes/config/class-ws-form-config-ability.php:134
 msgid "List form folders"
@@ -14086,10 +14052,6 @@ msgstr "Skilar oyðublaðnum aftur í JSON-sniði eftir ID, við teigum, gerðum
 msgid "Update a form from a JSON string"
 msgstr "Dagfør eitt oyðublað úr einum JSON-strengi"
 
-#: includes/config/class-ws-form-config-ability.php:754
-msgid "Use this tool to modify an existing form using JSON from form-get-json. Prefer field-update for single-field label or meta changes. Use this tool to add or edit form email notifications by updating the actions array (Send Email actions). Notifications are not in form settings. To email the person completing the form, set an email action meta.to to #field(id) for their email field. To add a new field, use field-add instead. Keep the same groups/sections/fields structure. When actions or conditionals are included, they replace the form actions or conditionals."
-msgstr "Brúka hetta amboðið til at broyta eitt verandi oyðublað við JSON frá form-get-json. Brúka helst field-update til broytingar av heiti ella meta í einum einstøkum teigi. Brúka hetta amboðið til at leggja teldupostfráboðanir hjá oyðublaðnum afturat ella broyta tær við at dagføra actions-fylkið (Send Email-gerðir). Fráboðanir eru ikki í oyðublaðsstillingunum. Fyri at senda teldupost til persónin, sum fyllir oyðublaðið út, set meta.to hjá einari teldupostgerð til #field(id) fyri teldupostadressuteigin hjá persóninum. Brúka heldur field-add til at leggja ein nýggjan teig afturat. Varðveit somu skipan við bólkum, pørtum og teigum (groups/sections/fields). Tá actions ella conditionals eru við, skifta tey gerðirnar ella treytareglurnar hjá oyðublaðnum út."
-
 #: includes/config/class-ws-form-config-ability.php:839
 msgid "Publish form"
 msgstr "Gev oyðublað út"
@@ -14110,17 +14072,9 @@ msgstr "Set eitt útgivið oyðublað aftur til kladdu eftir ID. Kladdur kunnu i
 msgid "Lock form"
 msgstr "Læs oyðublað"
 
-#: includes/config/class-ws-form-config-ability.php:950
-msgid "Lock a form by ID so it cannot be edited. Unlock is a separate action."
-msgstr "Læs eitt oyðublað eftir ID, so tað ikki kann broytast. At lata upp aftur er ein serstøk gerð."
-
 #: includes/config/class-ws-form-config-ability.php:1010
 msgid "Unlock form"
 msgstr "Lat oyðublað upp aftur"
-
-#: includes/config/class-ws-form-config-ability.php:1011
-msgid "Unlock a form by ID so it can be edited again."
-msgstr "Lat eitt oyðublað upp aftur eftir ID, so tað aftur kann broytast."
 
 #: includes/config/class-ws-form-config-ability.php:1071
 msgid "Clone form"
@@ -14149,10 +14103,6 @@ msgstr "Heintar blokkuppmerkingina til eitt oyðublað í WS Form eftir oyðubla
 #: includes/config/class-ws-form-config-ability.php:1268
 msgid "Get statistical data about a form by ID"
 msgstr "Heinta hagtøl um eitt oyðublað eftir ID"
-
-#: includes/config/class-ws-form-config-ability.php:1269
-msgid "Returns statistical data about a form by ID including total views, saves, submissions, daily figures, as well as the total number of submission records and how many of those are unread."
-msgstr "Letur hagtøl um eitt oyðublað eftir ID, herundir samlaða talið av sýningum, goymingum og innsendingum, tøl fyri hvønn dag, samlaða talið av innsendingarskrásetingum og talið á teimum, sum eru ólisnar."
 
 #: includes/config/class-ws-form-config-ability.php:1417
 msgid "List submissions"
@@ -14237,10 +14187,6 @@ msgstr "Brúka hetta amboðið til at dagføra heitið og/ella meta-upplýsingar
 #: includes/config/class-ws-form-config-ability.php:2613
 msgid "Delete field"
 msgstr "Strika teig"
-
-#: includes/config/class-ws-form-config-ability.php:2614
-msgid "Use this tool to delete a field from a form."
-msgstr "Brúka hetta amboðið til at strika ein teig úr einum oyðublaði."
 
 #: includes/config/class-ws-form-config-ability.php:2698
 msgid "List styles"
@@ -15072,52 +15018,14 @@ msgstr "Leita eftir teigi..."
 msgid "Section search..."
 msgstr "Leita eftir parti..."
 
-#: includes/config/class-ws-form-config-admin.php:1046
-msgid "Ready for More?"
-msgstr "Klárur til meira?"
-
 #: includes/config/class-ws-form-config-admin.php:1047
 #: includes/config/class-ws-form-config-admin.php:1052
 msgid "Upgrade"
 msgstr "Skift til dýrari hald"
 
-#: includes/config/class-ws-form-config-admin.php:1048
-msgid "65+ field types, Conditional Logic, 110+ integrations, and more."
-msgstr "65+ teigasløg, treytalogikkur, 110+ sambindingar og meira."
-
-#: includes/config/class-ws-form-config-admin.php:1049
-msgid "More sections, conditional logic & more"
-msgstr "Fleiri partar, treytalogikkur og meira"
-
-#: includes/config/class-ws-form-config-admin.php:1050
-msgid "More actions. More automation. More possibilities."
-msgstr "Fleiri gerðir. Meiri sjálvvirkan. Fleiri møguleikar."
-
 #: includes/config/class-ws-form-config-admin.php:1053
 msgid "Calculated Fields"
 msgstr "Útrokningarteigar"
-
-#. translators: %1$s/%2$s: Opening/closing <strong> tags
-#: includes/config/class-ws-form-config-admin.php:1059
-#, php-format
-msgid "%1$sConditional Logic Is a PRO Feature%2$s"
-msgstr "%1$sTreytalogikkur er ein eginleiki í PRO%2$s"
-
-#. translators: %1$s/%2$s: Opening/closing <strong> tags around WS Form PRO
-#: includes/config/class-ws-form-config-admin.php:1066
-#, php-format
-msgid "Conditional Logic is available in %1$sWS Form PRO%2$s and lets you create smart, interactive forms that adapt as people complete them."
-msgstr "Treytalogikkur er tøkur í %1$sWS Form PRO%2$s og letur teg gera snild, samvirkin oyðubløð, sum laga seg eftir útfyllingini."
-
-#: includes/config/class-ws-form-config-admin.php:1070
-msgid "Show or hide fields, skip irrelevant questions, trigger actions based on user input, and build more intuitive form experiences without writing code."
-msgstr "Vís ella fjal teigar, leyp óviðkomandi spurningar um, set gerðir í gongd eftir brúkarainntaki og ger oyðubløðini lættari at brúka uttan at skriva kotu."
-
-#. translators: %1$s/%2$s: Opening/closing <strong> tags around WS Form PRO
-#: includes/config/class-ws-form-config-admin.php:1074
-#, php-format
-msgid "Upgrade to %1$sWS Form PRO%2$s to unlock Conditional Logic and many more advanced features."
-msgstr "Skift til %1$sWS Form PRO%2$s fyri at fáa treytalogikk og nógvar aðrar framkomnar eginleikar."
 
 #. translators: %1$s/%2$s: Opening/closing <strong> tags
 #: includes/config/class-ws-form-config-admin.php:1084
@@ -15176,8 +15084,8 @@ msgid "Case Sensitive"
 msgstr "Ger mun á stórum og smáum bókstavum"
 
 #: includes/config/class-ws-form-config-admin.php:1123
-msgid "Hold ⌘ (Mac) or CTRL (PC) for multiple."
-msgstr "Halt ⌘ (Mac) ella CTRL (PC) inni fyri at velja fleiri."
+msgid "Click a row to add or remove it. Shift-click to select a range."
+msgstr "Trýst á eina røð fyri at leggja hana afturat ella taka hana burtur. Halt Shift og trýst fyri at velja eitt øki."
 
 #: includes/config/class-ws-form-config-admin.php:1124
 msgid "Enter one value per line"
@@ -17398,14 +17306,6 @@ msgstr "Nýt á egnari ábyrgd!"
 #: includes/config/class-ws-form-config-option.php:807
 msgid "Allow Deletes"
 msgstr "Loyv striking"
-
-#: includes/config/class-ws-form-config-option.php:815
-msgid "If enabled, form and style deletions can be made by AI clients."
-msgstr "Um hetta er virkjað, kunnu AI-klientar strika oyðubløð og stílar."
-
-#: includes/config/class-ws-form-config-option.php:816
-msgid "If enabled, form deletions can be made by AI clients."
-msgstr "Um hetta er virkjað, kunnu AI-klientar strika oyðubløð."
 
 #: includes/config/class-ws-form-config-option.php:826
 msgid "Abilities API"
@@ -22612,3 +22512,266 @@ msgstr "Ógilt hash-ID (get_submit_hash)"
 msgctxt "block title"
 msgid "WS Form"
 msgstr "WS Form"
+
+msgid "Runs the diagnostics for the published form and returns the results as JSON. It may send one test email per Send Email action. A cached delivery result is reused for 12 hours."
+msgstr "Koyrir diagnostikkina fyri tað útgivna oyðublaðið og gevur úrslitini sum JSON. Hon kann senda ein royndarteldupost fyri hvørja Send teldupost-gerð. Eitt goymt úrslit verður endurnýtt í 12 tímar."
+
+msgid "Preparing the test..."
+msgstr "Fyrireiki royndina..."
+
+msgid "This will only take a moment."
+msgstr "Hetta tekur bert eina løtu."
+
+msgid "Preparing..."
+msgstr "Fyrireiki..."
+
+msgid "This form has not been published."
+msgstr "Hetta oyðublaðið er ikki útgivið."
+
+msgid "This form has unpublished changes."
+msgstr "Hetta oyðublaðið hevur broytingar, sum ikki eru útgivnar."
+
+msgid "This form is published."
+msgstr "Hetta oyðublaðið er útgivið."
+
+msgid "This submission is not saved and is not sent to an action."
+msgstr "Henda innsending verður ikki goymd og verður ikki send til eina gerð."
+
+msgid "This submission is saved or sent."
+msgstr "Henda innsending verður goymd ella send."
+
+msgid "The From address uses a form field. Use an address on your domain, and put the field in Reply To."
+msgstr "Frá-adressan brúkar eitt felt á oyðublaðnum. Brúka eina adressu á tínum navnaøki, og set feltið í Svar til."
+
+msgid "Use Reply To"
+msgstr "Brúka Svar til"
+
+msgid "Skipped because the From address uses a form field."
+msgstr "Slept yvir, tí Frá-adressan brúkar eitt felt á oyðublaðnum."
+
+msgid "To set up a captcha, first enter your keys in the global settings."
+msgstr "Fyri at seta eitt captcha upp, skriva fyrst tínar lyklar í felags stillingarnar."
+
+msgid "Conditions and Statements"
+msgstr "Treytir og fyriskipanir"
+
+msgid "No conditional logic."
+msgstr "Eingin treytalogikkur."
+
+msgid "All conditions and statements are configured correctly."
+msgstr "Allar treytir og fyriskipanir eru rætt stillaðar."
+
+msgid "Edit Action"
+msgstr "Broyt Gerð"
+
+#. translators: %s: Action label
+msgid "Edit Action: %s"
+msgstr "Broyt Gerð: %s"
+
+msgid "Edit Condition"
+msgstr "Broyt Treyt"
+
+#. translators: %s: Conditional label
+msgid "Edit Condition: %s"
+msgstr "Broyt Treyt: %s"
+
+msgid "Some conditions or statements need attention."
+msgstr "Summar treytir ella fyriskipanir tørva eftirtøku."
+
+msgid "Conditional data could not be read"
+msgstr "Treytadátur kundu ikki lesast"
+
+msgid "No conditions"
+msgstr "Ongar treytir"
+
+msgid "No statements"
+msgstr "Ongar fyriskipanir"
+
+msgid "Object not selected"
+msgstr "Lutur ikki valdur"
+
+msgid "Object not found"
+msgstr "Lutur ikki funnin"
+
+msgid "Action is disabled"
+msgstr "Gerðin er óvirkin"
+
+msgid "Variable not set"
+msgstr "Variabul ikki sett"
+
+msgid "Event or logic not selected"
+msgstr "Hending ella logikkur ikki valdur"
+
+msgid "Event or logic not available"
+msgstr "Hending ella logikkur ikki tøk"
+
+msgid "Action not selected"
+msgstr "Gerð ikki vald"
+
+msgid "Action not available"
+msgstr "Gerð ikki tøk"
+
+msgid "Not found: %s"
+msgstr "Ikki funnið: %s"
+
+msgid "Field to match not selected"
+msgstr "Teigur at samanbera ikki valdur"
+
+msgid "Value must be a number"
+msgstr "Virðið má vera eitt tal"
+
+msgid "Value not selected"
+msgstr "Virði ikki valt"
+
+msgid "Value is empty"
+msgstr "Virðið er tómt"
+
+msgid "Row not selected"
+msgstr "Rað ikki vald"
+
+msgid "Row not found"
+msgstr "Rað ikki funnin"
+
+msgid "No actions to check."
+msgstr "Ongar gerðir at kanna."
+
+msgid "All action settings reference fields and sections that exist."
+msgstr "Allar stillingar fyri gerðir vísa til teigar og partar, sum eru til."
+
+msgid "Some actions reference fields or sections that no longer exist."
+msgstr "Nakrar gerðir vísa til teigar ella partar, sum ikki eru til longur."
+
+msgid "This form has conditionals that cannot be edited through JSON. Include them unchanged from form-get-json, or remove them with conditional-delete."
+msgstr "Hetta oyðublaðið hevur treytir, sum ikki kunnu rættast við JSON. Tak tær við óbroyttar úr form-get-json, ella strika tær við conditional-delete."
+
+msgid "This conditional cannot be edited through JSON. Remove it with conditional-delete."
+msgstr "Hendan treytin kann ikki rættast við JSON. Strika hana við conditional-delete."
+
+msgid "Conditional data cannot be edited through JSON."
+msgstr "Treytardáta kunnu ikki rættast við JSON."
+
+msgid "IF condition cannot be edited through JSON."
+msgstr "IF-treytin kann ikki rættast við JSON."
+
+msgid "IF object %s cannot be edited through JSON."
+msgstr "IF-luturin %s kann ikki rættast við JSON."
+
+msgid "IF logic %s cannot be edited through JSON."
+msgstr "IF-logikkurin %s kann ikki rættast við JSON."
+
+msgid "Conditional has no IF conditions that can be edited through JSON."
+msgstr "Treytin hevur ongar IF-treytir, sum kunnu rættast við JSON."
+
+msgid "Conditional has no THEN actions that can be edited through JSON."
+msgstr "Treytin hevur ongar THEN-gerðir, sum kunnu rættast við JSON."
+
+msgid "THEN action %s cannot be edited through JSON."
+msgstr "THEN-gerðin %s kann ikki rættast við JSON."
+
+msgid "THEN action cannot be edited through JSON."
+msgstr "THEN-gerðin kann ikki rættast við JSON."
+
+msgid "ELSE action %s cannot be edited through JSON."
+msgstr "ELSE-gerðin %s kann ikki rættast við JSON."
+
+msgid "ELSE action cannot be edited through JSON."
+msgstr "ELSE-gerðin kann ikki rættast við JSON."
+
+msgid "%s is not configured. Add the site key and secret key in WS Form settings."
+msgstr "%s er ikki stillað. Legg site key og secret key í stillingarnar hjá WS Form."
+
+msgid "Use this tool to modify an existing form using JSON from form-get-json. Prefer field-update for single-field label or meta changes. Use this tool to add or edit form email notifications by updating the actions array (Send Email actions). Notifications are not in form settings. To email the person completing the form, set an email action meta.to to #field(id) for their email field. To add a new field, use field-add instead. Keep the same groups/sections/fields structure. When actions or conditionals are included, they replace the form actions or conditionals. Conditionals with supported set to false must be included unchanged."
+msgstr "Brúka hetta amboðið til at broyta eitt verandi oyðublað við JSON úr form-get-json. Vel heldur field-update til heiti ella meta á einum teigi. Legg teldupost fráboðanir aftrat ella rætta tær við at dagføra actions-raðið (Send Email-gerðir). Fráboðanir eru ikki í stillingunum hjá oyðublaðnum. Fyri at skriva til tann, sum fyllir oyðublaðið út, set meta.to á eini teldupostgerð til #field(id) fyri teldupostteigin. Brúka field-add fyri at leggja ein teig aftrat. Halt bygnaðin groups/sections/fields. Tá actions ella conditionals eru við, skifta tey út gerðirnar ella treytirnar á oyðublaðnum. Treytir við supported sett til false skulu takast við óbroyttar."
+
+msgid "Returns every form conditional with row_id, index, label, and a short IF/THEN summary. Rules that cannot be edited through JSON are included with supported set to false. Prefer row_id for conditional-update and conditional-delete."
+msgstr "Gevur hvørja treyt á oyðublaðnum við row_id, index, heiti og eini stuttari IF/THEN-samandrátt. Reglur, sum ikki kunnu rættast við JSON, eru við við supported sett til false. Vel heldur row_id til conditional-update og conditional-delete."
+
+msgid "Returns form actions (including Send Email notifications) with row_id, index, type id, label, and meta_summary. Email actions include to, subject, and message_length instead of the message body. Use form-get-json for the message. Prefer row_id for action-update and action-delete. Form notifications are Send Email actions, not form settings."
+msgstr "Gevur gerðir á oyðublaðnum (eisini Send Email-fráboðanir) við row_id, index, slag-id, heiti og meta_summary. Teldupostgerðir hava to, subject og message_length í staðin fyri tekstin. Brúka form-get-json til tekstin. Vel heldur row_id til action-update og action-delete. Fráboðanir á oyðublaðnum eru Send Email-gerðir, ikki stillingar á oyðublaðnum."
+
+msgid "Permanently delete a tab and its sections/fields. Cannot delete the last tab on a form. Use the tabs tool to get tab IDs. Requires Allow Deletes."
+msgstr "Strikar endaliga eitt spjaldur og partar og teigar tess. Seinasta spjaldrið á einum oyðublaði kann ikki strikast. Brúka amboðið tabs fyri at fáa spjaldur-ID. Krevur Loyv striking."
+
+msgid "Permanently delete a section and its fields. Cannot delete the last section on a tab. Use the sections tool to get section IDs. Requires Allow Deletes."
+msgstr "Strikar endaliga ein part og teigar hansara. Seinasti parturin á einum spjaldri kann ikki strikast. Brúka amboðið sections fyri at fáa part-ID. Krevur Loyv striking."
+
+msgid "Delete an action by row_id (preferred), index, or unique label_match. Cannot delete the last email, message, or database action. Requires Allow Deletes."
+msgstr "Strikar eina gerð við row_id (best), index ella einkult label_match. Seinasta teldupost-, boð- ella dátugrunngerðin kann ikki strikast. Krevur Loyv striking."
+
+msgid "Delete a conditional by row_id (preferred), index, or unique label_match. Use the conditionals tool first. Requires Allow Deletes."
+msgstr "Strikar eina treyt við row_id (best), index ella einkult label_match. Brúka fyrst amboðið conditionals. Krevur Loyv striking."
+
+msgid "Use this tool to delete a field from a form. Requires Allow Deletes."
+msgstr "Brúka hetta amboðið til at strika ein teig av einum oyðublaði. Krevur Loyv striking."
+
+msgid "If enabled, AI clients can delete forms, styles, and form structure (tabs, sections, fields, actions, and conditionals)."
+msgstr "Um hetta er virkið, kunnu KI-klientar strika oyðubløð, stílir og bygnaðin á oyðublaðnum (spjøldur, partar, teigar, gerðir og treytir)."
+
+msgid "If enabled, AI clients can delete forms and form structure (tabs, sections, fields, actions, and conditionals)."
+msgstr "Um hetta er virkið, kunnu KI-klientar strika oyðubløð og bygnaðin á oyðublaðnum (spjøldur, partar, teigar, gerðir og treytir)."
+
+msgid "Returns a list of forms in WS Form. Each form includes folder_id and spam protection (honeypot, random text, spam threshold, and captcha field types). 0 means the form is not in a folder. Pass folder_id to list only the forms assigned to that folder. Omit folder_id to list every form. A parent folder does not include forms in its subfolders."
+msgstr "Gevur ein lista av oyðubløðum í WS Form. Hvørt oyðublað hevur folder_id og spamverju (honeypot, tilvildarligan tekst, spammark og captcha-teigsløg). 0 merkir, at oyðublaðið ikki er í eini mappu. Gev folder_id fyri bert at vísa oyðubløð í teirri mappuni. Lat folder_id vera, fyri at vísa øll oyðubløð. Ein yvirmappa inniheldur ikki oyðubløð í undirmappum."
+
+msgid "Returns statistical data about a form by ID including total views, saves, submissions, and how many submission records are unread. Daily figures are included only when date_from or date_to is set. With no dates, totals are returned and daily is empty."
+msgstr "Gevur hagfrøði um eitt oyðublað við ID, eisini vísingar, goymsl, innlatingar og hvussu nógvar innlatingar eru ólisnar. Dagligar tøl eru bert við, tá date_from ella date_to er sett. Uttan dagfesting verða samløgur givin, og daily er tómt."
+
+msgid "Lock a form by ID so it cannot be edited. Requires the lock_form capability. edit_form is not enough. Unlock is a separate action."
+msgstr "Læsir eitt oyðublað við ID, so tað ikki kann rættast. Krevur førleikan lock_form. edit_form er ikki nokk. At læsa upp er ein serstøk gerð."
+
+msgid "Unlock a form by ID so it can be edited again. Requires the unlock_form capability. edit_form is not enough."
+msgstr "Læsir eitt oyðublað upp við ID, so tað kann rættast aftur. Krevur førleikan unlock_form. edit_form er ikki nokk."
+
+msgid "A running MCP server process keeps the AI settings and tool list from when it started until that process is restarted."
+msgstr "Ein koyrandi MCP-servara-prosess heldur KI-stillingarnar og amboðslistan frá byrjanini, til prosessurin verður endurbyrjaður."
+
+msgid "Avoid Losing Valuable Leads"
+msgstr "Forðast at missa virðismiklar leads"
+
+msgid "Identify email delivery issues before they cost you business with end-to-end email testing in WS Form PRO."
+msgstr "Finn trupulleikar í teldupostsendingum, áðrenn tær kosta teg virksemi, við enda-til-enda teldupostsprógving í WS Form PRO."
+
+msgid "Automate daily diagnostics with Atarim via MCP."
+msgstr "Sjálvvirk ger dagligar kanningar við Atarim gjøgnum MCP."
+
+msgid "Learn how"
+msgstr "Les hvussu"
+
+msgid "Build Without Limits"
+msgstr "Bygg uttan avmarkingar"
+
+msgid "Explore 65+ field types and create even more powerful forms."
+msgstr "Kanna 65+ teigasløg og ger enn kraftmiklari formar."
+
+msgid "Explore Field Types"
+msgstr "Kanna teigasløg"
+
+
+
+
+msgid "Automate More"
+msgstr "Sjálvvirka meira"
+
+msgid "Connect your forms to 120+ integrations and automate everyday tasks."
+msgstr "Knýt tínar formar at 120+ samanknýtingum og sjálvvirka dagligar uppgávur."
+
+msgid "Explore Integrations"
+msgstr "Kanna samanknýtingar"
+
+msgid "Go Beyond Show and Hide"
+msgstr "Meira enn at vísa og krógva"
+
+msgid "Create intelligent, interactive forms with powerful IF/THEN/ELSE conditional logic. Control how your forms look, behave and respond, all without writing code."
+msgstr "Ger klókar, samvirknar formar við sterkari IF/THEN/ELSE treytalogikk. Stýr hvussu formarnir síggja út, bera seg at og svara, uttan at skriva kotu."
+
+msgid "Combine unlimited conditions with AND/OR logic."
+msgstr "Sameina óavmarkaðar treytir við AND/OR logikki."
+
+msgid "Dynamically control fields, sections, tabs, values and validation."
+msgstr "Stýr teigar, partar, flipar, virði og váttan dynamiskt."
+
+msgid "Trigger actions, calculations, integrations and custom JavaScript."
+msgstr "Set gerðir, útrokningar, samanknýtingar og egið JavaScript í gongd."
+
+msgid "Explore Conditional Logic"
+msgstr "Kanna treytalogikk"

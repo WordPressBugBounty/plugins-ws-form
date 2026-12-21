@@ -2,8 +2,8 @@
 Contributors: westguard
 Tags: contact-form, form-builder, forms, custom-form, gdpr
 Requires at least: 5.5
-Tested up to: 7.1
-Stable tag: 1.12.26
+Tested up to: 7.2
+Stable tag: 1.12.27
 Requires PHP: 7.2
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -383,6 +383,16 @@ For support, please visit the WS Form LITE [support forum](https://wordpress.org
 
 == Changelog ==
 
+= 1.12.27 - 12/18/2026 =
+* Added: AI clients can read spam protection, conditional logic, and form statistics, and can delete form structure when Allow Deletes is enabled
+* Added: Faster validation and conditional logic on large forms
+* Added: Click to select multiple rows in conditional logic
+* Added: DropzoneJS scratch file hardening
+* Added: E-commerce submission data hardening
+* Added: Textarea value hardening in HTML emails and messages
+* Bug Fix: Required indicator on checkbox labels when Minimum Checked is set
+* Bug Fix: Localized date values such as 30. Dezember 2026 are kept when a saved draft is reopened
+
 = 1.12.26 - 12/07/2026 =
 * Added: Faster conditional logic icons in the layout editor
 * Added: Improved security of the element_id attribute on the [ws_form] shortcode
@@ -392,10 +402,5 @@ For support, please visit the WS Form LITE [support forum](https://wordpress.org
 = 1.12.25 - 12/07/2026 =
 * Bug Fix: Adding a field in the layout editor saved the other fields on the form
 * Bug Fix: Validation message on a radio field when the label is hidden
-
-= 1.12.24 - 12/04/2026 =
-* Added: Faroese translation
-* Bug Fix: Submission count in the form selector on the submissions screen
-* Bug Fix: Plugin settings are kept if the object cache reports them as missing
 
 [View full changelog](https://wsform.com/changelog/?utm_source=wp_plugins&utm_medium=readme)

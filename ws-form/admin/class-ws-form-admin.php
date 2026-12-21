@@ -294,6 +294,8 @@
 				'sidebar_width'					=> WS_Form_Common::option_get('sidebar_width', WS_FORM_SIDEBAR_WIDTH_DEFAULT),
 				'sidebar_width_min'				=> WS_Form_Common::get_sidebar_width_min(),
 				'sidebar_width_max'				=> WS_FORM_SIDEBAR_WIDTH_MAX,
+				// Dismissed upgrade banners
+				'upgrade_dismissed'				=> array_values((array) WS_Form_Common::option_get('upgrade_dismissed', array())),
 
 				// Preview update
 				'helper_live_preview'			=> WS_Form_Common::option_get('helper_live_preview', true),

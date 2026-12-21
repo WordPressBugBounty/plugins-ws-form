@@ -1403,8 +1403,8 @@
 			if(label_mask_required === '') { return false; }
 		}
 
-		// Get all labels in this form
-		$('label', this.form_canvas_obj).each(function() {
+		// Get all labels in this form. Checkbox and radio group labels are div.wsf-label.
+		$('label, div.wsf-label', this.form_canvas_obj).each(function() {
 
 			// Get 'for' attribute of label
 			var id = $(this).attr('for');
@@ -1489,6 +1489,51 @@
 		// This ensures that if a number field is hidden that the data-step-bypass is added with step="any" so that the form submits
 		$('input[type="number"]:not([step]):not([data-step-bypass])', this.form_canvas_obj).attr('step', 1);
 
+		// Wrapper sets for this call. Showing and hiding happens before form_bypass.
+		var id_prefix = this.form_id_prefix;
+		var canvas = this.form_canvas_obj;
+		var canvas_el = canvas[0];
+
+		// Same two strings as [style*="display:none"] and [style*="display: none"]
+		var style_hidden = function(el) {
+
+			var style = el.getAttribute('style');
+
+			if(!style) { return false; }
+
+			return (style.indexOf('display:none') !== -1) || (style.indexOf('display: none') !== -1);
+		};
+
+		var filter_visible = function() { return !style_hidden(this); };
+		var filter_hidden = function() { return style_hidden(this); };
+
+		var canvas_has = function(selector) {
+
+			if(!canvas_el) { return false; }
+
+			return canvas_el.querySelector(selector) !== null;
+		};
+
+		var groups_visible = $('[id^="' + id_prefix + 'group-"]:not([data-wsf-group-hidden])', canvas);
+		var groups_hidden = $('[id^="' + id_prefix + 'group-"][data-wsf-group-hidden]', canvas);
+
+		// Group attribute selectors are not limited to the canvas
+		var groups_hidden_any = $('[id^="' + id_prefix + 'group-"][data-wsf-group-hidden]');
+
+		var sections_visible = $('[id^="' + id_prefix + 'section-"]', canvas).filter(filter_visible);
+
+		// Section attribute selectors and hidden-section validity are not limited to the canvas
+		var sections_hidden_any = $('[id^="' + id_prefix + 'section-"]').filter(filter_hidden);
+
+		var field_wrappers = $('[id^="' + id_prefix + 'field-wrapper-"]', canvas);
+		var fields_visible = field_wrappers.filter(filter_visible);
+		var fields_hidden = field_wrappers.filter(filter_hidden);
+
+		var checkbox_visible_inputs = fields_visible.find('[data-row-checkbox]').filter(filter_visible).children('input[type="checkbox"]');
+		var checkbox_hidden_inputs = field_wrappers.find('[data-row-checkbox]').filter(filter_hidden).children('input[type="checkbox"]');
+		var radio_visible_inputs = fields_visible.find('[data-row-radio]').filter(filter_visible).children('input[type="radio"]');
+		var radio_hidden_inputs = field_wrappers.find('[data-row-radio]').filter(filter_hidden).children('input[type="radio"]');
+
 		// Process attributes that should be bypassed if a field is hidden
 		var attributes = this.form_bypass_attributes();
 
@@ -1505,137 +1550,137 @@
 			// Groups
 
 			// If a group is visible, and contains fields that have a data bypass attribute, reset that attribute
-			if($('[' + attribute_bypass + '-group]', this.form_canvas_obj).length) {
+			if(canvas_has('[' + attribute_bypass + '-group]')) {
 
-				$('[id^="' + this.form_id_prefix + 'group-"]:not([data-wsf-group-hidden]) [' + attribute_bypass + '-group]:not(' + attribute_not + ')', this.form_canvas_obj).attr(attribute_source, function() { return $(this).attr(attribute_bypass + '-group'); }).removeAttr(attribute_bypass + '-group');
+				groups_visible.find('[' + attribute_bypass + '-group]:not(' + attribute_not + ')').attr(attribute_source, function() { return $(this).attr(attribute_bypass + '-group'); }).removeAttr(attribute_bypass + '-group');
 			}
 
 			// If a group is not visible, and contains validation attributes, add bypass attributes
-			if($('[' + attribute_source + ']', this.form_canvas_obj).length) {
+			if(canvas_has('[' + attribute_source + ']')) {
 
-				$('[id^="' + this.form_id_prefix + 'group-"][data-wsf-group-hidden] [' + attribute_source + ']:not(' + attribute_not + ',[' + attribute_bypass + '-group]), [id^="' + this.form_id_prefix + 'group-"][data-wsf-group-hidden] [' + attribute_source + ']:not(' + attribute_not + ',[' + attribute_bypass + '-group])').attr(attribute_bypass + '-group', function() { return ws_this.form_bypass_hidden($(this), attribute_source, attribute_replace); });
+				groups_hidden_any.find('[' + attribute_source + ']:not(' + attribute_not + ',[' + attribute_bypass + '-group])').attr(attribute_bypass + '-group', function() { return ws_this.form_bypass_hidden($(this), attribute_source, attribute_replace); });
 			}
 
 			// If a hidden field is in a hidden group, convert bypass address to group level
-			if($('[' + attribute_bypass + ']', this.form_canvas_obj).length) {
+			if(canvas_has('[' + attribute_bypass + ']')) {
 
-				$('[id^="' + this.form_id_prefix + 'group-"][data-wsf-group-hidden] [' + attribute_bypass + ']:not(' + attribute_not + '), [id^="' + this.form_id_prefix + 'group-"][data-wsf-group-hidden] [' + attribute_bypass + ']:not(' + attribute_not + ')').attr(attribute_bypass + '-group', function() { return ws_this.form_bypass_visible($(this), attribute_bypass); }).removeAttr(attribute_bypass);
+				groups_hidden_any.find('[' + attribute_bypass + ']:not(' + attribute_not + ')').attr(attribute_bypass + '-group', function() { return ws_this.form_bypass_visible($(this), attribute_bypass); }).removeAttr(attribute_bypass);
 			}
 
 			// Sections
 
 			// If a section is visible, and contains fields that have a data bypass attribute, reset that attribute
-			if($('[' + attribute_bypass + '-section]', this.form_canvas_obj).length) {
+			if(canvas_has('[' + attribute_bypass + '-section]')) {
 
-				$('[id^="' + this.form_id_prefix + 'section-"]:not([style*="display:none"],[style*="display: none"]) [' + attribute_bypass + '-section]:not(' + attribute_not + ')', this.form_canvas_obj).attr(attribute_source, function() { return $(this).attr(attribute_bypass + '-section'); }).removeAttr(attribute_bypass + '-section');
+				sections_visible.find('[' + attribute_bypass + '-section]:not(' + attribute_not + ')').attr(attribute_source, function() { return $(this).attr(attribute_bypass + '-section'); }).removeAttr(attribute_bypass + '-section');
 			}
 
 			// If a section is not visible, and contains validation attributes, add bypass attributes
-			if($('[' + attribute_source + ']', this.form_canvas_obj).length) {
+			if(canvas_has('[' + attribute_source + ']')) {
 
-				$('[id^="' + this.form_id_prefix + 'section-"][style*="display:none"] [' + attribute_source + ']:not(' + attribute_not + ',[' + attribute_bypass + '-section]), [id^="' + this.form_id_prefix + 'section-"][style*="display: none"] [' + attribute_source + ']:not(' + attribute_not + ',[' + attribute_bypass + '-section])').attr(attribute_bypass + '-section', function() { return ws_this.form_bypass_hidden($(this), attribute_source, attribute_replace); });
+				sections_hidden_any.find('[' + attribute_source + ']:not(' + attribute_not + ',[' + attribute_bypass + '-section])').attr(attribute_bypass + '-section', function() { return ws_this.form_bypass_hidden($(this), attribute_source, attribute_replace); });
 			}
 
 			// If a hidden field is in a hidden section, convert bypass address to section level
-			if($('[' + attribute_bypass + ']', this.form_canvas_obj).length) {
+			if(canvas_has('[' + attribute_bypass + ']')) {
 
-				$('[id^="' + this.form_id_prefix + 'section-"][style*="display:none"] [' + attribute_bypass + ']:not(' + attribute_not + '), [id^="' + this.form_id_prefix + 'section-"][style*="display: none"] [' + attribute_bypass + ']:not(' + attribute_not + ')').attr(attribute_bypass + '-section', function() { return ws_this.form_bypass_visible($(this), attribute_bypass); }).removeAttr(attribute_bypass);
+				sections_hidden_any.find('[' + attribute_bypass + ']:not(' + attribute_not + ')').attr(attribute_bypass + '-section', function() { return ws_this.form_bypass_visible($(this), attribute_bypass); }).removeAttr(attribute_bypass);
 			}
 
 			// Fields
 
 			// If field is visible, add validation attributes back that have a bypass data tag
-			if($('[' + attribute_bypass + ']', this.form_canvas_obj).length) {
+			if(canvas_has('[' + attribute_bypass + ']')) {
 
-				$('[id^="' + this.form_id_prefix + 'field-wrapper-"]:not([style*="display:none"],[style*="display: none"]) [' + attribute_bypass + ']:not(' + attribute_not + ')', this.form_canvas_obj).attr(attribute_source, function() { return ws_this.form_bypass_visible($(this), attribute_bypass); }).removeAttr(attribute_bypass);
+				fields_visible.find('[' + attribute_bypass + ']:not(' + attribute_not + ')').attr(attribute_source, function() { return ws_this.form_bypass_visible($(this), attribute_bypass); }).removeAttr(attribute_bypass);
 			}
 
 			// If field is not visible, add contain validation attributes, add bypass attributes
-			if($('[' + attribute_source + ']', this.form_canvas_obj).length) {
+			if(canvas_has('[' + attribute_source + ']')) {
 
-				$('[id^="' + this.form_id_prefix + 'field-wrapper-"][style*="display:none"] [' + attribute_source + ']:not(' + attribute_not + ',[' + attribute_bypass + ']), [id^="' + this.form_id_prefix + 'field-wrapper-"][style*="display: none"] [' + attribute_source + ']:not(' + attribute_not + ',[' + attribute_bypass + '])', this.form_canvas_obj).attr(attribute_bypass, function() { return ws_this.form_bypass_hidden($(this), attribute_source, attribute_replace); });
+				fields_hidden.find('[' + attribute_source + ']:not(' + attribute_not + ',[' + attribute_bypass + '])').attr(attribute_bypass, function() { return ws_this.form_bypass_hidden($(this), attribute_source, attribute_replace); });
 			}
 
 			// Rows - Checkbox
 
 			// If field is visible, add validation attributes back that have a bypass data tag
-			if($('[' + attribute_bypass + ']', this.form_canvas_obj).length) {
+			if(canvas_has('[' + attribute_bypass + ']')) {
 
-				$('[id^="' + this.form_id_prefix + 'field-wrapper-"]:not([style*="display:none"],[style*="display: none"]) [data-row-checkbox]:not([style*="display:none"],[style*="display: none"]) > input[type="checkbox"] [' + attribute_bypass + ']:not(' + attribute_not + ')', this.form_canvas_obj).attr(attribute_source, function() { return ws_this.form_bypass_visible($(this), attribute_bypass); }).removeAttr(attribute_bypass);
+				checkbox_visible_inputs.find('[' + attribute_bypass + ']:not(' + attribute_not + ')').attr(attribute_source, function() { return ws_this.form_bypass_visible($(this), attribute_bypass); }).removeAttr(attribute_bypass);
 			}
 
 			// If field is not visible, add contain validation attributes, add bypass attributes
-			if($('[' + attribute_source + ']', this.form_canvas_obj).length) {
+			if(canvas_has('[' + attribute_source + ']')) {
 
-				$('[id^="' + this.form_id_prefix + 'field-wrapper-"] [data-row-checkbox][style*="display:none"] > input[type="checkbox"][' + attribute_source + ']:not(' + attribute_not + ',[' + attribute_bypass + ']), [id^="' + this.form_id_prefix + 'field-wrapper-"] [data-row-checkbox][style*="display: none"] > input[type="checkbox"][' + attribute_source + ']:not(' + attribute_not + ',[' + attribute_bypass + '])', this.form_canvas_obj).attr(attribute_bypass, function() { return ws_this.form_bypass_hidden($(this), attribute_source, attribute_replace); });
+				checkbox_hidden_inputs.filter('[' + attribute_source + ']:not(' + attribute_not + ',[' + attribute_bypass + '])').attr(attribute_bypass, function() { return ws_this.form_bypass_hidden($(this), attribute_source, attribute_replace); });
 			}
 
 			// Rows - Radio
 
 			// If field is visible, add validation attributes back that have a bypass data tag
-			if($('[' + attribute_bypass + ']', this.form_canvas_obj).length) {
+			if(canvas_has('[' + attribute_bypass + ']')) {
 
-				$('[id^="' + this.form_id_prefix + 'field-wrapper-"]:not([style*="display:none"],[style*="display: none"]) [data-row-radio]:not([style*="display:none"],[style*="display: none"]) > input[type="radio"] [' + attribute_bypass + ']:not(' + attribute_not + ')', this.form_canvas_obj).attr(attribute_source, function() { return ws_this.form_bypass_visible($(this), attribute_bypass); }).removeAttr(attribute_bypass);
+				radio_visible_inputs.find('[' + attribute_bypass + ']:not(' + attribute_not + ')').attr(attribute_source, function() { return ws_this.form_bypass_visible($(this), attribute_bypass); }).removeAttr(attribute_bypass);
 			}
 
 			// If field is not visible, add contain validation attributes, add bypass attributes
-			if($('[' + attribute_source + ']', this.form_canvas_obj).length) {
+			if(canvas_has('[' + attribute_source + ']')) {
 
-				$('[id^="' + this.form_id_prefix + 'field-wrapper-"] [data-row-radio][style*="display:none"] > input[type="radio"][' + attribute_source + ']:not(' + attribute_not + ',[' + attribute_bypass + ']), [id^="' + this.form_id_prefix + 'field-wrapper-"] [data-row-radio][style*="display: none"] > input[type="radio"][' + attribute_source + ']:not(' + attribute_not + ',[' + attribute_bypass + '])', this.form_canvas_obj).attr(attribute_bypass, function() { return ws_this.form_bypass_hidden($(this), attribute_source, attribute_replace); });
+				radio_hidden_inputs.filter('[' + attribute_source + ']:not(' + attribute_not + ',[' + attribute_bypass + '])').attr(attribute_bypass, function() { return ws_this.form_bypass_hidden($(this), attribute_source, attribute_replace); });
 			}
 		}
 
 		// Process custom validity messages - Groups
-		$('[id^="' + this.form_id_prefix + 'group-"]:not([data-wsf-group-hidden])', this.form_canvas_obj).find('[name]:not([type="hidden"]),[data-static],[data-recaptcha],[data-hcaptcha],[data-turnstile],[data-captchafox]').each(function() {
+		groups_visible.find('[name]:not([type="hidden"]),[data-static],[data-recaptcha],[data-hcaptcha],[data-turnstile],[data-captchafox]').each(function() {
 
 			ws_this.form_bypass_process($(this), '-group', false);
 		});
 
-		$('[id^="' + this.form_id_prefix + 'group-"][data-wsf-group-hidden]', this.form_canvas_obj).find('[name]:not([type="hidden"]),[data-static],[data-recaptcha],[data-hcaptcha],[data-turnstile],[data-captchafox]').each(function() {
+		groups_hidden.find('[name]:not([type="hidden"]),[data-static],[data-recaptcha],[data-hcaptcha],[data-turnstile],[data-captchafox]').each(function() {
 
 			ws_this.form_bypass_process($(this), '-group', true);
 		});
 
 		// Process custom validity messages - Sections
-		$('[id^="' + this.form_id_prefix + 'section-"]:not([style*="display:none"],[style*="display: none"])', this.form_canvas_obj).find('[name]:not([type="hidden"],[data-hidden-group]),[data-static],[data-recaptcha],[data-hcaptcha],[data-turnstile],[data-captchafox]').each(function() {
+		sections_visible.find('[name]:not([type="hidden"],[data-hidden-group]),[data-static],[data-recaptcha],[data-hcaptcha],[data-turnstile],[data-captchafox]').each(function() {
 
 			ws_this.form_bypass_process($(this), '-section', false);
 		});
 
-		$('[id^="' + this.form_id_prefix + 'section-"][style*="display:none"], [id^="' + this.form_id_prefix + 'section-"][style*="display: none"]').find('[name]:not([type="hidden"]),[data-static],[data-recaptcha],[data-hcaptcha],[data-turnstile],[data-captchafox]').each(function() {
+		sections_hidden_any.find('[name]:not([type="hidden"]),[data-static],[data-recaptcha],[data-hcaptcha],[data-turnstile],[data-captchafox]').each(function() {
 
 			ws_this.form_bypass_process($(this), '-section', true);
 		});
 
 		// Process custom validity messages - Fields
-		$('[id^="' + this.form_id_prefix + 'field-wrapper-"]:not([style*="display:none"],[style*="display: none"])', this.form_canvas_obj).find('[name]:not([type="hidden"],[data-hidden-section],[data-hidden-group]),[data-static],[data-recaptcha],[data-hcaptcha],[data-turnstile],[data-captchafox]').each(function() {
+		fields_visible.find('[name]:not([type="hidden"],[data-hidden-section],[data-hidden-group]),[data-static],[data-recaptcha],[data-hcaptcha],[data-turnstile],[data-captchafox]').each(function() {
 
 			ws_this.form_bypass_process($(this), '', false);
 		});
 
-		$('[id^="' + this.form_id_prefix + 'field-wrapper-"][style*="display:none"], [id^="' + this.form_id_prefix + 'field-wrapper-"][style*="display: none"]', this.form_canvas_obj).find('[name]:not([type="hidden"]),[data-static],[data-recaptcha],[data-hcaptcha],[data-turnstile],[data-captchafox]').each(function() {
+		fields_hidden.find('[name]:not([type="hidden"]),[data-static],[data-recaptcha],[data-hcaptcha],[data-turnstile],[data-captchafox]').each(function() {
 
 			ws_this.form_bypass_process($(this), '', true);
 		});
 
 		// Process custom validity messages - Rows - Checkbox
-		$('[id^="' + this.form_id_prefix + 'field-wrapper-"]:not([style*="display:none"],[style*="display: none"]) [data-row-checkbox]:not([style*="display:none"],[style*="display: none"]) input[type="checkbox"]', this.form_canvas_obj).each(function() {
+		fields_visible.find('[data-row-checkbox]').filter(filter_visible).find('input[type="checkbox"]').each(function() {
 
 			ws_this.form_bypass_process($(this), '', false);
 		});
 
-		$('[id^="' + this.form_id_prefix + 'field-wrapper-"] [data-row-checkbox][style*="display:none"] input[type="checkbox"], [id^="' + this.form_id_prefix + 'field-wrapper-"] [data-row-checkbox][style*="display: none"] input[type="checkbox"]', this.form_canvas_obj).each(function() {
+		field_wrappers.find('[data-row-checkbox]').filter(filter_hidden).find('input[type="checkbox"]').each(function() {
 
 			ws_this.form_bypass_process($(this), '', true);
 		});
 
 		// Process custom validity messages - Rows - Radio
-		$('[id^="' + this.form_id_prefix + 'field-wrapper-"]:not([style*="display:none"],[style*="display: none"]) [data-row-radio]:not([style*="display:none"],[style*="display: none"]) input[type="radio"]', this.form_canvas_obj).each(function() {
+		fields_visible.find('[data-row-radio]').filter(filter_visible).find('input[type="radio"]').each(function() {
 
 			ws_this.form_bypass_process($(this), '', false);
 		});
 
-		$('[id^="' + this.form_id_prefix + 'field-wrapper-"] [data-row-radio][style*="display:none"] input[type="radio"], [id^="' + this.form_id_prefix + 'field-wrapper-"] [data-row-radio][style*="display: none"] input[type="radio"]', this.form_canvas_obj).each(function() {
+		field_wrappers.find('[data-row-radio]').filter(filter_hidden).find('input[type="radio"]').each(function() {
 
 			ws_this.form_bypass_process($(this), '', true);
 		});
@@ -2073,66 +2118,121 @@
 		return form_validated;
 	}
 
+	// True when a field with events still needs binding
+	$.WS_Form.prototype.form_validate_real_time_bind_required = function() {
+
+		var ws_this = this;
+		var prefix = ws_form_settings.field_prefix;
+
+		var unbound = $('[name^="' + this.esc_selector(prefix) + '"]:not([data-init-validate-real-time])', this.form_canvas_obj);
+
+		if(!unbound.length) { return false; }
+
+		var required = false;
+
+		unbound.each(function() {
+
+			var name = $(this).attr('name');
+
+			if((typeof name !== 'string') || (name.indexOf(prefix) !== 0)) { return; }
+
+			var id_match = name.substring(prefix.length).match(/^(\d+)/);
+
+			if(!id_match) { return; }
+
+			var field_id = parseInt(id_match[1], 10);
+			var after = name.charAt(prefix.length + id_match[1].length);
+
+			// field_123, field_123[2], field_123[]
+			if((after !== '') && (after !== '[')) { return; }
+
+			if(typeof ws_this.field_data_cache[field_id] === 'undefined') { return; }
+
+			var field_type = ws_this.field_data_cache[field_id].type;
+			var field_type_config = $.WS_Form.field_type_cache[field_type];
+
+			// Missing config still needs the original loop
+			if(typeof field_type_config === 'undefined') {
+
+				required = true;
+				return false;
+			}
+
+			// Progress and meter have a name and no events
+			if(typeof field_type_config.events === 'undefined') { return; }
+
+			required = true;
+			return false;
+		});
+
+		return required;
+	}
+
 	// Form - Validate - Real time
 	$.WS_Form.prototype.form_validate_real_time = function() {
 
 		var ws_this = this;
 
-		// Set up form validation events
-		for(var field_index in this.field_data_cache) {
+		// Bind once. Later calls skip the field search.
+		if(this.form_validate_real_time_bind_required()) {
 
-			if(!this.field_data_cache.hasOwnProperty(field_index)) { continue; }
+			// Set up form validation events
+			for(var field_index in this.field_data_cache) {
 
-			var field_type = this.field_data_cache[field_index].type;
-			var field_type_config = $.WS_Form.field_type_cache[field_type];
+				if(!this.field_data_cache.hasOwnProperty(field_index)) { continue; }
 
-			// Get events
-			if(typeof field_type_config.events === 'undefined') { continue; }
-			var form_validate_event = field_type_config.events.event;
+				var field_type = this.field_data_cache[field_index].type;
+				var field_type_config = $.WS_Form.field_type_cache[field_type];
 
-			// Get field ID
-			var field_id = this.field_data_cache[field_index].id;
+				// Get events
+				if(typeof field_type_config.events === 'undefined') { continue; }
+				var form_validate_event = field_type_config.events.event;
 
-			// Check to see if this field is submitted as an array
-			var submit_array = (typeof field_type_config.submit_array !== 'undefined') ? field_type_config.submit_array : false;
+				// Get field ID
+				var field_id = this.field_data_cache[field_index].id;
 
-			// Check to see if field is in a repeatable section
-			var field_wrapper = $('div[data-type][data-id="' + this.esc_selector(field_id) + '"],input[type="hidden"][data-id-hidden="' + this.esc_selector(field_id) + '"]', this.form_canvas_obj);
+				// Check to see if this field is submitted as an array
+				var submit_array = (typeof field_type_config.submit_array !== 'undefined') ? field_type_config.submit_array : false;
 
-			// Run through each wrapper found (there might be repeatables)
-			field_wrapper.each(function() {
+				// Check to see if field is in a repeatable section
+				var field_wrapper = $('div[data-type][data-id="' + this.esc_selector(field_id) + '"],input[type="hidden"][data-id-hidden="' + this.esc_selector(field_id) + '"]', this.form_canvas_obj);
 
-				// Determine section repeatable suffix
-				var section_repeatable_index = $(this).attr('data-repeatable-index');
-				var section_repeatable_suffix = (section_repeatable_index > 0) ? '[' + section_repeatable_index + ']' : '';
+				// Run through each wrapper found (there might be repeatables)
+				field_wrapper.each(function() {
 
-				// Build field selector
-				var field_selector = ((field_type === 'hidden') ? 'input[type="hidden"]' : '') + '[name="' + ws_this.esc_selector(ws_form_settings.field_prefix + field_id + section_repeatable_suffix) + (submit_array ? '[]' : '') + '"]:not([data-init-validate-real-time])';
+					// Determine section repeatable suffix
+					var section_repeatable_index = $(this).attr('data-repeatable-index');
+					var section_repeatable_suffix = (section_repeatable_index > 0) ? '[' + section_repeatable_index + ']' : '';
 
-				// Get field object
-				var field_obj = (field_type === 'hidden') ? $(field_selector, ws_this.form_canvas_obj) : $(field_selector, $(this));
+					// Build field selector
+					var field_selector = ((field_type === 'hidden') ? 'input[type="hidden"]' : '') + '[name="' + ws_this.esc_selector(ws_form_settings.field_prefix + field_id + section_repeatable_suffix) + (submit_array ? '[]' : '') + '"]:not([data-init-validate-real-time])';
 
-				if(field_obj.length) {
+					// Get field object
+					var field_obj = (field_type === 'hidden') ? $(field_selector, ws_this.form_canvas_obj) : $(field_selector, $(this));
 
-					// Flag so it only initializes once
-					field_obj.attr('data-init-validate-real-time', '');
+					if(field_obj.length) {
 
-					// Check if field should be bypassed
-					var event_validate_bypass = (typeof field_type_config.event_validate_bypass !== 'undefined') ? field_type_config.event_validate_bypass : false;
+						// Flag so it only initializes once
+						field_obj.attr('data-init-validate-real-time', '');
 
-					// Create event (Also run on blur, this prevents the mask component from causing false validation results)
-					field_obj.on(form_validate_event + ' blur', function(e) {
+						// Check if field should be bypassed
+						var event_validate_bypass = (typeof field_type_config.event_validate_bypass !== 'undefined') ? field_type_config.event_validate_bypass : false;
 
-						// Form validation
-						if(!event_validate_bypass) {
+						// Create event (Also run on blur, this prevents the mask component from causing false validation results)
+						field_obj.on(form_validate_event + ' blur', function(e) {
 
-							// Run validate real time processing
-							ws_this.form_validate_real_time_process(false, false);
-						}
+							// Form validation
+							if(!event_validate_bypass) {
 
-					});
-				}
-			});
+								// Run validate real time processing
+								ws_this.form_validate_real_time_process(false, false);
+							}
+
+						});
+					}
+				});
+			}
+
 		}
 
 		// Inline validation on change - Sections

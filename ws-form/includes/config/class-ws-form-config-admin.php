@@ -836,6 +836,9 @@
 					'diagnostics'							=>	__('Diagnostics', 'ws-form'),
 					'diagnostics_running'					=>	__('Running checks...', 'ws-form'),
 					'diagnostics_running_label'				=>	__('Running...', 'ws-form'),
+					'diagnostics_preparing'					=>	__('Preparing the test...', 'ws-form'),
+					'diagnostics_preparing_note'			=>	__('This will only take a moment.', 'ws-form'),
+					'diagnostics_preparing_label'			=>	__('Preparing...', 'ws-form'),
 					'diagnostics_done'						=>	__('Checks finished.', 'ws-form'),
 					'diagnostics_waiting'					=>	__('Waiting', 'ws-form'),
 					'diagnostics_checking'					=>	__('Checking...', 'ws-form'),
@@ -870,46 +873,32 @@
 					'diagnostics_id'						=>	__('ID: %s', 'ws-form'),
 					'diagnostics_report_form'				=>	__('Form', 'ws-form'),
 					'diagnostics_report_summary'			=>	__('Summary', 'ws-form'),
+					'diagnostics_report_version'			=>	__('Version', 'ws-form'),
+					'diagnostics_report_draft'				=>	__('Draft', 'ws-form'),
 
 					// Search
 					'field_search'							=>	__('Field search...', 'ws-form'),
 					'field_selector_hint'					=>	__('Click or drag a field', 'ws-form'),
 					'section_search'						=>	__('Section search...', 'ws-form'),
 
-					'sidebar_upgrade_title'			=>	__('Ready for More?', 'ws-form'),
 					'sidebar_upgrade_button'		=>	__('Upgrade', 'ws-form'),
-					'field_selector_upgrade'		=>	__('65+ field types, Conditional Logic, 110+ integrations, and more.', 'ws-form'),
-					'section_selector_upgrade'		=>	__('More sections, conditional logic & more', 'ws-form'),
-					'action_upgrade'				=>	__('More actions. More automation. More possibilities.', 'ws-form'),
-					'diagnostics_email_upgrade'		=>	__('Check From address DNS and email delivery with WS Form PRO.', 'ws-form'),
+					'field_selector_upgrade_title'	=>	__('Build Without Limits', 'ws-form'),
+					'field_selector_upgrade'		=>	__('Explore 65+ field types and create even more powerful forms.', 'ws-form'),
+					'field_selector_upgrade_explore'	=>	__('Explore Field Types', 'ws-form'),
+					'action_upgrade_title'			=>	__('Automate More', 'ws-form'),
+					'action_upgrade'				=>	__('Connect your forms to 120+ integrations and automate everyday tasks.', 'ws-form'),
+					'action_upgrade_explore'		=>	__('Explore Integrations', 'ws-form'),
+					'diagnostics_email_upgrade_title'	=>	__('Avoid Losing Valuable Leads', 'ws-form'),
+					'diagnostics_email_upgrade'		=>	__('Identify email delivery issues before they cost you business with end-to-end email testing in WS Form PRO.', 'ws-form'),
 
 					'upgrade_to_pro'				=>	__('Upgrade', 'ws-form'),
 					'calc_upgrade_title'			=>	__('Calculated Fields', 'ws-form'),
-					'conditional_upgrade_message'	=>	implode("\n\n", array(
-
-						sprintf(
-
-							/* translators: %1$s/%2$s: Opening/closing <strong> tags */
-							__('%1$sConditional Logic Is a PRO Feature%2$s', 'ws-form'),
-							'<strong>',
-							'</strong>'
-						),
-						sprintf(
-
-							/* translators: %1$s/%2$s: Opening/closing <strong> tags around WS Form PRO */
-							__('Conditional Logic is available in %1$sWS Form PRO%2$s and lets you create smart, interactive forms that adapt as people complete them.', 'ws-form'),
-							'<strong>',
-							'</strong>'
-						),
-						__('Show or hide fields, skip irrelevant questions, trigger actions based on user input, and build more intuitive form experiences without writing code.', 'ws-form'),
-						sprintf(
-
-							/* translators: %1$s/%2$s: Opening/closing <strong> tags around WS Form PRO */
-							__('Upgrade to %1$sWS Form PRO%2$s to unlock Conditional Logic and many more advanced features.', 'ws-form'),
-							'<strong>',
-							'</strong>'
-						)
-					)),
+					'conditional_upgrade_title'		=>	__('Go Beyond Show and Hide', 'ws-form'),
+					'conditional_upgrade_message'	=>	__('Create intelligent, interactive forms with powerful IF/THEN/ELSE conditional logic. Control how your forms look, behave and respond, all without writing code.', 'ws-form'),
+					'conditional_upgrade_feature_1'	=>	__('Combine unlimited conditions with AND/OR logic.', 'ws-form'),
+					'conditional_upgrade_feature_2'	=>	__('Dynamically control fields, sections, tabs, values and validation.', 'ws-form'),
+					'conditional_upgrade_feature_3'	=>	__('Trigger actions, calculations, integrations and custom JavaScript.', 'ws-form'),
+					'conditional_upgrade_explore'	=>	__('Explore Conditional Logic', 'ws-form'),
 					'calc_upgrade_message'			=>	implode("\n\n", array(
 
 						sprintf(

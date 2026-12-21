@@ -608,8 +608,8 @@
 							'%s <strong>%s</strong>',
 
 							WS_Form_Common::styler_enabled()
-								? __('If enabled, form and style deletions can be made by AI clients.', 'ws-form')
-								: __('If enabled, form deletions can be made by AI clients.', 'ws-form'),
+								? __('If enabled, AI clients can delete forms, styles, and form structure (tabs, sections, fields, actions, and conditionals).', 'ws-form')
+								: __('If enabled, AI clients can delete forms and form structure (tabs, sections, fields, actions, and conditionals).', 'ws-form'),
 
 							__('Use at your own risk!', 'ws-form')
 						),
@@ -622,7 +622,7 @@
 					'heading'	=>	__('Abilities API', 'ws-form'),
 					'learn_more'	=>	'/knowledgebase/abilities/',
 
-					'message'	=>	esc_html__('Registers WS Form abilities with the WordPress Abilities API.', 'ws-form'),
+					'message'	=>	esc_html__('Registers WS Form abilities with the WordPress Abilities API.', 'ws-form') . ' ' . esc_html__('A running MCP server process keeps the AI settings and tool list from when it started until that process is restarted.', 'ws-form'),
 
 					'fields'	=>	$abilities_api_fields
 				);
@@ -649,6 +649,7 @@
 							'label'		=>	__('Enable', 'ws-form'),
 							'type'		=>	'checkbox',
 							'admin'		=>	true,
+							'help'		=>	__('A running MCP server process keeps the AI settings and tool list from when it started until that process is restarted.', 'ws-form'),
 						),
 
 						'mcp_adapter_url'	=>	array(
@@ -697,6 +698,43 @@
 
 					'label'		=>	__('Spam Protection', 'ws-form'),
 					'groups'	=>	array(
+
+						'turnstile'	=>	array(
+
+							'heading'	=>	'Turnstile',
+							'learn_more'	=>	'/knowledgebase/turnstile/',
+							'fields'	=>	array(
+
+								'turnstile_site_key' => array(
+
+									'label'		=>	__('Site Key', 'ws-form'),
+									'type'		=>	'key',
+									'help'		=>	esc_html(sprintf(
+
+										/* translators: %s: Brand name */
+										__('%s site key.', 'ws-form'),
+										'Turnstile'
+									)),
+									'default'		=>	'',
+									'admin'			=>	true,
+									'public'		=>	true
+								),
+
+								'turnstile_secret_key' => array(
+
+									'label'		=>	__('Secret Key', 'ws-form'),
+									'type'		=>	'key',
+									'help'		=>	esc_html(sprintf(
+
+										/* translators: %s: Brand name */
+										__('%s secret key.', 'ws-form'),
+										'Turnstile'
+									)),
+									'default'		=>	'',
+									'admin'			=>	true
+								)
+							)
+						),
 
 						'recaptcha'	=>	array(
 
@@ -780,43 +818,6 @@
 										/* translators: %s: Brand name */
 										__('%s secret key.', 'ws-form'),
 										'hCaptcha'
-									)),
-									'default'		=>	'',
-									'admin'			=>	true
-								)
-							)
-						),
-
-						'turnstile'	=>	array(
-
-							'heading'	=>	'Turnstile',
-							'learn_more'	=>	'/knowledgebase/turnstile/',
-							'fields'	=>	array(
-
-								'turnstile_site_key' => array(
-
-									'label'		=>	__('Site Key', 'ws-form'),
-									'type'		=>	'key',
-									'help'		=>	esc_html(sprintf(
-
-										/* translators: %s: Brand name */
-										__('%s site key.', 'ws-form'),
-										'Turnstile'
-									)),
-									'default'		=>	'',
-									'admin'			=>	true,
-									'public'		=>	true
-								),
-
-								'turnstile_secret_key' => array(
-
-									'label'		=>	__('Secret Key', 'ws-form'),
-									'type'		=>	'key',
-									'help'		=>	esc_html(sprintf(
-
-										/* translators: %s: Brand name */
-										__('%s secret key.', 'ws-form'),
-										'Turnstile'
 									)),
 									'default'		=>	'',
 									'admin'			=>	true

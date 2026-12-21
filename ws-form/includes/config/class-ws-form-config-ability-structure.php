@@ -24,6 +24,15 @@
 				return $ws_form_ability->permission_callback( 'read_form' );
 			};
 
+			$delete_permission = function() use ( $ws_form_ability ) {
+
+				return (
+
+					WS_Form_Common::option_get( 'abilities_api_delete_form', false ) &&
+					$ws_form_ability->permission_callback( 'edit_form' )
+				);
+			};
+
 			$mcp_tool = function($priority = 2.0, $destructive = false, $read_only = false) {
 
 				return array(
@@ -324,9 +333,9 @@
 				WS_FORM_ABILITY_API_NAMESPACE . 'tab-delete' => array(
 
 					'label' => __('Delete tab', 'ws-form'),
-					'description' => __('Permanently delete a tab and its sections/fields. Cannot delete the last tab on a form. Use the tabs tool to get tab IDs.', 'ws-form'),
+					'description' => __('Permanently delete a tab and its sections/fields. Cannot delete the last tab on a form. Use the tabs tool to get tab IDs. Requires Allow Deletes.', 'ws-form'),
 					'category' => 'ws-form',
-					'permission_callback' => $edit_permission,
+					'permission_callback' => $delete_permission,
 					'input_schema' => array(
 
 						'type' => 'object',
@@ -480,9 +489,9 @@
 				WS_FORM_ABILITY_API_NAMESPACE . 'section-delete' => array(
 
 					'label' => __('Delete section', 'ws-form'),
-					'description' => __('Permanently delete a section and its fields. Cannot delete the last section on a tab. Use the sections tool to get section IDs.', 'ws-form'),
+					'description' => __('Permanently delete a section and its fields. Cannot delete the last section on a tab. Use the sections tool to get section IDs. Requires Allow Deletes.', 'ws-form'),
 					'category' => 'ws-form',
-					'permission_callback' => $edit_permission,
+					'permission_callback' => $delete_permission,
 					'input_schema' => array(
 
 						'type' => 'object',

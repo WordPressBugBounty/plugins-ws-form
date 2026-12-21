@@ -4537,17 +4537,11 @@ msgstr ""
 msgid "Week"
 msgstr ""
 
-#: includes/class-ws-form-common.php:5923
-msgid "Copy Report"
-msgstr ""
 
 #: includes/class-ws-form-common.php:5924
 msgid "Copied!"
 msgstr ""
 
-#: includes/class-ws-form-common.php:5934
-msgid "Download Report"
-msgstr ""
 
 #: includes/class-ws-form-common.php:5968
 msgid "Show plugins"
@@ -14008,10 +14002,6 @@ msgstr ""
 msgid "Delete tab"
 msgstr ""
 
-#: includes/config/class-ws-form-config-ability-structure.php:327
-msgid "Permanently delete a tab and its sections/fields. Cannot delete the last tab on a form. Use the tabs tool to get tab IDs."
-msgstr ""
-
 #: includes/config/class-ws-form-config-ability-structure.php:362
 msgid "Add section"
 msgstr ""
@@ -14028,16 +14018,8 @@ msgstr ""
 msgid "Delete section"
 msgstr ""
 
-#: includes/config/class-ws-form-config-ability-structure.php:483
-msgid "Permanently delete a section and its fields. Cannot delete the last section on a tab. Use the sections tool to get section IDs."
-msgstr ""
-
 #: includes/config/class-ws-form-config-ability-structure.php:522
 msgid "List actions"
-msgstr ""
-
-#: includes/config/class-ws-form-config-ability-structure.php:523
-msgid "Returns form actions (including Send Email notifications) with row_id, index, type id, label, and meta_summary. Prefer row_id for action-update and action-delete. Form notifications are Send Email actions, not form settings."
 msgstr ""
 
 #: includes/config/class-ws-form-config-ability-structure.php:565
@@ -14060,16 +14042,8 @@ msgstr ""
 msgid "Delete action"
 msgstr ""
 
-#: includes/config/class-ws-form-config-ability-structure.php:672
-msgid "Delete an action by row_id (preferred), index, or unique label_match. Cannot delete the last email, message, or database action."
-msgstr ""
-
 #: includes/config/class-ws-form-config-ability-structure.php:707
 msgid "List conditionals"
-msgstr ""
-
-#: includes/config/class-ws-form-config-ability-structure.php:708
-msgid "Returns form conditionals with row_id, index, label, and a short IF/THEN summary. Prefer row_id for conditional-update and conditional-delete."
 msgstr ""
 
 #: includes/config/class-ws-form-config-ability-structure.php:749
@@ -14092,16 +14066,8 @@ msgstr ""
 msgid "Delete conditional"
 msgstr ""
 
-#: includes/config/class-ws-form-config-ability-structure.php:836
-msgid "Delete a conditional by row_id (preferred), index, or unique label_match. Use the conditionals tool first."
-msgstr ""
-
 #: includes/config/class-ws-form-config-ability.php:27
 msgid "List forms"
-msgstr ""
-
-#: includes/config/class-ws-form-config-ability.php:28
-msgid "Returns a list of forms in WS Form. Each form includes folder_id. 0 means the form is not in a folder. Pass folder_id to list only the forms assigned to that folder. Omit folder_id to list every form. A parent folder does not include forms in its subfolders."
 msgstr ""
 
 #: includes/config/class-ws-form-config-ability.php:134
@@ -14184,10 +14150,6 @@ msgstr ""
 msgid "Update a form from a JSON string"
 msgstr ""
 
-#: includes/config/class-ws-form-config-ability.php:754
-msgid "Use this tool to modify an existing form using JSON from form-get-json. Prefer field-update for single-field label or meta changes. Use this tool to add or edit form email notifications by updating the actions array (Send Email actions). Notifications are not in form settings. To email the person completing the form, set an email action meta.to to #field(id) for their email field. To add a new field, use field-add instead. Keep the same groups/sections/fields structure. When actions or conditionals are included, they replace the form actions or conditionals."
-msgstr ""
-
 #: includes/config/class-ws-form-config-ability.php:839
 msgid "Publish form"
 msgstr ""
@@ -14208,16 +14170,8 @@ msgstr ""
 msgid "Lock form"
 msgstr ""
 
-#: includes/config/class-ws-form-config-ability.php:950
-msgid "Lock a form by ID so it cannot be edited. Unlock is a separate action."
-msgstr ""
-
 #: includes/config/class-ws-form-config-ability.php:1010
 msgid "Unlock form"
-msgstr ""
-
-#: includes/config/class-ws-form-config-ability.php:1011
-msgid "Unlock a form by ID so it can be edited again."
 msgstr ""
 
 #: includes/config/class-ws-form-config-ability.php:1071
@@ -14246,10 +14200,6 @@ msgstr ""
 
 #: includes/config/class-ws-form-config-ability.php:1268
 msgid "Get statistical data about a form by ID"
-msgstr ""
-
-#: includes/config/class-ws-form-config-ability.php:1269
-msgid "Returns statistical data about a form by ID including total views, saves, submissions, daily figures, as well as the total number of submission records and how many of those are unread."
 msgstr ""
 
 #: includes/config/class-ws-form-config-ability.php:1417
@@ -14330,10 +14280,6 @@ msgstr ""
 
 #: includes/config/class-ws-form-config-ability.php:2613
 msgid "Delete field"
-msgstr ""
-
-#: includes/config/class-ws-form-config-ability.php:2614
-msgid "Use this tool to delete a field from a form."
 msgstr ""
 
 #: includes/config/class-ws-form-config-ability.php:2698
@@ -15168,25 +15114,9 @@ msgstr ""
 msgid "Section search..."
 msgstr ""
 
-#: includes/config/class-ws-form-config-admin.php:1046
-msgid "Ready for More?"
-msgstr ""
-
 #: includes/config/class-ws-form-config-admin.php:1047
 #: includes/config/class-ws-form-config-admin.php:1052
 msgid "Upgrade"
-msgstr ""
-
-#: includes/config/class-ws-form-config-admin.php:1048
-msgid "65+ field types, Conditional Logic, 110+ integrations, and more."
-msgstr ""
-
-#: includes/config/class-ws-form-config-admin.php:1049
-msgid "More sections, conditional logic & more"
-msgstr ""
-
-#: includes/config/class-ws-form-config-admin.php:1050
-msgid "More actions. More automation. More possibilities."
 msgstr ""
 
 #: includes/config/class-ws-form-config-admin.php:1053
@@ -15272,7 +15202,7 @@ msgid "Case Sensitive"
 msgstr ""
 
 #: includes/config/class-ws-form-config-admin.php:1123
-msgid "Hold ⌘ (Mac) or CTRL (PC) for multiple."
+msgid "Click a row to add or remove it. Shift-click to select a range."
 msgstr ""
 
 #: includes/config/class-ws-form-config-admin.php:1124
@@ -17483,14 +17413,6 @@ msgstr ""
 
 #: includes/config/class-ws-form-config-option.php:807
 msgid "Allow Deletes"
-msgstr ""
-
-#: includes/config/class-ws-form-config-option.php:815
-msgid "If enabled, form and style deletions can be made by AI clients."
-msgstr ""
-
-#: includes/config/class-ws-form-config-option.php:816
-msgid "If enabled, form deletions can be made by AI clients."
 msgstr ""
 
 #: includes/config/class-ws-form-config-option.php:826
@@ -22981,7 +22903,7 @@ msgstr ""
 msgid "Form diagnostics"
 msgstr ""
 
-msgid "Runs the diagnostics for a form and returns the results as JSON. It may send one test email per Send Email action. A cached delivery result is reused for 12 hours."
+msgid "Runs the diagnostics for the published form and returns the results as JSON. It may send one test email per Send Email action. A cached delivery result is reused for 12 hours."
 msgstr ""
 
 #. translators: %s: Error message
@@ -23194,4 +23116,258 @@ msgstr ""
 #. translators: 1: Condition row label, 2: Then or Else, 3: Action name (e.g. Set custom validity)
 #: includes/core/class-ws-form-translate.php:1121
 msgid "Condition: %1$s - %2$s: %3$s"
+msgstr ""
+
+msgid "Preparing the test..."
+msgstr ""
+
+msgid "This will only take a moment."
+msgstr ""
+
+msgid "Preparing..."
+msgstr ""
+
+msgid "This form has not been published."
+msgstr ""
+
+msgid "This form has unpublished changes."
+msgstr ""
+
+msgid "This form is published."
+msgstr ""
+
+msgid "This submission is not saved and is not sent to an action."
+msgstr ""
+
+msgid "This submission is saved or sent."
+msgstr ""
+
+msgid "The From address uses a form field. Use an address on your domain, and put the field in Reply To."
+msgstr ""
+
+msgid "Use Reply To"
+msgstr ""
+
+msgid "Skipped because the From address uses a form field."
+msgstr ""
+
+msgid "To set up a captcha, first enter your keys in the global settings."
+msgstr ""
+
+msgid "Conditions and Statements"
+msgstr ""
+
+msgid "No conditional logic."
+msgstr ""
+
+msgid "All conditions and statements are configured correctly."
+msgstr ""
+
+msgid "Edit Action"
+msgstr ""
+
+#. translators: %s: Action label
+msgid "Edit Action: %s"
+msgstr ""
+
+msgid "Edit Condition"
+msgstr ""
+
+#. translators: %s: Conditional label
+msgid "Edit Condition: %s"
+msgstr ""
+
+msgid "Some conditions or statements need attention."
+msgstr ""
+
+msgid "Conditional data could not be read"
+msgstr ""
+
+msgid "No conditions"
+msgstr ""
+
+msgid "No statements"
+msgstr ""
+
+msgid "Object not selected"
+msgstr ""
+
+msgid "Object not found"
+msgstr ""
+
+msgid "Action is disabled"
+msgstr ""
+
+msgid "Variable not set"
+msgstr ""
+
+msgid "Event or logic not selected"
+msgstr ""
+
+msgid "Event or logic not available"
+msgstr ""
+
+msgid "Action not selected"
+msgstr ""
+
+msgid "Action not available"
+msgstr ""
+
+msgid "Not found: %s"
+msgstr ""
+
+msgid "Field to match not selected"
+msgstr ""
+
+msgid "Value must be a number"
+msgstr ""
+
+msgid "Value not selected"
+msgstr ""
+
+msgid "Value is empty"
+msgstr ""
+
+msgid "Row not selected"
+msgstr ""
+
+msgid "Row not found"
+msgstr ""
+
+msgid "No actions to check."
+msgstr ""
+
+msgid "All action settings reference fields and sections that exist."
+msgstr ""
+
+msgid "Some actions reference fields or sections that no longer exist."
+msgstr ""
+
+msgid "This form has conditionals that cannot be edited through JSON. Include them unchanged from form-get-json, or remove them with conditional-delete."
+msgstr ""
+
+msgid "This conditional cannot be edited through JSON. Remove it with conditional-delete."
+msgstr ""
+
+msgid "Conditional data cannot be edited through JSON."
+msgstr ""
+
+msgid "IF condition cannot be edited through JSON."
+msgstr ""
+
+msgid "IF object %s cannot be edited through JSON."
+msgstr ""
+
+msgid "IF logic %s cannot be edited through JSON."
+msgstr ""
+
+msgid "Conditional has no IF conditions that can be edited through JSON."
+msgstr ""
+
+msgid "Conditional has no THEN actions that can be edited through JSON."
+msgstr ""
+
+msgid "THEN action %s cannot be edited through JSON."
+msgstr ""
+
+msgid "THEN action cannot be edited through JSON."
+msgstr ""
+
+msgid "ELSE action %s cannot be edited through JSON."
+msgstr ""
+
+msgid "ELSE action cannot be edited through JSON."
+msgstr ""
+
+msgid "%s is not configured. Add the site key and secret key in WS Form settings."
+msgstr ""
+
+msgid "Use this tool to modify an existing form using JSON from form-get-json. Prefer field-update for single-field label or meta changes. Use this tool to add or edit form email notifications by updating the actions array (Send Email actions). Notifications are not in form settings. To email the person completing the form, set an email action meta.to to #field(id) for their email field. To add a new field, use field-add instead. Keep the same groups/sections/fields structure. When actions or conditionals are included, they replace the form actions or conditionals. Conditionals with supported set to false must be included unchanged."
+msgstr ""
+
+msgid "Returns every form conditional with row_id, index, label, and a short IF/THEN summary. Rules that cannot be edited through JSON are included with supported set to false. Prefer row_id for conditional-update and conditional-delete."
+msgstr ""
+
+msgid "Returns form actions (including Send Email notifications) with row_id, index, type id, label, and meta_summary. Email actions include to, subject, and message_length instead of the message body. Use form-get-json for the message. Prefer row_id for action-update and action-delete. Form notifications are Send Email actions, not form settings."
+msgstr ""
+
+msgid "Permanently delete a tab and its sections/fields. Cannot delete the last tab on a form. Use the tabs tool to get tab IDs. Requires Allow Deletes."
+msgstr ""
+
+msgid "Permanently delete a section and its fields. Cannot delete the last section on a tab. Use the sections tool to get section IDs. Requires Allow Deletes."
+msgstr ""
+
+msgid "Delete an action by row_id (preferred), index, or unique label_match. Cannot delete the last email, message, or database action. Requires Allow Deletes."
+msgstr ""
+
+msgid "Delete a conditional by row_id (preferred), index, or unique label_match. Use the conditionals tool first. Requires Allow Deletes."
+msgstr ""
+
+msgid "Use this tool to delete a field from a form. Requires Allow Deletes."
+msgstr ""
+
+msgid "If enabled, AI clients can delete forms, styles, and form structure (tabs, sections, fields, actions, and conditionals)."
+msgstr ""
+
+msgid "If enabled, AI clients can delete forms and form structure (tabs, sections, fields, actions, and conditionals)."
+msgstr ""
+
+msgid "Returns a list of forms in WS Form. Each form includes folder_id and spam protection (honeypot, random text, spam threshold, and captcha field types). 0 means the form is not in a folder. Pass folder_id to list only the forms assigned to that folder. Omit folder_id to list every form. A parent folder does not include forms in its subfolders."
+msgstr ""
+
+msgid "Returns statistical data about a form by ID including total views, saves, submissions, and how many submission records are unread. Daily figures are included only when date_from or date_to is set. With no dates, totals are returned and daily is empty."
+msgstr ""
+
+msgid "Lock a form by ID so it cannot be edited. Requires the lock_form capability. edit_form is not enough. Unlock is a separate action."
+msgstr ""
+
+msgid "Unlock a form by ID so it can be edited again. Requires the unlock_form capability. edit_form is not enough."
+msgstr ""
+
+msgid "A running MCP server process keeps the AI settings and tool list from when it started until that process is restarted."
+msgstr ""
+
+msgid "Automate daily diagnostics with Atarim via MCP."
+msgstr ""
+
+msgid "Learn how"
+msgstr ""
+
+msgid "Build Without Limits"
+msgstr ""
+
+msgid "Explore 65+ field types and create even more powerful forms."
+msgstr ""
+
+msgid "Explore Field Types"
+msgstr ""
+
+
+
+
+msgid "Automate More"
+msgstr ""
+
+msgid "Connect your forms to 120+ integrations and automate everyday tasks."
+msgstr ""
+
+msgid "Explore Integrations"
+msgstr ""
+
+msgid "Go Beyond Show and Hide"
+msgstr ""
+
+msgid "Create intelligent, interactive forms with powerful IF/THEN/ELSE conditional logic. Control how your forms look, behave and respond, all without writing code."
+msgstr ""
+
+msgid "Combine unlimited conditions with AND/OR logic."
+msgstr ""
+
+msgid "Dynamically control fields, sections, tabs, values and validation."
+msgstr ""
+
+msgid "Trigger actions, calculations, integrations and custom JavaScript."
+msgstr ""
+
+msgid "Explore Conditional Logic"
 msgstr ""

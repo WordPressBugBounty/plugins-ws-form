@@ -8087,18 +8087,57 @@
 					break;
 			}
 
-			// Convert d/m/Y to m/d/Y
+			// Convert d/m/Y to m/d/Y when all three parts are numbers
 			var date_array = input_date.split(dm_to_md_date_separator);
 			if(date_array.length === 3) {
 
-				var d = parseInt(date_array[0], 10),
-				m = parseInt(date_array[1], 10),
-				y = parseInt(date_array[2], 10);
-				var input_date = m + '/' + d + '/' + y;	// Force slashes so Date class works
+				var date_part_number = function(part) {
+
+					if(typeof part !== 'string') { return NaN; }
+
+					var match = part.match(/^\s*(\d+)/);
+					if(!match) { return NaN; }
+
+					var rest = part.slice(match[0].length);
+					if((rest !== '') && !/^\s+\d{1,2}:\d{2}(:\d{2})?$/.test(rest)) { return NaN; }
+
+					return parseInt(match[1], 10);
+				};
+
+				var d = date_part_number(date_array[0]),
+				m = date_part_number(date_array[1]),
+				y = date_part_number(date_array[2]);
+
+				if(!isNaN(d) && !isNaN(m) && !isNaN(y)) {
+
+					// 12/30/2026 on a d/m/Y field is month/day (day 30 cannot be a month)
+					if((m > 12) && (d >= 1) && (d <= 12)) {
+
+						var us_date = new Date(y, d - 1, m);
+						if(
+							(us_date.getFullYear() === y) &&
+							(us_date.getMonth() === (d - 1)) &&
+							(us_date.getDate() === m)
+						) {
+
+							input_date = d + '/' + m + '/' + y;
+						}
+
+					} else if((m >= 1) && (m <= 12)) {
+
+						input_date = m + '/' + d + '/' + y;	// Force slashes so Date class works
+					}
+				}
 			}
 
 			// Put it back together again
 			input_datetime = input_date + input_time;
+		}
+
+		// Localized month names (j. F Y) to English so Date can parse them
+		if(typeof this.field_date_translate === 'function') {
+
+			input_datetime = this.field_date_translate(input_datetime);
 		}
 
 		// Strip ordinal indicators
@@ -8191,76 +8230,67 @@
 		if(!format_time) { format_time = ws_form_settings.time_format; }
 
 		var input_type_datetime = this.get_object_meta_value(field, 'input_type_datetime', 'date');
-
-		switch(input_type_datetime) {
-
-			case 'datetime-local' :
-			case 'date' :
-
-				// Convert to m/d/Y format for JavaScript Date class
-				switch(format_date) {
-
-					case 'd/m/Y' :
-
-						var date_time_array = (date.indexOf(' ') !== -1) ? [date.substring(0, date.indexOf(' ')), date.substring(date.indexOf(' ') + 1)] : [date];
-						var date_array = date_time_array[0].split('/');
-						date = date_array[1] + '/' + date_array[0] + '/' + date_array[2] + ((typeof date_time_array[1] !== 'undefined') ? ' ' + date_time_array[1] : '');
-						break;
-
-					case 'd-m-Y' :
-
-						var date_time_array = (date.indexOf(' ') !== -1) ? [date.substring(0, date.indexOf(' ')), date.substring(date.indexOf(' ') + 1)] : [date];
-						var date_array = date_time_array.split('-');
-						date = date_array[1] + '/' + date_array[0] + '/' + date_array[2] + ((typeof date_time_array[1] !== 'undefined') ? ' ' + date_time_array[1] : '');
-						break;
-
-					case 'd.m.Y' :
-					case 'j.n.Y' :
-
-						var date_time_array = (date.indexOf(' ') !== -1) ? [date.substring(0, date.indexOf(' ')), date.substring(date.indexOf(' ') + 1)] : [date];
-						var date_array = date_time_array[0].split('.');
-						date = date_array[1] + '/' + date_array[0] + '/' + date_array[2] + ((typeof date_time_array[1] !== 'undefined') ? ' ' + date_time_array[1] : '');
-						break;
-				}
-		}
-
-		if(input_type_datetime !== 'time') {
-
-			// Check if date is in format of yyyy-mm-dd and does not have a time, if so add time so it is not localized to UTC
-			if(
-				(date.indexOf('-') === 4) &&
-				(date.indexOf(':') === -1)
-
-			) { date += ' 00:00:00'; }
-		}
+		var parsed = false;
+		var format_output = format_date;
 
 		switch(input_type_datetime) {
 
 			case 'date' :
 
-				date = this.get_new_date(date);
-				return this.date_format(date, format_date);
+				parsed = this.get_date(date, input_type_datetime, format_date, format_time);
+				break;
 
 			case 'month' :
 
-				date = this.get_new_date(date);
-				return this.date_format(date, 'F Y');
+				var month_input = date;
+
+				if(typeof this.field_date_translate === 'function') {
+
+					month_input = this.field_date_translate(month_input);
+				}
+
+				month_input = this.replace_all(month_input, '.', ' ');
+				month_input = this.replace_all(month_input, '  ', ' ');
+
+				// Y-m without a time is UTC in some browsers
+				if(
+					(month_input.indexOf('-') === 4) &&
+					(month_input.indexOf(':') === -1)
+				) { month_input += ' 00:00:00'; }
+
+				parsed = this.get_new_date(month_input);
+				format_output = 'F Y';
+				break;
 
 			case 'time' :
 
-				date = this.get_new_date('1970-01-01 ' + date);
-				return this.date_format(date, format_time);
+				parsed = this.get_new_date('1970-01-01 ' + date);
+				format_output = format_time;
+				break;
 
 			case 'week' :
 
-				date = this.get_new_date(date);
-				return this.language('week') + ' ' + this.date_format(date, 'W, Y');
+				parsed = this.get_new_date(date);
+				if(!this.date_valid(parsed)) { return date; }
+
+				return this.language('week') + ' ' + this.date_format(parsed, 'W, Y');
 
 			default :
 
-				date = this.get_new_date(date);
-				return this.date_format(date, format_date + ' ' + format_time);
+				// Y-m-d without a time is UTC in some browsers. Date type appends this in get_date().
+				if(
+					(date.indexOf('-') === 4) &&
+					(date.indexOf(':') === -1)
+				) { date += ' 00:00:00'; }
+
+				parsed = this.get_date(date, input_type_datetime, format_date, format_time);
+				format_output = format_date + ' ' + format_time;
+				break;
 		}
+
+		if(!this.date_valid(parsed)) { return date; }
+
+		return this.date_format(parsed, format_output);
 	}
 
 	// Equivalent to PHP's number_format function
@@ -8374,6 +8404,24 @@
 		};
 	}
 
+	// Locale month name for date_format. First alias wins (März, not Marz).
+	$.WS_Form.prototype.date_month_name = function(index, key) {
+
+		if(typeof this.field_date_translations !== 'function') { return ''; }
+
+		var translations = this.field_date_translations();
+		if(
+			!translations ||
+			!translations[key] ||
+			(typeof translations[key][index] === 'undefined')
+		) { return ''; }
+
+		var name = translations[key][index];
+		if(Array.isArray(name)) { name = name.length ? name[0] : ''; }
+
+		return (typeof name === 'string') ? name : '';
+	}
+
 	// Equivalent to PHP's date function
 	$.WS_Form.prototype.date_format = function (date, format) {
 
@@ -8414,9 +8462,17 @@
 			},
 
 			// Month
-			F: function () { return long_months[this.getMonth()] },
+			F: function () {
+
+				var name = ws_this.date_month_name(this.getMonth(), 'm');
+				return name ? name : long_months[this.getMonth()];
+			},
 			m: function () { var m = this.getMonth(); return (m < 9 ? '0' : '') + (m + 1) },
-			M: function () { return short_months[this.getMonth()] },
+			M: function () {
+
+				var name = ws_this.date_month_name(this.getMonth(), 'n');
+				return name ? name : short_months[this.getMonth()];
+			},
 			n: function () { return this.getMonth() + 1 },
 			t: function () {
 				var year = this.getFullYear()

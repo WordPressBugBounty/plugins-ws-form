@@ -53,12 +53,13 @@
 
 			// Process groups
 			$form = self::form_get_groups($form, $form_object->groups);
+			$form['spam'] = self::spam_to_ai_json($form_object);
 
 
 			if($as_json) {
 
-				// Return as JSON
-				return wp_json_encode($form);
+				// Unescaped slashes so </h3> is not copied back as <\/h3>
+				return wp_json_encode($form, JSON_UNESCAPED_SLASHES);
 
 			} else {
 
@@ -220,6 +221,14 @@
 				throw new Exception(esc_html__('Invalid form JSON.', 'ws-form'));
 			}
 
+			// A blank label must not wipe the saved form name
+			$form_object_new->label = self::label_keep($form_object_new->label);
+
+			// Spam settings are form meta. Omit the key to leave them unchanged.
+			$update_spam = property_exists($form_object_new, 'spam');
+			$spam_ai = $update_spam ? $form_object_new->spam : null;
+			unset($form_object_new->spam);
+
 
 			// Process new form object
 			foreach($form_object_new->groups as $group_index => $group) {
@@ -291,6 +300,7 @@
 				}
 			}
 
+
 			// Read form
 			$ws_form_form = new WS_Form_Form();
 
@@ -299,6 +309,19 @@
 
 			// Put form as object
 			$ws_form_form->db_update_from_object($form_object_new, true, false, false);
+
+			if($update_spam) {
+
+				$spam_meta = self::spam_meta_from_ai($spam_ai);
+
+				if(count($spam_meta) > 0) {
+
+					$ws_form_meta = new WS_Form_Meta();
+					$ws_form_meta->object = 'form';
+					$ws_form_meta->parent_id = $this->id;
+					$ws_form_meta->db_update_from_array($spam_meta);
+				}
+			}
 
 
 			// Update checksum
@@ -360,7 +383,8 @@
 				throw new Exception(esc_html__('Invalid form JSON.', 'ws-form'));
 			}
 
-			$json = wp_json_encode($json_decoded);
+			// Same flags as form_get() so an unchanged form still matches
+			$json = wp_json_encode($json_decoded, JSON_UNESCAPED_SLASHES);
 
 			if(!is_string($json) || ($json === '')) {
 
@@ -368,6 +392,36 @@
 			}
 
 			return $json;
+		}
+
+		// Keep the saved form name when an update sends a blank label
+		public function label_keep($label) {
+
+			if(is_string($label) || is_numeric($label)) {
+
+				$label = trim((string) $label);
+
+				if($label !== '') {
+
+					return $label;
+				}
+			}
+
+			global $wpdb;
+
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom database table
+			$current_label = $wpdb->get_var($wpdb->prepare(
+
+				"SELECT label FROM {$wpdb->prefix}wsf_form WHERE id = %d LIMIT 1;",
+				$this->id
+			));
+
+			if(!is_string($current_label)) {
+
+				return '';
+			}
+
+			return $current_label;
 		}
 
 		// Escape double quotes that belong to a WS Form variable argument
@@ -739,6 +793,8 @@
 							continue;
 						}
 
+						self::captcha_keys_ready($field_type);
+
 						// ID
 						$field_id = isset($field->id) ? absint($field->id) : false;
 						if(!$field_id) { continue; }
@@ -876,7 +932,12 @@
 
 
 			// Create form meta
-			$form_meta = false;
+			$form_meta = self::spam_meta_from_ai(isset($json_decoded->spam) ? $json_decoded->spam : null);
+
+			if(count($form_meta) === 0) {
+
+				$form_meta = false;
+			}
 
 			$ws_form_form = new WS_Form_Form();
 
@@ -912,6 +973,8 @@
 
 				throw new Exception(esc_html__('Invalid field type.', 'ws-form'));
 			}
+
+			self::captcha_keys_ready($field_type);
 
 			// Build sanitized field meta. widths is converted to breakpoint_size_* before save.
 			$field_widths = self::breakpoint_widths_parse($field_meta);
@@ -1630,6 +1693,200 @@
 			}
 		}
 
+		// Captcha field types and the name shown when keys are missing
+		public function captcha_field_types() {
+
+			return array(
+
+				'recaptcha' => 'reCAPTCHA',
+				'hcaptcha' => 'hCaptcha',
+				'turnstile' => 'Turnstile',
+				'captchafox' => 'CaptchaFox'
+			);
+		}
+
+		// Throw when a captcha type does not have global keys
+		public function captcha_keys_ready($field_type) {
+
+			$captcha_field_types = self::captcha_field_types();
+
+			if(!isset($captcha_field_types[$field_type])) { return; }
+
+			$site_key = WS_Form_Common::option_get($field_type . '_site_key', '');
+			$secret_key = WS_Form_Common::option_get($field_type . '_secret_key', '');
+
+			if(($site_key !== '') && ($secret_key !== '')) { return; }
+
+			throw new Exception(sprintf(
+
+				/* translators: %s: Captcha name */
+				esc_html__('%s is not configured. Add the site key and secret key in WS Form settings.', 'ws-form'),
+				esc_html($captcha_field_types[$field_type])
+			));
+		}
+
+		// Form spam settings for AI JSON. captcha is the field types present on the form.
+		public function spam_to_ai_json($form_object) {
+
+			$honeypot = WS_Form_Common::get_object_meta_value($form_object, 'honeypot', '');
+			$random_text = WS_Form_Common::get_object_meta_value($form_object, 'random_text', '');
+			$spam_threshold = WS_Form_Common::get_object_meta_value($form_object, 'spam_threshold', 50);
+			$captcha = array();
+			$captcha_field_types = array_keys(self::captcha_field_types());
+
+			foreach(WS_Form_Common::get_fields_from_form($form_object) as $field) {
+
+				if(!is_object($field) || !isset($field->type)) { continue; }
+
+				if(in_array($field->type, $captcha_field_types, true) && !in_array($field->type, $captcha, true)) {
+
+					$captcha[] = $field->type;
+				}
+			}
+
+			return array(
+
+				'honeypot' => ($honeypot === 'on'),
+				'random_text' => ($random_text === 'on'),
+				'spam_threshold' => absint($spam_threshold),
+				'captcha' => $captcha
+			);
+		}
+
+		// Spam meta to write. Only keys present in the AI object are returned. captcha is read from fields.
+		public function spam_meta_from_ai($spam_ai) {
+
+			if(is_object($spam_ai)) {
+
+				$spam_ai = (array) $spam_ai;
+			}
+
+			if(!is_array($spam_ai)) { return array(); }
+
+			$meta = array();
+
+			if(array_key_exists('honeypot', $spam_ai)) {
+
+				$meta['honeypot'] = WS_Form_Common::is_true($spam_ai['honeypot']) ? 'on' : '';
+			}
+
+			if(array_key_exists('random_text', $spam_ai)) {
+
+				$meta['random_text'] = WS_Form_Common::is_true($spam_ai['random_text']) ? 'on' : '';
+			}
+
+			if(array_key_exists('spam_threshold', $spam_ai) && is_numeric($spam_ai['spam_threshold'])) {
+
+				$spam_threshold = absint($spam_ai['spam_threshold']);
+
+				if($spam_threshold > 100) { $spam_threshold = 100; }
+
+				$meta['spam_threshold'] = $spam_threshold;
+			}
+
+			return $meta;
+		}
+
+		// Spam summary for many forms. One meta query and one field query.
+		public function spam_summaries_for_form_ids($form_ids) {
+
+			$summaries = array();
+			$form_ids = array_values(array_unique(array_filter(array_map('absint', (array) $form_ids))));
+			$captcha_field_types = array_keys(self::captcha_field_types());
+
+			foreach($form_ids as $form_id) {
+
+				$summaries[$form_id] = array(
+
+					'honeypot' => false,
+					'random_text' => false,
+					'spam_threshold' => 50,
+					'captcha' => array()
+				);
+			}
+
+			if(count($form_ids) === 0) { return $summaries; }
+
+			global $wpdb;
+
+			$placeholders = implode(',', array_fill(0, count($form_ids), '%d'));
+			$meta_table = $wpdb->prefix . WS_FORM_DB_TABLE_PREFIX . 'form_meta';
+			$field_table = $wpdb->prefix . WS_FORM_DB_TABLE_PREFIX . 'field';
+
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom database table
+			$meta_rows = $wpdb->get_results($wpdb->prepare(
+
+				"SELECT parent_id, meta_key, meta_value FROM {$meta_table} WHERE parent_id IN ($placeholders) AND meta_key IN ('honeypot', 'random_text', 'spam_threshold')", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- Dynamic placeholders and table name
+				$form_ids
+			));
+
+			if(is_array($meta_rows)) {
+
+				foreach($meta_rows as $meta_row) {
+
+					$form_id = absint($meta_row->parent_id);
+					if(!isset($summaries[$form_id])) { continue; }
+
+					$meta_value = maybe_unserialize($meta_row->meta_value);
+
+					if($meta_row->meta_key === 'honeypot') {
+
+						$summaries[$form_id]['honeypot'] = ($meta_value === 'on');
+
+					} elseif($meta_row->meta_key === 'random_text') {
+
+						$summaries[$form_id]['random_text'] = ($meta_value === 'on');
+
+					} elseif($meta_row->meta_key === 'spam_threshold') {
+
+						$summaries[$form_id]['spam_threshold'] = absint($meta_value);
+					}
+				}
+			}
+
+			$captcha_placeholders = implode(',', array_fill(0, count($captcha_field_types), '%s'));
+			$group_table = $wpdb->prefix . WS_FORM_DB_TABLE_PREFIX . 'group';
+			$section_table = $wpdb->prefix . WS_FORM_DB_TABLE_PREFIX . 'section';
+
+			// Fields belong to a section, and sections belong to a group. The field table has no form_id.
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom database table
+			$field_rows = $wpdb->get_results($wpdb->prepare(
+
+				"SELECT DISTINCT {$group_table}.form_id, {$field_table}.type FROM {$field_table} INNER JOIN {$section_table} ON {$section_table}.id = {$field_table}.section_id INNER JOIN {$group_table} ON {$group_table}.id = {$section_table}.group_id WHERE {$group_table}.form_id IN ($placeholders) AND {$field_table}.type IN ($captcha_placeholders)", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- Dynamic placeholders and table names
+				array_merge($form_ids, $captcha_field_types)
+			));
+
+			if(is_array($field_rows)) {
+
+				foreach($field_rows as $field_row) {
+
+					$form_id = absint($field_row->form_id);
+					if(!isset($summaries[$form_id])) { continue; }
+
+					if(!in_array($field_row->type, $summaries[$form_id]['captcha'], true)) {
+
+						$summaries[$form_id]['captcha'][] = $field_row->type;
+					}
+				}
+			}
+
+			return $summaries;
+		}
+
+		// AI prompt for form spam settings
+		public function get_spam_prompt() {
+
+			return "
+= Spam protection =
+Optional top-level spam object. Omit it to leave existing spam settings unchanged.
+\"spam\":{\"honeypot\":true,\"random_text\":false,\"spam_threshold\":50,\"captcha\":[\"turnstile\"]}
+- honeypot (boolean): hidden field that catches bots.
+- random_text (boolean): detects suspicious text patterns.
+- spam_threshold (integer 0 to 100): minimum score that moves a submission to the spam folder. Default 50.
+- captcha (array, read only): captcha field types already on the form. To add one, add a field of type recaptcha, hcaptcha, turnstile, or captchafox. The matching site key and secret key must already be set in WS Form settings.
+";
+		}
+
 		// Field types that can be used to build a form from JSON
 		public function get_field_types() {
 
@@ -1691,6 +1948,26 @@
 				'url' => array(
 
 					'description' => 'An HTML url input field. Used for web addresses.'
+				),
+
+				'recaptcha' => array(
+
+					'description' => 'reCAPTCHA field. The reCAPTCHA site key and secret key must already be set in WS Form settings. No meta.'
+				),
+
+				'hcaptcha' => array(
+
+					'description' => 'hCaptcha field. The hCaptcha site key and secret key must already be set in WS Form settings. No meta.'
+				),
+
+				'turnstile' => array(
+
+					'description' => 'Cloudflare Turnstile field. The Turnstile site key and secret key must already be set in WS Form settings. No meta.'
+				),
+
+				'captchafox' => array(
+
+					'description' => 'CaptchaFox field. The CaptchaFox site key and secret key must already be set in WS Form settings. No meta.'
 				),
 
 			);
@@ -2669,6 +2946,7 @@ Fields that control whether later sections are shown must appear before those se
 
 = Allowed Field Types =
 " . self::get_field_types_prompt() . "
+" . self::get_spam_prompt() . "
 
 = Field Properties =
 " . self::get_field_properties_full_prompt(true) . "
@@ -2706,6 +2984,7 @@ Only these field types can be updated.
 submit: The form submit button. Submit fields only have the help meta property.
 
 When editing a form, other field types might be present. You should ensure you include these in the updated JSON.
+" . self::get_spam_prompt() . "
 
 = Field Properties =
 Only these field properties can be updated. Do not include any properties not listed below in the updated JSON.

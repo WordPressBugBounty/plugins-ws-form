@@ -8,6 +8,9 @@
 	// Mark set-up as complete so the welcome screen is only shown once
 	WS_Form_Common::option_set('setup', true);
 
+	// Reset dismissed LITE upgrade banners
+	WS_Form_Common::option_set('upgrade_dismissed', array());
+
 	// Flush WP rewrite rules
 	global $wp_rewrite;
 	$wp_rewrite->flush_rules();

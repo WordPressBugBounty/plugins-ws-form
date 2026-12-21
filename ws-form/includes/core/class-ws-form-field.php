@@ -668,7 +668,7 @@
 				$ws_form_meta = new WS_Form_Meta();
 				$ws_form_meta->object = 'field';
 				$ws_form_meta->parent_id = $this->id;
-				$ws_form_meta->db_update_from_object($field_object->meta, $this->new_lookup['field'], false, $replace_meta);
+				$ws_form_meta->db_update_from_object($field_object->meta, $this->new_lookup['field'], false, $replace_meta, ($new && !$replace_meta));
 			}
 
 			$this->previous_id = $this->id;

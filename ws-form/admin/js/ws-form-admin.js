@@ -1557,7 +1557,7 @@
 	}
 
 	// Form - Publish
-	$.WS_Form.prototype.form_publish = function() {
+	$.WS_Form.prototype.form_publish = function(success_callback, error_callback) {
 
 
 		// Loader on
@@ -1574,7 +1574,10 @@
 
 			// Loader off
 			$.WS_Form.this.loader_off();
-		});
+
+			if(typeof success_callback === 'function') { success_callback(response); }
+
+		}, error_callback);
 	}
 
 	// Form - Preview
@@ -7699,7 +7702,7 @@
 		// Field select
 		field_select_html += '<div class="wsf-field-selector">' + this.sidebar_field_select_html() + '</div>';
 
-		field_select_html += this.sidebar_upgrade_html('field_selector_upgrade', 'sidebar_toolbox');
+		field_select_html += this.sidebar_upgrade_banner_html('field_selector', 'sidebar_toolbox', '/knowledgebase_category/field-types/', $.WS_Form.settings_form.sidebars.toolbox.icon);
 
 		// Add field types
 		$('#wsf-form-field-selector').html(field_select_html);
@@ -7987,8 +7990,6 @@
 		section_select_html += '<div class="wsf-section-selector">' + this.sidebar_section_select_html() + '</div>';
 
 		var section_selector_obj = $('#wsf-form-section-selector');
-
-		section_select_html += this.sidebar_upgrade_html('section_selector_upgrade', 'sidebar_toolbox');
 
 		// Add sections
 		section_selector_obj.html(section_select_html);
@@ -8388,7 +8389,7 @@
 				// Icon - Upload
 				if(template_category_upload) {
 
-					li_array.push('<li><div data-action="wsf-section-upload"' + this.esc_attr_tooltip(this.language('section_selector_import'), 'top-right') + '>' + this.svg('upload') + '</div><input type="file" class="wsf-section-upload" id="wsf-section-upload-file" accept=".json"/></li>');
+					li_array.push('<li><div data-action="wsf-section-upload"' + this.esc_attr_tooltip(this.language('section_selector_import'), 'left') + '>' + this.svg('upload') + '</div><input type="file" class="wsf-section-upload" id="wsf-section-upload-file" accept=".json"/></li>');
 				}
 
 				if(li_array.length) { section_select_html += '<ul class="wsf-section-selector-group-options">' + li_array.join('') + '</ul>'; }
@@ -15096,6 +15097,7 @@
 		this.sidebar_expand_contract_init();
 
 		this.sidebar_resize_init();
+		this.sidebar_upgrade_dismiss_init();
 	}
 
 	// Sidebar - Primary nav - Render
@@ -15323,8 +15325,8 @@
 		var sidebar_icon = (typeof sidebar_config.icon !== 'undefined') ? sidebar_config.icon : 'default';
 		var sidebar_nav = (typeof sidebar_config.nav !== 'undefined') ? sidebar_config.nav : false;
 
-		// Direct link or PRO upgrade modal only (e.g. LITE Conditions) — no panel
-		if(sidebar_url || sidebar_pro_required) { return; }
+		// Direct link only — no panel
+		if(sidebar_url) { return; }
 
 		// Get dom objects
 		var obj_outer = $('#wsf-sidebar-' + id);
@@ -15385,18 +15387,79 @@
 	}
 
 	// Sidebar - Upgrade notice (LITE)
-	$.WS_Form.prototype.sidebar_upgrade_html = function(copy_key, medium) {
+	$.WS_Form.prototype.sidebar_upgrade_html = function(copy_key, medium, title_key) {
 
 		var upgrade_url = this.get_plugin_website_url('/pricing/', medium ? medium : 'sidebar_upgrade');
 
 		return '<div class="wsf-sidebar-upgrade">' +
 			'<div class="wsf-sidebar-upgrade-icon" aria-hidden="true">' + this.svg('unlock') + '</div>' +
 			'<div class="wsf-sidebar-upgrade-content">' +
-				'<div class="wsf-sidebar-upgrade-title">' + this.language('sidebar_upgrade_title') + '</div>' +
+				'<div class="wsf-sidebar-upgrade-title">' + this.language(title_key) + '</div>' +
 				'<div class="wsf-sidebar-upgrade-copy">' + this.language(copy_key) + '</div>' +
 			'</div>' +
 			'<a class="button button-primary wsf-sidebar-upgrade-button" href="' + this.esc_url(upgrade_url) + '" target="_blank">' + this.language('sidebar_upgrade_button') + '</a>' +
 		'</div>';
+	}
+
+	// Sidebar - Upgrade banner icons (LITE)
+	$.WS_Form.prototype.upgrade_svg = function(id) {
+
+		var paths = {
+
+			action: '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
+			eye: '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
+			skip: '<path d="M6 4.5v15a.5.5 0 0 0 .77.42l11.25-7.5a.5.5 0 0 0 0-.84L6.77 4.08A.5.5 0 0 0 6 4.5z"/><path d="M20 5v14"/>',
+			close: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
+		};
+
+		return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (paths[id] ? paths[id] : '') + '</svg>';
+	}
+
+	// Sidebar - Upgrade banner (LITE, dismissible)
+	$.WS_Form.prototype.sidebar_upgrade_banner_html = function(upgrade_id, medium, explore_path, icon) {
+
+		var upgrade_dismissed = Array.isArray(ws_form_settings.upgrade_dismissed) ? ws_form_settings.upgrade_dismissed : [];
+
+		if(upgrade_dismissed.indexOf(upgrade_id) !== -1) { return ''; }
+
+		var upgrade_url = this.get_plugin_website_url('/pricing/', medium);
+		var explore_url = this.get_plugin_website_url(explore_path, medium);
+		var title_id = 'wsf-upgrade-title-' + upgrade_id;
+
+		return '<div class="wsf-upgrade-banner" data-upgrade-id="' + this.esc_attr(upgrade_id) + '" role="region" aria-labelledby="' + this.esc_attr(title_id) + '">' +
+			'<div class="wsf-upgrade-icon" aria-hidden="true">' + this.svg(icon) + '</div>' +
+			'<div class="wsf-upgrade-content">' +
+				'<div class="wsf-upgrade-title" id="' + this.esc_attr(title_id) + '">' + this.language(upgrade_id + '_upgrade_title') + '</div>' +
+				'<div class="wsf-upgrade-copy">' + this.language(upgrade_id + '_upgrade') + '</div>' +
+				'<div class="wsf-upgrade-buttons">' +
+					'<a class="button button-primary wsf-upgrade-button" href="' + this.esc_url(upgrade_url) + '" target="_blank" rel="noopener">' + this.language('sidebar_upgrade_button') + '</a>' +
+					'<a class="button wsf-upgrade-button" href="' + this.esc_url(explore_url) + '" target="_blank" rel="noopener">' + this.language(upgrade_id + '_upgrade_explore') + '</a>' +
+				'</div>' +
+			'</div>' +
+			'<button type="button" class="wsf-upgrade-dismiss" data-action="wsf-upgrade-dismiss" aria-label="' + this.language('dismiss', false, true, true) + '">' + this.upgrade_svg('close') + '</button>' +
+		'</div>';
+	}
+
+	// Sidebar - Upgrade banner - Dismiss
+	$.WS_Form.prototype.sidebar_upgrade_dismiss_init = function() {
+
+		var ws_this = this;
+
+		$('#wsf-sidebars').off('click.wsfUpgradeDismiss').on('click.wsfUpgradeDismiss', '[data-action="wsf-upgrade-dismiss"]', function() {
+
+			var banner_obj = $(this).closest('.wsf-upgrade-banner');
+			var upgrade_id = banner_obj.attr('data-upgrade-id');
+
+			banner_obj.remove();
+
+			if(!Array.isArray(ws_form_settings.upgrade_dismissed)) { ws_form_settings.upgrade_dismissed = []; }
+			if(ws_form_settings.upgrade_dismissed.indexOf(upgrade_id) === -1) { ws_form_settings.upgrade_dismissed.push(upgrade_id); }
+
+			ws_this.api_call('sidebar/upgrade/dismiss/', 'POST', { upgrade_id: upgrade_id }, function() {
+
+				ws_this.loader_off();
+			});
+		});
 	}
 
 	// Sidebar - Resize - Init
@@ -21287,13 +21350,41 @@
 	}
 
 	// Diagnostics
+	$.WS_Form.prototype.diagnostics_form_snapshot = function() {
+
+		var form = $.extend(true, {}, this.form);
+		var current = $('#wsf-sidebars').attr('data-current');
+
+		if(!form.meta) { form.meta = {}; }
+
+		if(current === 'action') {
+
+			this.action_save();
+
+			if(this.object_data_scratch && this.object_data_scratch.meta && (typeof this.object_data_scratch.meta.action !== 'undefined')) {
+
+				form.meta.action = $.extend(true, {}, this.object_data_scratch.meta.action);
+			}
+
+		} else if((current === 'form') && this.object_data_scratch && this.object_data_scratch.meta) {
+
+			form.meta = $.extend(true, {}, this.object_data_scratch.meta);
+
+			if(this.object_data_scratch.label) { form.label = this.object_data_scratch.label; }
+		}
+
+		return form;
+	}
+
 	$.WS_Form.prototype.diagnostics_open = function(refresh) {
 
 		this.diagnostics_token = (this.diagnostics_token || 0) + 1;
 
 		var token = this.diagnostics_token;
+		var ws_this = this;
 
 		this.diagnostics_bind();
+		this.diagnostics_prepare_cancel();
 
 		if(this.diagnostics_copy_timeout) {
 
@@ -21310,47 +21401,200 @@
 
 		$('#wsf-diagnostics-modal [data-action="wsf-diagnostics-copy"], #wsf-diagnostics-modal [data-action="wsf-diagnostics-download"]').prop('disabled', true);
 
+		this.diagnostics_form = this.diagnostics_form_snapshot();
+		this.diagnostics_queue = [];
+		this.diagnostics_index = 0;
+		this.diagnostics_done = false;
+		this.diagnostics_prepare_elapsed = false;
+		this.diagnostics_prepare_payload = null;
+		$('#wsf-diagnostics-results').empty().scrollTop(0);
+		this.diagnostics_prepare_begin(token);
+		this.diagnostics_modal.open();
+
+		this.api_call('form/' + this.form_id + '/diagnostics/', 'POST', {
+
+			check_id: '',
+			refresh: refresh ? 1 : 0,
+			form: this.diagnostics_form
+
+		}, function(response) {
+
+			if(token !== ws_this.diagnostics_token) { return; }
+
+			ws_this.diagnostics_prepare_payload = {
+
+				ok: true,
+				response: response,
+				refresh: !!refresh
+			};
+
+			ws_this.diagnostics_prepare_finish(token);
+
+		}, function() {
+
+			if(token !== ws_this.diagnostics_token) { return; }
+
+			ws_this.diagnostics_prepare_payload = { ok: false };
+			ws_this.diagnostics_prepare_finish(token);
+
+		}, false, true, true);
+	}
+
+	$.WS_Form.prototype.diagnostics_prepare_cancel = function() {
+
+		if(this.diagnostics_prepare_frame) {
+
+			cancelAnimationFrame(this.diagnostics_prepare_frame);
+			this.diagnostics_prepare_frame = null;
+		}
+	}
+
+	$.WS_Form.prototype.diagnostics_prepare_begin = function(token) {
+
+		var ws_this = this;
+		var title = this.language('diagnostics_preparing', false, false);
+		var note = this.language('diagnostics_preparing_note', false, false);
+		var started = Date.now();
+		var duration = 2200;
+		var announced_step = -1;
+
+		$('#wsf-diagnostics-modal').addClass('wsf-diagnostics-preparing');
+		$('#wsf-diagnostics-prepare-note').text(note);
+		$('#wsf-diagnostics-prepare').prop('hidden', false);
+		$('#wsf-diagnostics-status').text(title);
+		$('#wsf-diagnostics-count').text('');
+		$('#wsf-diagnostics-progress').attr({'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': '0'});
+		$('#wsf-diagnostics-progress-bar').css({'transition': 'none', 'width': '0%'});
+
+		if(this.diagnostics_modal) {
+
+			this.diagnostics_modal.primary_button_obj().prop('disabled', true).text(this.language('diagnostics_preparing_label', false, false));
+		}
+
+		this.diagnostics_announce(title + ' ' + note);
+
+		var tick = function() {
+
+			if(token !== ws_this.diagnostics_token) { return; }
+
+			var t = Math.min(1, (Date.now() - started) / duration);
+			var eased = 1 - Math.pow(1 - t, 3);
+			var pct = Math.round(eased * 100);
+			var step = (pct >= 100) ? 100 : (Math.floor(pct / 10) * 10);
+
+			$('#wsf-diagnostics-progress-bar').css('width', pct + '%');
+
+			if(step !== announced_step) {
+
+				announced_step = step;
+				$('#wsf-diagnostics-progress').attr('aria-valuenow', String(step));
+			}
+
+			if(t < 1) {
+
+				ws_this.diagnostics_prepare_frame = requestAnimationFrame(tick);
+				return;
+			}
+
+			ws_this.diagnostics_prepare_frame = null;
+			ws_this.diagnostics_prepare_elapsed = true;
+			ws_this.diagnostics_prepare_finish(token);
+		};
+
+		this.diagnostics_prepare_frame = requestAnimationFrame(tick);
+	}
+
+	$.WS_Form.prototype.diagnostics_prepare_finish = function(token) {
+
+		if(token !== this.diagnostics_token) { return; }
+		if(!this.diagnostics_prepare_elapsed || (this.diagnostics_prepare_payload === null)) { return; }
+
+		var ws_this = this;
+		var payload = this.diagnostics_prepare_payload;
+		var modal = $('#wsf-diagnostics-modal');
+		var bar = $('#wsf-diagnostics-progress-bar');
+
+		this.diagnostics_prepare_payload = null;
+		$('#wsf-diagnostics-prepare').prop('hidden', true);
+
+		bar.css('transition', 'none');
+		bar.css('width', '0%');
+
+		if(bar.length) { bar[0].offsetWidth; }
+
+		bar.css('transition', '');
+
+		if(!payload.ok) {
+
+			modal.removeClass('wsf-diagnostics-preparing');
+			this.diagnostics_progress(1, 1, this.language('diagnostics_unavailable', false, false), true);
+			return;
+		}
+
+		var data = (payload.response && payload.response.data) ? payload.response.data : {};
+		var checks = Array.isArray(data.checks) ? data.checks : [];
+		var addons = Array.isArray(data.addons) ? data.addons : [];
 		var queue = [];
 
-		$('#wsf-diagnostics-results .wsf-diagnostics-row[data-diagnostics-run="1"]').each(function() {
+		$('#wsf-diagnostics-results').empty();
 
-			var row = $(this);
+		for(var index = 0; index < checks.length; index++) {
+
+			var check = checks[index];
+
+			if(!check || !check.id) { continue; }
 
 			queue.push({
 
-				id: row.attr('data-check-id'),
-				group: row.attr('data-diagnostics-group'),
-				group_label: row.attr('data-group-label'),
-				label: row.attr('data-check-label') || $('.wsf-diagnostics-name', row).text()
+				id: check.id,
+				group: check.group || '',
+				group_label: check.group_label || '',
+				label: check.label || ''
 			});
-		});
-
-		for(var index = 0; index < queue.length; index++) {
 
 			this.diagnostics_render({
 
-				id: queue[index].id,
-				group: queue[index].group,
-				group_label: queue[index].group_label,
-				label: queue[index].label,
+				id: check.id,
+				group: check.group,
+				group_label: check.group_label,
+				label: check.label,
 				status: 'pending',
 				message: ''
 			});
 		}
 
-		$('#wsf-diagnostics-results').scrollTop(0);
-		this.diagnostics_queue = queue;
-		this.diagnostics_index = 0;
-		this.diagnostics_modal.open();
+		for(var addon_index = 0; addon_index < addons.length; addon_index++) {
 
-		if(queue.length === 0) {
-
-			this.diagnostics_progress(1, 1, this.language('diagnostics_done'), true);
-
-			return;
+			this.diagnostics_render(addons[addon_index]);
 		}
 
-		this.diagnostics_next(token, !!refresh);
+		this.diagnostics_queue = queue;
+		this.diagnostics_index = 0;
+		$('#wsf-diagnostics-results').scrollTop(0);
+
+		requestAnimationFrame(function() {
+
+			if(token !== ws_this.diagnostics_token) { return; }
+
+			modal.removeClass('wsf-diagnostics-preparing');
+
+			if(queue.length === 0) {
+
+				ws_this.diagnostics_progress(1, 1, ws_this.language('diagnostics_done', false, false), true);
+				return;
+			}
+
+			ws_this.diagnostics_next(token, !!payload.refresh);
+			ws_this.diagnostics_scroll_top();
+
+			requestAnimationFrame(function() {
+
+				if(token !== ws_this.diagnostics_token) { return; }
+				if(ws_this.diagnostics_index !== 0) { return; }
+
+				ws_this.diagnostics_scroll_top();
+			});
+		});
 	}
 
 	$.WS_Form.prototype.diagnostics_bind = function() {
@@ -21367,6 +21611,7 @@
 			on_close: function() {
 
 				ws_this.diagnostics_token = (ws_this.diagnostics_token || 0) + 1;
+				ws_this.diagnostics_prepare_cancel();
 			},
 			on_action: function(action, button_obj, e) {
 
@@ -21413,12 +21658,16 @@
 
 			e.preventDefault();
 
+			if(!ws_this.diagnostics_done || $(this).prop('disabled')) { return; }
+
 			ws_this.diagnostics_fix($(this));
 		});
 
 		$('#wsf-diagnostics-results').on('click.wsf-diagnostics', '[data-diagnostics-retest]', function(e) {
 
 			e.preventDefault();
+
+			if(!ws_this.diagnostics_done || $(this).prop('disabled')) { return; }
 
 			ws_this.diagnostics_retest($(this).attr('data-check-id'));
 		});
@@ -21482,7 +21731,8 @@
 		var list = document.getElementById('wsf-diagnostics-results');
 		var running_row = $('.wsf-diagnostics-row', $('#wsf-diagnostics-results')).filter(function() { return $(this).attr('data-check-id') === String(check.id); });
 
-		if(list && running_row.length) {
+		// Skip while the list is still opening. A short box makes the first row look off-screen.
+		if(list && running_row.length && (list.clientHeight > 120)) {
 
 			var list_rect = list.getBoundingClientRect();
 			var row_rect = running_row[0].getBoundingClientRect();
@@ -21500,7 +21750,8 @@
 		this.api_call('form/' + this.form_id + '/diagnostics/', 'POST', {
 
 			check_id: check.id,
-			refresh: refresh ? 1 : 0
+			refresh: refresh ? 1 : 0,
+			form: this.diagnostics_form
 
 		}, function(response) {
 
@@ -21547,6 +21798,13 @@
 		}, false, true, true);
 	}
 
+	$.WS_Form.prototype.diagnostics_scroll_top = function() {
+
+		var list = document.getElementById('wsf-diagnostics-results');
+
+		if(list) { list.scrollTop = 0; }
+	}
+
 	$.WS_Form.prototype.diagnostics_announce = function(message) {
 
 		var live_obj = $('#wsf-diagnostics-live');
@@ -21564,6 +21822,14 @@
 		}, 20);
 	}
 
+	// Fix and Test Again buttons stay disabled until every check has finished
+	$.WS_Form.prototype.diagnostics_lock = function(locked) {
+
+		this.diagnostics_done = !locked;
+
+		$('#wsf-diagnostics-results [data-diagnostics-fix], #wsf-diagnostics-results [data-diagnostics-retest]').prop('disabled', !!locked);
+	}
+
 	$.WS_Form.prototype.diagnostics_progress = function(value, max, label, done) {
 
 		if(max < 1) { max = 1; }
@@ -21577,6 +21843,7 @@
 		$('#wsf-diagnostics-status').text(label);
 		$('#wsf-diagnostics-count').text(clamped + ' / ' + max);
 		button.prop('disabled', !done).text(this.language(done ? 'diagnostics_test_again' : 'diagnostics_running_label', false, false));
+		this.diagnostics_lock(!done);
 		$('#wsf-diagnostics-modal [data-action="wsf-diagnostics-copy"], #wsf-diagnostics-modal [data-action="wsf-diagnostics-download"]').prop('disabled', !done);
 
 		if(done) {
@@ -21607,6 +21874,7 @@
 
 		lines.push('## ' + modal_title);
 		lines.push(clean(this.language('diagnostics_report_form', false, false)) + ': ' + form_display);
+		lines.push(clean(this.language('diagnostics_report_version', false, false)) + ': ' + clean(this.language('diagnostics_report_draft', false, false)));
 
 		if(summary_text !== '') {
 
@@ -21907,7 +22175,22 @@
 
 		if(status === 'upgrade') {
 
-			place('<div class="wsf-diagnostics-row" data-diagnostics-run="1" data-check-id="' + this.esc_attr(check_id) + '" data-check-label="' + this.esc_attr(check_label) + '" data-diagnostics-group="' + this.esc_attr(group) + '" data-group-label="' + this.esc_attr(group_label) + '" data-status="upgrade">' + this.sidebar_upgrade_html('diagnostics_email_upgrade', 'diagnostics_email') + '</div>');
+			var lock_svg = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>';
+			var upgrade_open = !!check.open;
+			var upgrade_chevron = '<svg class="wsf-diagnostics-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>';
+
+			place(
+
+				'<div class="wsf-diagnostics-row' + (upgrade_open ? ' wsf-diagnostics-open' : '') + '" data-diagnostics-run="1" data-check-id="' + this.esc_attr(check_id) + '" data-check-label="' + this.esc_attr(check_label) + '" data-diagnostics-group="' + this.esc_attr(group) + '" data-group-label="' + this.esc_attr(group_label) + '" data-status="upgrade">' +
+					'<button type="button" class="wsf-diagnostics-summary" aria-expanded="' + (upgrade_open ? 'true' : 'false') + '" aria-controls="' + this.esc_attr(detail_id) + '">' +
+						'<span class="wsf-diagnostics-mark" aria-hidden="true">' + lock_svg + '</span>' +
+						'<span class="wsf-diagnostics-name">' + this.esc_html(check_label) + '</span>' +
+						'<span class="wsf-diagnostics-state">' + lock_svg + 'PRO</span>' +
+						upgrade_chevron +
+					'</button>' +
+					'<div id="' + this.esc_attr(detail_id) + '" class="wsf-diagnostics-detail"' + (upgrade_open ? '' : ' hidden') + '><div class="wsf-diagnostics-body">' + this.sidebar_upgrade_html('diagnostics_email_upgrade', 'diagnostics_email', 'diagnostics_email_upgrade_title') + '</div></div>' +
+				'</div>'
+			);
 			return;
 		}
 
@@ -21940,12 +22223,12 @@
 				continue;
 			}
 
-			buttons += '<button type="button" class="button" data-diagnostics-fix="1" data-check-id="' + this.esc_attr(check_id) + '" data-fix="' + this.esc_attr(JSON.stringify(fix)) + '">' + this.esc_html(fix_label) + '</button>';
+			buttons += '<button type="button" class="button" data-diagnostics-fix="1"' + (this.diagnostics_done ? '' : ' disabled') + ' data-check-id="' + this.esc_attr(check_id) + '" data-fix="' + this.esc_attr(JSON.stringify(fix)) + '">' + this.esc_html(fix_label) + '</button>';
 		}
 
 		if(check.retest) {
 
-			buttons += '<button type="button" class="button" data-diagnostics-retest="1" data-check-id="' + this.esc_attr(check_id) + '">' + this.esc_html(String(this.language('diagnostics_test_again', false, false) || '')) + '</button>';
+			buttons += '<button type="button" class="button" data-diagnostics-retest="1"' + (this.diagnostics_done ? '' : ' disabled') + ' data-check-id="' + this.esc_attr(check_id) + '">' + this.esc_html(String(this.language('diagnostics_test_again', false, false) || '')) + '</button>';
 		}
 
 		var details_html = '';
@@ -22045,7 +22328,49 @@
 
 		var ws_this = this;
 
-		button_obj.prop('disabled', true);
+		this.diagnostics_lock(true);
+
+		if(fix.type === 'publish') {
+
+			this.form_publish(function() {
+
+				ws_this.diagnostics_form = ws_this.diagnostics_form_snapshot();
+
+				ws_this.api_call('form/' + ws_this.form_id + '/diagnostics/', 'POST', {
+
+					check_id: check_id,
+					refresh: 1,
+					form: ws_this.diagnostics_form
+
+				}, function(response) {
+
+					var checks = (response && response.data && Array.isArray(response.data.checks)) ? response.data.checks : [];
+
+					for(var index = 0; index < checks.length; index++) {
+
+						ws_this.diagnostics_render(checks[index]);
+					}
+
+					var queue = ws_this.diagnostics_queue || [];
+
+					if(ws_this.diagnostics_index >= queue.length) {
+
+						ws_this.diagnostics_progress(queue.length, queue.length, ws_this.diagnostics_summary(), true);
+					}
+
+				}, function() {
+
+					ws_this.diagnostics_lock(false);
+
+				}, false, true, true);
+
+			}, function() {
+
+				ws_this.diagnostics_lock(false);
+			});
+
+			return;
+		}
 
 		this.api_call('form/' + this.form_id + '/diagnostics/fix/', 'POST', {
 
@@ -22068,27 +22393,25 @@
 				ws_this.diagnostics_progress(queue.length, queue.length, ws_this.diagnostics_summary(), true);
 			}
 
-			if(response && response.data && response.data.reload) {
+			if(response && response.data && response.data.reload && response.form) {
 
-				ws_this.api_call('form/' + ws_this.form_id + '/full/', 'GET', false, function(full_response) {
+				ws_this.form = response.form;
+				ws_this.form_build();
 
-					if(full_response && full_response.form) {
+				if(typeof response.form.published_checksum !== 'undefined') {
 
-						ws_this.form = full_response.form;
-						ws_this.form_build();
+					ws_this.published_checksum = response.form.published_checksum;
+				}
 
-						if(full_response.form.checksum) {
+				if(response.form.checksum) {
 
-							ws_this.publish_render(full_response.form.checksum);
-						}
-					}
-
-				}, false, false, true, true);
+					ws_this.publish_render(response.form.checksum);
+				}
 			}
 
 		}, function() {
 
-			button_obj.prop('disabled', false);
+			ws_this.diagnostics_lock(false);
 
 		}, false, true, true);
 	}
@@ -22101,6 +22424,8 @@
 		var row_group = existing.length ? existing.attr('data-diagnostics-group') : '';
 		var row_group_label = existing.length ? existing.attr('data-group-label') : '';
 		var row_label = existing.length ? (existing.attr('data-check-label') || $('.wsf-diagnostics-name', existing).text()) : '';
+
+		this.diagnostics_lock(true);
 
 		if(existing.length) {
 
@@ -22117,10 +22442,13 @@
 
 		$('#wsf-diagnostics-modal [data-action="wsf-diagnostics-copy"], #wsf-diagnostics-modal [data-action="wsf-diagnostics-download"]').prop('disabled', true);
 
+		this.diagnostics_form = this.diagnostics_form_snapshot();
+
 		this.api_call('form/' + this.form_id + '/diagnostics/', 'POST', {
 
 			check_id: check_id,
-			refresh: 1
+			refresh: 1,
+			form: this.diagnostics_form
 
 		}, function(response) {
 
@@ -22502,25 +22830,50 @@
 		$('.wsf-form').removeClass('wsf-editing');
 	}
 
-	// Sidebar - Conditional - Open (LITE upgrade modal)
+	// Sidebar - Conditional - Open (LITE upgrade panel)
 	window.sidebar_conditional_open = function(ws_this, obj_form, obj_button) {
 
+		var obj_outer = $('#wsf-sidebar-conditional');
 		var sidebar_config = $.WS_Form.settings_form.sidebars.conditional;
-		var kb_url = (typeof sidebar_config.kb_url !== 'undefined') ? sidebar_config.kb_url : '/knowledgebase/conditional-logic/';
+		var upgrade_url = ws_this.get_plugin_website_url('/pricing/', 'conditional');
+		var explore_url = ws_this.get_plugin_website_url('/knowledgebase/conditional-logic/', 'conditional');
 
-		ws_this.confirm_modal(
+		// Title
+		obj_outer.html(ws_this.sidebar_title(ws_this.svg(sidebar_config.icon), sidebar_config.label, '', '', '', true));
 
-			ws_this.language('conditional_upgrade_message', false, false),
-			false,
-			{
-				title: ws_this.language('conditional'),
-				confirm_label: ws_this.language('upgrade_to_pro'),
-				confirm_url: ws_this.get_plugin_website_url('/pricing/', 'conditional'),
-				cancel_label: ws_this.language('intro_learn_more'),
-				cancel_url: ws_this.get_plugin_website_url(kb_url, 'conditional'),
-				html: true
-			}
+		// Features
+		var features = [
+
+			{ icon: 'eye', language_id: 'conditional_upgrade_feature_1' },
+			{ icon: 'skip', language_id: 'conditional_upgrade_feature_2' },
+			{ icon: 'action', language_id: 'conditional_upgrade_feature_3' }
+		];
+
+		var features_html = '';
+
+		for(var i = 0; i < features.length; i++) {
+
+			features_html += '<li><span class="wsf-upgrade-feature-icon">' + ws_this.upgrade_svg(features[i].icon) + '</span>' + ws_this.language(features[i].language_id) + '</li>';
+		}
+
+		// Inner
+		obj_outer.append(
+			'<div class="wsf-sidebar-inner">' +
+				'<div class="wsf-upgrade-panel">' +
+					'<div class="wsf-upgrade-icon" aria-hidden="true">' + ws_this.svg(sidebar_config.icon) + '</div>' +
+					'<h3 class="wsf-upgrade-title">' + ws_this.language('conditional_upgrade_title') + '</h3>' +
+					'<p class="wsf-upgrade-copy">' + ws_this.language('conditional_upgrade_message') + '</p>' +
+					'<ul class="wsf-upgrade-features">' + features_html + '</ul>' +
+					'<div class="wsf-upgrade-buttons">' +
+						'<a class="button button-primary wsf-upgrade-button" href="' + ws_this.esc_url(upgrade_url) + '" target="_blank" rel="noopener">' + ws_this.language('sidebar_upgrade_button') + '</a>' +
+						'<a class="button wsf-upgrade-button" href="' + ws_this.esc_url(explore_url) + '" target="_blank" rel="noopener">' + ws_this.language('conditional_upgrade_explore') + '</a>' +
+					'</div>' +
+				'</div>' +
+			'</div>'
 		);
+
+		// Open conditional sidebar
+		ws_this.sidebar_open('conditional');
 	}
 
 	// Sidebar - Action - Open
@@ -22537,7 +22890,7 @@
 		// Inner
 		obj_outer.append('<div class="wsf-sidebar-inner"><fieldset class="wsf-fieldset"><div class="wsf-data-grid" data-object="form" data-id="' + ws_this.esc_attr(ws_this.form_id) + '" data-meta-key="action"></div></fieldset></div>');
 
-		obj_outer.append(ws_this.sidebar_upgrade_html('action_upgrade', 'sidebar_action'));
+		obj_outer.append(ws_this.sidebar_upgrade_banner_html('action', 'sidebar_action', '/integrations/', sidebar_config.icon));
 
 		// Buttons (+ knowledge base help on the right)
 		obj_outer.append(ws_this.sidebar_buttons_html(true, (typeof sidebar_config.kb_url !== 'undefined') ? sidebar_config.kb_url : false));

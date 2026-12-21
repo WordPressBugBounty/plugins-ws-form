@@ -2039,6 +2039,238 @@
 			return $this->id;
 		}
 
+		// One-pass remap of #field() and #section() ids
+		public function db_repair_compile($parse_variables_repairable) {
+
+			$compiled = array(
+
+				'variables' => array(),
+				'hash' => '',
+				'comma' => ''
+			);
+
+			if(!is_array($parse_variables_repairable)) { return $compiled; }
+
+			$names = array();
+
+			foreach($parse_variables_repairable as $object => $parse_variables) {
+
+				if(!is_array($parse_variables)) { continue; }
+				if(empty($this->new_lookup[$object]) || !is_array($this->new_lookup[$object])) { continue; }
+
+				foreach($parse_variables as $parse_variable) {
+
+					$names[(string) $parse_variable] = $object;
+				}
+			}
+
+			$compiled['variables'] = $names;
+
+			if(!count($names)) { return $compiled; }
+
+			$by_length = function($a, $b) {
+
+				return strlen($b) - strlen($a);
+			};
+
+			$quote = function($ids) use ($by_length) {
+
+				if(!count($ids)) { return ''; }
+
+				usort($ids, $by_length);
+
+				$quoted = array();
+
+				foreach($ids as $id) {
+
+					$quoted[] = preg_quote($id, '/');
+				}
+
+				return implode('|', $quoted);
+			};
+
+			$hash_ids = array();
+			$field_ids = array();
+			$has_field_variable = false;
+
+			foreach($names as $object) {
+
+				if($object === 'field') { $has_field_variable = true; }
+				if(empty($this->new_lookup[$object]) || !is_array($this->new_lookup[$object])) { continue; }
+
+				foreach(array_keys($this->new_lookup[$object]) as $id) {
+
+					$hash_ids[(string) $id] = true;
+
+					if($object === 'field') { $field_ids[(string) $id] = true; }
+				}
+			}
+
+			$name_list = array_keys($names);
+			$id_pattern = $quote(array_keys($hash_ids));
+			$name_pattern = $quote($name_list);
+
+			if(($name_pattern !== '') && ($id_pattern !== '')) {
+
+				// Delimiter stays in the string so the next id can still match
+				$compiled['hash'] = '#(?<var>' . $name_pattern . ')\((?<id>' . $id_pattern . ')(?=(?<delim>[,)]))';
+			}
+
+			if($has_field_variable) {
+
+				$field_pattern = $quote(array_keys($field_ids));
+
+				if($field_pattern !== '') {
+
+					$compiled['comma'] = '(?<prefix>, ?)(?<cid>' . $field_pattern . ')(?=(?<cdelim>[,)]))';
+				}
+			}
+
+			return $compiled;
+		}
+
+		public function db_repair_string($value, $compiled, $comma) {
+
+			if(!is_string($value) || ($value === '')) { return $value; }
+
+			$has_hash = (strpos($value, '#') !== false);
+
+			if(!$has_hash && !$comma) { return $value; }
+			if(!$has_hash && (strpos($value, ',') === false)) { return $value; }
+
+			$pattern = (!empty($compiled['hash'])) ? $compiled['hash'] : '';
+
+			if($comma && !empty($compiled['comma'])) {
+
+				$pattern = ($pattern !== '') ? $pattern . '|' . $compiled['comma'] : $compiled['comma'];
+			}
+
+			if($pattern === '') { return $value; }
+
+			$matched = preg_match_all('/' . $pattern . '/', $value, $matches, PREG_OFFSET_CAPTURE | PREG_SET_ORDER);
+
+			if(!$matched) { return $value; }
+
+			$out = '';
+			$pos = 0;
+
+			foreach($matches as $match) {
+
+				$start = $match[0][1];
+
+				if($start < $pos) { continue; }
+
+				$out .= substr($value, $pos, $start - $pos);
+
+				$end = $start + strlen($match[0][0]);
+				$var = (isset($match['var'])) ? $match['var'][0] : '';
+
+				if($var !== '') {
+
+					$id = $match['id'][0];
+					$object = (isset($compiled['variables'][$var])) ? $compiled['variables'][$var] : '';
+
+					if(
+						($object === '') ||
+						!isset($this->new_lookup[$object]) ||
+						!is_array($this->new_lookup[$object]) ||
+						!array_key_exists($id, $this->new_lookup[$object])
+					) {
+
+						$out .= $match[0][0];
+						$pos = $end;
+						continue;
+					}
+
+					$new = $this->new_lookup[$object][$id];
+
+					if($new != '') {
+
+						$out .= '#' . $var . '(' . $new;
+						$pos = $end;
+
+					} else {
+
+						// Drop #var(id) or #var(id, including the delimiter
+						$pos = $end + 1;
+					}
+
+					continue;
+				}
+
+				$cid = (isset($match['cid'])) ? $match['cid'][0] : '';
+
+				if(
+					($cid !== '') &&
+					isset($this->new_lookup['field']) &&
+					is_array($this->new_lookup['field']) &&
+					array_key_exists($cid, $this->new_lookup['field'])
+				) {
+
+					$new = $this->new_lookup['field'][$cid];
+
+					if($new != '') {
+
+						$out .= $match['prefix'][0] . $new;
+						$pos = $end;
+
+					} else {
+
+						$pos = $end + 1;
+					}
+
+					continue;
+				}
+
+				$out .= $match[0][0];
+				$pos = $end;
+			}
+
+			$out .= substr($value, $pos);
+
+			return $out;
+		}
+
+		public function db_repair_value($value, $compiled, $comma, &$changed) {
+
+			if(is_string($value)) {
+
+				$repaired = self::db_repair_string($value, $compiled, $comma);
+
+				if($repaired !== $value) { $changed = true; }
+
+				return $repaired;
+			}
+
+			if(is_array($value)) {
+
+				foreach($value as $key => $child) {
+
+					// Comma lists only in strings that contain a # variable (data grid cells included)
+					$child_comma = is_string($child) && (strpos($child, '#') !== false);
+
+					$value[$key] = self::db_repair_value($child, $compiled, $child_comma, $changed);
+				}
+
+				return $value;
+			}
+
+			if(is_object($value)) {
+
+				foreach($value as $key => $child) {
+
+					// Comma lists only in strings that contain a # variable (data grid cells included)
+					$child_comma = is_string($child) && (strpos($child, '#') !== false);
+
+					$value->{$key} = self::db_repair_value($child, $compiled, $child_comma, $changed);
+				}
+
+				return $value;
+			}
+
+			return $value;
+		}
+
 		// Action repair (Repairs a duplicated action and replaces with new_lookup values)
 		public function db_action_repair() {
 
@@ -2047,6 +2279,7 @@
 
 			// Get parse variables repairable
 			$parse_variables_repairable = WS_Form_Config::get_parse_variables_repairable();
+			$repair_compiled = self::db_repair_compile($parse_variables_repairable);
 
 			// Get meta keys
 			$meta_keys = WS_Form_Config::get_meta_keys();
@@ -2111,23 +2344,14 @@
 
 							foreach($repeater_row as $key => $value) {
 
-								// String replace - Field
-								foreach($this->new_lookup['field'] as $field_id_old => $field_id_new) {
+								if(is_string($value)) {
 
-									foreach($parse_variables_repairable['field'] as $parse_variable) {
+									$metas->{$meta_key}[$repeater_key]->{$key} = self::db_repair_string($value, $repair_compiled, false);
 
-										$metas->{$meta_key}[$repeater_key]->{$key} = str_replace('#' . $parse_variable . '(' . $field_id_old . ')', ($field_id_new != '') ? '#' . $parse_variable . '(' . $field_id_new . ')' : '',$metas->{$meta_key}[$repeater_key]->{$key});
-										$metas->{$meta_key}[$repeater_key]->{$key} = str_replace('#' . $parse_variable . '(' . $field_id_old . ',', ($field_id_new != '') ? '#' . $parse_variable . '(' . $field_id_new . ',' : '',$metas->{$meta_key}[$repeater_key]->{$key});
-									}
-								}
+								} elseif(is_int($value) || is_float($value)) {
 
-								// String replace - Section
-								foreach($this->new_lookup['section'] as $section_id_old => $section_id_new) {
-
-									foreach($parse_variables_repairable['section'] as $parse_variable) {
-
-										$metas->{$meta_key}[$repeater_key]->{$key} = str_replace('#' . $parse_variable . '(' . $section_id_old . ')', ($section_id_new != '') ? '#' . $parse_variable . '(' . $section_id_new . ')' : '', $metas->{$meta_key}[$repeater_key]->{$key});
-									}
+									// str_replace cast these to strings
+									$metas->{$meta_key}[$repeater_key]->{$key} = (string) $value;
 								}
 							}
 						}
@@ -2145,34 +2369,14 @@
 							$metas->{$meta_key} = $this->new_lookup['field'][$meta_value];
 						}
 
-						// String replace - Field
-						foreach($this->new_lookup['field'] as $field_id_old => $field_id_new) {
+						if(is_string($metas->{$meta_key})) {
 
-							foreach($parse_variables_repairable['field'] as $parse_variable) {
+							$metas->{$meta_key} = self::db_repair_string($metas->{$meta_key}, $repair_compiled, true);
 
-								// Whole
-								$metas->{$meta_key} = str_replace('#' . $parse_variable . '(' . $field_id_old . ')', ($field_id_new != '') ? '#' . $parse_variable . '(' . $field_id_new . ')' : '', $metas->{$meta_key});
+						} elseif(is_int($metas->{$meta_key}) || is_float($metas->{$meta_key})) {
 
-								// Start
-								$metas->{$meta_key} = str_replace('#' . $parse_variable . '(' . $field_id_old . ',', ($field_id_new != '') ? '#' . $parse_variable . '(' . $field_id_new . ',' : '', $metas->{$meta_key});
-
-								// Mid
-								$metas->{$meta_key} = str_replace(',' . $field_id_old . ',', ($field_id_new != '') ? ',' . $field_id_new . ',' : '', $metas->{$meta_key});
-								$metas->{$meta_key} = str_replace(', ' . $field_id_old . ',', ($field_id_new != '') ? ', ' . $field_id_new . ',' : '', $metas->{$meta_key});
-
-								// End
-								$metas->{$meta_key} = str_replace(',' . $field_id_old . ')', ($field_id_new != '') ? ',' . $field_id_new . ')' : '', $metas->{$meta_key});
-								$metas->{$meta_key} = str_replace(', ' . $field_id_old . ')', ($field_id_new != '') ? ', ' . $field_id_new . ')' : '', $metas->{$meta_key});
-							}
-						}
-
-						// String replace - Section
-						foreach($this->new_lookup['section'] as $section_id_old => $section_id_new) {
-
-							foreach($parse_variables_repairable['section'] as $parse_variable) {
-
-								$metas->{$meta_key} = str_replace('#' . $parse_variable . '(' . $section_id_old . ')', ($section_id_new != '') ? '#' . $parse_variable . '(' . $section_id_new . ')' : '', $metas->{$meta_key});
-							}
+							// str_replace cast these to strings
+							$metas->{$meta_key} = (string) $metas->{$meta_key};
 						}
 					}
 				}
@@ -2254,25 +2458,27 @@
 				}
 			}
 
+			$repair_compiled = self::db_repair_compile(WS_Form_Config::get_parse_variables_repairable());
+
 			// Repair form (unless we're filtering by section IDs)
 			if(
 				($filter_group_ids === false) &&
 				($filter_section_ids === false)
 			) {
 
-				self::db_meta_repair_process($form_object, 'form', $meta_key_check);
+				self::db_meta_repair_process($form_object, 'form', $meta_key_check, $repair_compiled);
 			}
 
 			// Run through each field and look for these meta keys
 			$fields = WS_Form_Common::get_fields_from_form($form_object, true, $filter_group_ids, $filter_section_ids);
 			foreach($fields as $field) {
 
-				self::db_meta_repair_process($field, 'field', $meta_key_check);
+				self::db_meta_repair_process($field, 'field', $meta_key_check, $repair_compiled);
 			}
 		}
 
 		// Meta repair - Process
-		public function db_meta_repair_process($object, $object_type, $meta_key_check) {
+		public function db_meta_repair_process($object, $object_type, $meta_key_check, $repair_compiled = false) {
 
 			// Get field meta as array
 			$object_meta = (array) $object->meta;
@@ -2327,110 +2533,43 @@
 				}
 			}
 
-			// Get parse variables repairable
-			$parse_variables_repairable = WS_Form_Config::get_parse_variables_repairable();
+			if($repair_compiled === false) { $repair_compiled = self::db_repair_compile(WS_Form_Config::get_parse_variables_repairable()); }
 
-			// Variable replace
-			foreach($this->new_lookup['field'] as $object_id_old => $object_id_new) {
+			// Field label. Comma lists are included.
+			if(($object_type == 'field') && isset($object->label) && is_string($object->label)) {
 
-				foreach($parse_variables_repairable['field'] as $parse_variable) {
+				$label = self::db_repair_string($object->label, $repair_compiled, true);
 
-					$replace_this_array = array(
+				if($label !== $object->label) {
 
-						// Whole
-						'#' . $parse_variable . '(' . $object_id_old . ')' => '#' . $parse_variable . '(' . $object_id_new . ')',
-
-						// Start
-						'#' . $parse_variable . '(' . $object_id_old . ',' => '#' . $parse_variable . '(' . $object_id_new . ',',
-
-						// Mid
-						',' . $object_id_old . ',' => ',' . $object_id_new . ',',
-						', ' . $object_id_old . ',' => ', ' . $object_id_new . ',',
-
-						// End
-						',' . $object_id_old . ')' => ',' . $object_id_new . ')',
-						', ' . $object_id_old . ')' => ', ' . $object_id_new . ')'
-					);
-
-					foreach($replace_this_array as $replace_this => $with_this) {
-
-						$with_this_final = ($object_id_new != '') ? $with_this : '';
-
-						// Update label
-						if($object_type == 'field') {
-
-							$object->label = str_replace(
-
-								$replace_this,
-								$with_this_final,
-								$object->label,
-								$counter
-							);
-							if($counter > 0) { $object_update = true; }
-						}
-
-						// Update meta data
-						foreach($object_meta as $object_meta_key => $object_meta_value) {
-
-							if(is_string($object_meta_value)) {
-
-								if(
-									empty($object_meta_value) ||
-									(strpos($object_meta_value, '#') === false)
-								) {
-									continue;
-								}
-
-								$object_meta[$object_meta_key] = str_replace(
-
-									$replace_this,
-									$with_this_final,
-									$object_meta[$object_meta_key],
-									$counter
-								);
-								if($counter > 0) { $object_meta_update = true; }
-							}
-						}
-					}
+					$object->label = $label;
+					$object_update = true;
 				}
 			}
 
-			foreach($this->new_lookup['section'] as $section_id_old => $section_id_new) {
+			foreach($object_meta as $object_meta_key => $object_meta_value) {
 
-				foreach($object_meta as $object_meta_key => $object_meta_value) {
+				// Field meta includes data-grid cells. Form meta does not. conditional and action are repaired separately.
+				if($object_type == 'field') {
 
-					if(is_string($object_meta_value)) {
+					$changed = false;
+					$top_comma = is_string($object_meta_value) && (strpos($object_meta_value, '#') !== false);
+					$repaired = self::db_repair_value($object_meta_value, $repair_compiled, $top_comma, $changed);
 
-						if(
-							empty($object_meta_value) ||
-							(strpos($object_meta_value, '#') === false)
-						) {
-							continue;
-						}
+					if($changed) {
 
-						foreach($parse_variables_repairable['section'] as $parse_variable) {
+						$object_meta[$object_meta_key] = $repaired;
+						$object_meta_update = true;
+					}
 
-							$replace_this_array = array(
+				} elseif(is_string($object_meta_value) && ($object_meta_value !== '') && (strpos($object_meta_value, '#') !== false)) {
 
-								'#' . $parse_variable . '(' . $section_id_old . ')' => '#' . $parse_variable . '(' . $section_id_new . ')',
-								'#' . $parse_variable . '(' . $section_id_old . ',' => '#' . $parse_variable . '(' . $section_id_new . ','
-							);
+					$repaired = self::db_repair_string($object_meta_value, $repair_compiled, true);
 
-							foreach($replace_this_array as $replace_this => $with_this) {
+					if($repaired !== $object_meta_value) {
 
-								$with_this_final = ($section_id_new != '') ? $with_this : '';
-
-								$object_meta[$object_meta_key] = str_replace(
-
-									$replace_this,
-									$with_this_final,
-									$object_meta[$object_meta_key],
-									$counter
-								);
-
-								if($counter > 0) { $object_meta_update = true; }
-							}
-						}
+						$object_meta[$object_meta_key] = $repaired;
+						$object_meta_update = true;
 					}
 				}
 			}

@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: WS Form\n"
 "Report-Msgid-Bugs-To: https://wsform.com/support\n"
 "POT-Creation-Date: 2026-10-13T03:43:56+00:00\n"
-"PO-Revision-Date: 2026-12-02T01:29:09-05:00\n"
+"PO-Revision-Date: 2026-12-21T02:02:05-05:00\n"
 "Last-Translator: WS Form\n"
 "Language-Team: WS Form\n"
 "Language: pt_PT\n"
@@ -4656,17 +4656,11 @@ msgstr "Não obrigado"
 msgid "Week"
 msgstr "Semana"
 
-#: includes/class-ws-form-common.php:5923
-msgid "Copy Report"
-msgstr "Copiar relatório"
 
 #: includes/class-ws-form-common.php:5924
 msgid "Copied!"
 msgstr "Copiado!"
 
-#: includes/class-ws-form-common.php:5934
-msgid "Download Report"
-msgstr "Transferir relatório"
 
 #: includes/class-ws-form-common.php:5968
 msgid "Show plugins"
@@ -15306,15 +15300,6 @@ msgstr ""
 msgid "Delete tab"
 msgstr "Eliminar separador"
 
-#: includes/config/class-ws-form-config-ability-structure.php:327
-msgid ""
-"Permanently delete a tab and its sections/fields. Cannot delete the last tab "
-"on a form. Use the tabs tool to get tab IDs."
-msgstr ""
-"Eliminar permanentemente um separador e as respetivas secções/campos. Não é "
-"possível eliminar o último separador de um formulário. Utilize a ferramenta "
-"de separadores para obter IDs de separador."
-
 #: includes/config/class-ws-form-config-ability-structure.php:362
 msgid "Add section"
 msgstr "Adicionar secção"
@@ -15335,29 +15320,9 @@ msgstr "Atualizar secção"
 msgid "Delete section"
 msgstr "Eliminar secção"
 
-#: includes/config/class-ws-form-config-ability-structure.php:483
-msgid ""
-"Permanently delete a section and its fields. Cannot delete the last section "
-"on a tab. Use the sections tool to get section IDs."
-msgstr ""
-"Elimine permanentemente uma secção e os seus campos. Não é possível eliminar "
-"a última secção num separador. Utilize a ferramenta sections para obter "
-"IDs de secção."
-
 #: includes/config/class-ws-form-config-ability-structure.php:522
 msgid "List actions"
 msgstr "Listar ações"
-
-#: includes/config/class-ws-form-config-ability-structure.php:523
-msgid ""
-"Returns form actions (including Send Email notifications) with row_id, "
-"index, type id, label, and meta_summary. Prefer row_id for action-update and "
-"action-delete. Form notifications are Send Email actions, not form settings."
-msgstr ""
-"Devolve ações do formulário (incluindo notificações Enviar e-mail) com "
-"row_id, index, ID do tipo, etiqueta e meta_summary. Prefira row_id para "
-"action-update e action-delete. As notificações do formulário são ações "
-"Enviar e-mail, não definições do formulário."
 
 #: includes/config/class-ws-form-config-ability-structure.php:565
 msgid "Add action"
@@ -15391,25 +15356,9 @@ msgstr ""
 msgid "Delete action"
 msgstr "Eliminar ação"
 
-#: includes/config/class-ws-form-config-ability-structure.php:672
-msgid ""
-"Delete an action by row_id (preferred), index, or unique label_match. Cannot "
-"delete the last email, message, or database action."
-msgstr ""
-"Eliminar uma ação por row_id (preferencial), índice ou label_match único. "
-"Não é possível eliminar a última ação de e-mail, mensagem ou base de dados."
-
 #: includes/config/class-ws-form-config-ability-structure.php:707
 msgid "List conditionals"
 msgstr "Listar condicionais"
-
-#: includes/config/class-ws-form-config-ability-structure.php:708
-msgid ""
-"Returns form conditionals with row_id, index, label, and a short IF/THEN "
-"summary. Prefer row_id for conditional-update and conditional-delete."
-msgstr ""
-"Devolve condicionais do formulário com row_id, index, etiqueta e um breve "
-"resumo IF/THEN. Prefira row_id para conditional-update e conditional-delete."
 
 #: includes/config/class-ws-form-config-ability-structure.php:749
 msgid "Add conditional"
@@ -15440,30 +15389,9 @@ msgstr ""
 msgid "Delete conditional"
 msgstr "Eliminar condicional"
 
-#: includes/config/class-ws-form-config-ability-structure.php:836
-msgid ""
-"Delete a conditional by row_id (preferred), index, or unique label_match. "
-"Use the conditionals tool first."
-msgstr ""
-"Eliminar uma condicional por row_id (preferido), index ou label_match único. "
-"Utilize primeiro a ferramenta de condicionais."
-
 #: includes/config/class-ws-form-config-ability.php:27
 msgid "List forms"
 msgstr "Listar formulários"
-
-#: includes/config/class-ws-form-config-ability.php:28
-msgid ""
-"Returns a list of forms in WS Form. Each form includes folder_id. 0 means "
-"the form is not in a folder. Pass folder_id to list only the forms assigned "
-"to that folder. Omit folder_id to list every form. A parent folder does not "
-"include forms in its subfolders."
-msgstr ""
-"Devolve uma lista de formulários no WS Form. Cada formulário inclui "
-"folder_id. 0 significa que o formulário não está numa pasta. Passe folder_id "
-"para listar apenas os formulários atribuídos a essa pasta. Omita folder_id "
-"para listar todos os formulários. Uma pasta principal não inclui formulários "
-"nas suas subpastas."
 
 #: includes/config/class-ws-form-config-ability.php:134
 msgid "List form folders"
@@ -15606,28 +15534,6 @@ msgstr ""
 msgid "Update a form from a JSON string"
 msgstr "Atualizar um formulário a partir de uma string JSON"
 
-#: includes/config/class-ws-form-config-ability.php:754
-msgid ""
-"Use this tool to modify an existing form using JSON from form-get-json. "
-"Prefer field-update for single-field label or meta changes. Use this tool to "
-"add or edit form email notifications by updating the actions array (Send "
-"Email actions). Notifications are not in form settings. To email the person "
-"completing the form, set an email action meta.to to #field(id) for their "
-"email field. To add a new field, use field-add instead. Keep the same groups/"
-"sections/fields structure. When actions or conditionals are included, they "
-"replace the form actions or conditionals."
-msgstr ""
-"Utilize esta ferramenta para modificar um formulário existente usando JSON "
-"de form-get-json. Prefira field-update para alterações de rótulo ou meta de "
-"um único campo. Utilize esta ferramenta para adicionar ou editar "
-"notificações por e-mail do formulário atualizando o array actions (ações "
-"Enviar e-mail). As notificações não estão nas definições do formulário. Para "
-"enviar um e-mail à pessoa que está a preencher o formulário, defina um "
-"meta.to de uma ação de e-mail como #field(id) para o campo de e-mail dessa "
-"pessoa. Para adicionar um novo campo, utilize antes field-add. Mantenha a "
-"mesma estrutura de grupos/secções/campos. Quando actions ou conditionals são "
-"incluídos, substituem as actions ou conditionals do formulário."
-
 #: includes/config/class-ws-form-config-ability.php:839
 msgid "Publish form"
 msgstr "Publicar formulário"
@@ -15658,19 +15564,9 @@ msgstr ""
 msgid "Lock form"
 msgstr "Bloquear formulário"
 
-#: includes/config/class-ws-form-config-ability.php:950
-msgid "Lock a form by ID so it cannot be edited. Unlock is a separate action."
-msgstr ""
-"Bloqueia um formulário por ID para que não possa ser editado. Desbloquear é "
-"uma ação separada."
-
 #: includes/config/class-ws-form-config-ability.php:1010
 msgid "Unlock form"
 msgstr "Desbloquear formulário"
-
-#: includes/config/class-ws-form-config-ability.php:1011
-msgid "Unlock a form by ID so it can be edited again."
-msgstr "Desbloqueia um formulário por ID para que possa ser editado novamente."
 
 #: includes/config/class-ws-form-config-ability.php:1071
 msgid "Clone form"
@@ -15712,16 +15608,6 @@ msgstr ""
 #: includes/config/class-ws-form-config-ability.php:1268
 msgid "Get statistical data about a form by ID"
 msgstr "Obter dados estatísticos sobre um formulário por ID"
-
-#: includes/config/class-ws-form-config-ability.php:1269
-msgid ""
-"Returns statistical data about a form by ID including total views, saves, "
-"submissions, daily figures, as well as the total number of submission "
-"records and how many of those are unread."
-msgstr ""
-"Devolve dados estatísticos sobre um formulário por ID, incluindo o total de "
-"visualizações, gravações, submissões, valores diários, bem como o número "
-"total de registos de submissão e quantos desses estão por ler."
 
 #: includes/config/class-ws-form-config-ability.php:1417
 msgid "List submissions"
@@ -15829,10 +15715,6 @@ msgstr "Atualizar campo"
 #: includes/config/class-ws-form-config-ability.php:2613
 msgid "Delete field"
 msgstr "Excluir campo"
-
-#: includes/config/class-ws-form-config-ability.php:2614
-msgid "Use this tool to delete a field from a form."
-msgstr "Utilize esta ferramenta para eliminar um campo de um formulário."
 
 #: includes/config/class-ws-form-config-ability.php:2698
 msgid "List styles"
@@ -16739,68 +16621,14 @@ msgstr "Pesquisar tipo de campo..."
 msgid "Section search..."
 msgstr "Pesquisa de secção..."
 
-#: includes/config/class-ws-form-config-admin.php:1046
-msgid "Ready for More?"
-msgstr "Pronto para mais?"
-
 #: includes/config/class-ws-form-config-admin.php:1047
 #: includes/config/class-ws-form-config-admin.php:1052
 msgid "Upgrade"
 msgstr "Atualizar"
 
-#: includes/config/class-ws-form-config-admin.php:1048
-msgid "65+ field types, Conditional Logic, 110+ integrations, and more."
-msgstr ""
-"Mais de 65 tipos de campo, Lógica condicional, mais de 110 integrações e "
-"muito mais."
-
-#: includes/config/class-ws-form-config-admin.php:1049
-msgid "More sections, conditional logic & more"
-msgstr "Mais secções, lógica condicional e mais"
-
-#: includes/config/class-ws-form-config-admin.php:1050
-msgid "More actions. More automation. More possibilities."
-msgstr "Mais ações. Mais automatização. Mais possibilidades."
-
 #: includes/config/class-ws-form-config-admin.php:1053
 msgid "Calculated Fields"
 msgstr "Campos calculados"
-
-#. translators: %1$s/%2$s: Opening/closing <strong> tags
-#: includes/config/class-ws-form-config-admin.php:1059
-#, php-format
-msgid "%1$sConditional Logic Is a PRO Feature%2$s"
-msgstr "%1$sA lógica condicional é uma funcionalidade PRO%2$s"
-
-#. translators: %1$s/%2$s: Opening/closing <strong> tags around WS Form PRO
-#: includes/config/class-ws-form-config-admin.php:1066
-#, php-format
-msgid ""
-"Conditional Logic is available in %1$sWS Form PRO%2$s and lets you create "
-"smart, interactive forms that adapt as people complete them."
-msgstr ""
-"A Lógica Condicional está disponível no %1$sWS Form PRO%2$s e permite-lhe "
-"criar formulários inteligentes e interativos que se adaptam à medida que as "
-"pessoas os preenchem."
-
-#: includes/config/class-ws-form-config-admin.php:1070
-msgid ""
-"Show or hide fields, skip irrelevant questions, trigger actions based on "
-"user input, and build more intuitive form experiences without writing code."
-msgstr ""
-"Mostrar ou ocultar campos, ignorar perguntas irrelevantes, acionar ações com "
-"base na introdução do utilizador e criar experiências de formulário mais "
-"intuitivas sem escrever código."
-
-#. translators: %1$s/%2$s: Opening/closing <strong> tags around WS Form PRO
-#: includes/config/class-ws-form-config-admin.php:1074
-#, php-format
-msgid ""
-"Upgrade to %1$sWS Form PRO%2$s to unlock Conditional Logic and many more "
-"advanced features."
-msgstr ""
-"Atualize para %1$sWS Form PRO%2$s para desbloquear a Lógica Condicional e "
-"muitas outras funcionalidades avançadas."
 
 #. translators: %1$s/%2$s: Opening/closing <strong> tags
 #: includes/config/class-ws-form-config-admin.php:1084
@@ -16872,9 +16700,8 @@ msgid "Case Sensitive"
 msgstr "Sensível a maiúsculas e minúsculas"
 
 #: includes/config/class-ws-form-config-admin.php:1123
-msgid "Hold ⌘ (Mac) or CTRL (PC) for multiple."
-msgstr ""
-"Mantenha premida a tecla ⌘ (Mac) ou CTRL (PC) para selecionar múltiplos."
+msgid "Click a row to add or remove it. Shift-click to select a range."
+msgstr "Clique numa fila para a adicionar ou remover. Shift-clique para selecionar um intervalo."
 
 #: includes/config/class-ws-form-config-admin.php:1124
 msgid "Enter one value per line"
@@ -19220,18 +19047,6 @@ msgstr "Use por sua conta e risco!"
 #: includes/config/class-ws-form-config-option.php:807
 msgid "Allow Deletes"
 msgstr "Permitir eliminações"
-
-#: includes/config/class-ws-form-config-option.php:815
-msgid "If enabled, form and style deletions can be made by AI clients."
-msgstr ""
-"Se ativado, as eliminações de formulários e estilos podem ser efetuadas por "
-"clientes de IA."
-
-#: includes/config/class-ws-form-config-option.php:816
-msgid "If enabled, form deletions can be made by AI clients."
-msgstr ""
-"Se ativado, as eliminações de formulários podem ser efetuadas por clientes "
-"de IA."
 
 #: includes/config/class-ws-form-config-option.php:826
 msgid "Abilities API"
@@ -26533,14 +26348,17 @@ msgstr "Testar novamente"
 msgid "Add-ons"
 msgstr "Extras"
 
-msgid "Check From address DNS and email delivery with WS Form PRO."
-msgstr "Verifique o DNS do endereço de origem e a entrega de email com o WS Form PRO."
+msgid "Avoid Losing Valuable Leads"
+msgstr "Evite perder leads valiosos"
+
+msgid "Identify email delivery issues before they cost you business with end-to-end email testing in WS Form PRO."
+msgstr "Identifique problemas de entrega de email antes que custem negócio, com testes de email de ponta a ponta no WS Form PRO."
 
 msgid "Form diagnostics"
 msgstr "Diagnóstico do formulário"
 
-msgid "Runs the diagnostics for a form and returns the results as JSON. It may send one test email per Send Email action. A cached delivery result is reused for 12 hours."
-msgstr "Executa o diagnóstico de um formulário e devolve os resultados em JSON. Pode enviar um email de teste por ação Enviar email. Um resultado de entrega guardado é reutilizado durante 12 horas."
+msgid "Runs the diagnostics for the published form and returns the results as JSON. It may send one test email per Send Email action. A cached delivery result is reused for 12 hours."
+msgstr "Executa o diagnóstico do formulário publicado e devolve os resultados em JSON. Pode enviar um email de teste por ação Enviar email. Um resultado de entrega guardado é reutilizado durante 12 horas."
 
 #. translators: %s: Error message
 msgid "Error running form diagnostics: %s"
@@ -26753,3 +26571,257 @@ msgstr "A verificar %1$s - %2$s..."
 #: includes/core/class-ws-form-translate.php:1121
 msgid "Condition: %1$s - %2$s: %3$s"
 msgstr "Condição: %1$s - %2$s: %3$s"
+
+msgid "Preparing the test..."
+msgstr "A preparar o teste..."
+
+msgid "This will only take a moment."
+msgstr "Isto demora apenas um momento."
+
+msgid "Preparing..."
+msgstr "A preparar..."
+
+msgid "This form has not been published."
+msgstr "Este formulário não foi publicado."
+
+msgid "This form has unpublished changes."
+msgstr "Este formulário tem alterações por publicar."
+
+msgid "This form is published."
+msgstr "Este formulário está publicado."
+
+msgid "This submission is not saved and is not sent to an action."
+msgstr "Esta submissão não é guardada e não é enviada para uma acção."
+
+msgid "This submission is saved or sent."
+msgstr "Esta submissão é guardada ou enviada."
+
+msgid "The From address uses a form field. Use an address on your domain, and put the field in Reply To."
+msgstr "O endereço De usa um campo do formulário. Use um endereço no seu domínio e coloque o campo em Responder para."
+
+msgid "Use Reply To"
+msgstr "Usar Responder para"
+
+msgid "Skipped because the From address uses a form field."
+msgstr "Ignorado porque o endereço De usa um campo do formulário."
+
+msgid "To set up a captcha, first enter your keys in the global settings."
+msgstr "Para configurar um captcha, introduza primeiro as suas chaves nas definições globais."
+
+msgid "Conditions and Statements"
+msgstr "Condições e instruções"
+
+msgid "No conditional logic."
+msgstr "Sem lógica condicional."
+
+msgid "All conditions and statements are configured correctly."
+msgstr "Todas as condições e instruções estão configuradas corretamente."
+
+msgid "Edit Action"
+msgstr "Editar Acção"
+
+#. translators: %s: Action label
+msgid "Edit Action: %s"
+msgstr "Editar Acção: %s"
+
+msgid "Edit Condition"
+msgstr "Editar Condição"
+
+#. translators: %s: Conditional label
+msgid "Edit Condition: %s"
+msgstr "Editar Condição: %s"
+
+msgid "Some conditions or statements need attention."
+msgstr "Algumas condições ou instruções precisam de atenção."
+
+msgid "Conditional data could not be read"
+msgstr "Não foi possível ler os dados condicionais"
+
+msgid "No conditions"
+msgstr "Sem condições"
+
+msgid "No statements"
+msgstr "Sem instruções"
+
+msgid "Object not selected"
+msgstr "Objeto não selecionado"
+
+msgid "Object not found"
+msgstr "Objeto não encontrado"
+
+msgid "Action is disabled"
+msgstr "A acção está desativada"
+
+msgid "Variable not set"
+msgstr "Variável não definida"
+
+msgid "Event or logic not selected"
+msgstr "Evento ou lógica não selecionado"
+
+msgid "Event or logic not available"
+msgstr "Evento ou lógica não disponível"
+
+msgid "Action not selected"
+msgstr "Acção não selecionada"
+
+msgid "Action not available"
+msgstr "Acção não disponível"
+
+msgid "Not found: %s"
+msgstr "Não encontrado: %s"
+
+msgid "Field to match not selected"
+msgstr "Campo a comparar não selecionado"
+
+msgid "Value must be a number"
+msgstr "O valor tem de ser um número"
+
+msgid "Value not selected"
+msgstr "Valor não selecionado"
+
+msgid "Value is empty"
+msgstr "O valor está vazio"
+
+msgid "Row not selected"
+msgstr "Linha não selecionada"
+
+msgid "Row not found"
+msgstr "Linha não encontrada"
+
+msgid "No actions to check."
+msgstr "Sem acções para verificar."
+
+msgid "All action settings reference fields and sections that exist."
+msgstr "Todas as configurações das acções referem-se a campos e secções que existem."
+
+msgid "Some actions reference fields or sections that no longer exist."
+msgstr "Algumas acções referem-se a campos ou secções que já não existem."
+
+msgid "This form has conditionals that cannot be edited through JSON. Include them unchanged from form-get-json, or remove them with conditional-delete."
+msgstr "Este formulário tem condicionais que não podem ser editados através de JSON. Inclua-os sem alterações a partir de form-get-json ou remova-os com conditional-delete."
+
+msgid "This conditional cannot be edited through JSON. Remove it with conditional-delete."
+msgstr "Este condicional não pode ser editado através de JSON. Remova-o com conditional-delete."
+
+msgid "Conditional data cannot be edited through JSON."
+msgstr "Os dados do condicional não podem ser editados através de JSON."
+
+msgid "IF condition cannot be edited through JSON."
+msgstr "A condição IF não pode ser editada através de JSON."
+
+msgid "IF object %s cannot be edited through JSON."
+msgstr "O objeto IF %s não pode ser editado através de JSON."
+
+msgid "IF logic %s cannot be edited through JSON."
+msgstr "A lógica IF %s não pode ser editada através de JSON."
+
+msgid "Conditional has no IF conditions that can be edited through JSON."
+msgstr "O condicional não tem condições IF que possam ser editadas através de JSON."
+
+msgid "Conditional has no THEN actions that can be edited through JSON."
+msgstr "O condicional não tem ações THEN que possam ser editadas através de JSON."
+
+msgid "THEN action %s cannot be edited through JSON."
+msgstr "A ação THEN %s não pode ser editada através de JSON."
+
+msgid "THEN action cannot be edited through JSON."
+msgstr "A ação THEN não pode ser editada através de JSON."
+
+msgid "ELSE action %s cannot be edited through JSON."
+msgstr "A ação ELSE %s não pode ser editada através de JSON."
+
+msgid "ELSE action cannot be edited through JSON."
+msgstr "A ação ELSE não pode ser editada através de JSON."
+
+msgid "%s is not configured. Add the site key and secret key in WS Form settings."
+msgstr "%s não está configurado. Adicione a chave do site e a chave secreta nas definições do WS Form."
+
+msgid "Use this tool to modify an existing form using JSON from form-get-json. Prefer field-update for single-field label or meta changes. Use this tool to add or edit form email notifications by updating the actions array (Send Email actions). Notifications are not in form settings. To email the person completing the form, set an email action meta.to to #field(id) for their email field. To add a new field, use field-add instead. Keep the same groups/sections/fields structure. When actions or conditionals are included, they replace the form actions or conditionals. Conditionals with supported set to false must be included unchanged."
+msgstr "Use esta ferramenta para modificar um formulário existente com o JSON de form-get-json. Prefira field-update para a etiqueta ou os meta de um único campo. Adicione ou edite notificações de email atualizando o array actions (ações Send Email). As notificações não estão nas definições do formulário. Para escrever a quem preenche o formulário, defina meta.to de uma ação de email como #field(id) do campo de email. Para adicionar um campo, use field-add. Mantenha a estrutura groups/sections/fields. Quando actions ou conditionals estão incluídos, substituem as ações ou os condicionais do formulário. Condicionais com supported definido como false têm de ser incluídos sem alterações."
+
+msgid "Returns every form conditional with row_id, index, label, and a short IF/THEN summary. Rules that cannot be edited through JSON are included with supported set to false. Prefer row_id for conditional-update and conditional-delete."
+msgstr "Devolve cada condicional do formulário com row_id, index, etiqueta e um resumo curto IF/THEN. As regras que não podem ser editadas através de JSON são incluídas com supported definido como false. Prefira row_id para conditional-update e conditional-delete."
+
+msgid "Returns form actions (including Send Email notifications) with row_id, index, type id, label, and meta_summary. Email actions include to, subject, and message_length instead of the message body. Use form-get-json for the message. Prefer row_id for action-update and action-delete. Form notifications are Send Email actions, not form settings."
+msgstr "Devolve as ações do formulário (incluindo notificações Send Email) com row_id, index, id do tipo, etiqueta e meta_summary. As ações de email incluem to, subject e message_length em vez do corpo da mensagem. Use form-get-json para a mensagem. Prefira row_id para action-update e action-delete. As notificações do formulário são ações Send Email, não definições do formulário."
+
+msgid "Permanently delete a tab and its sections/fields. Cannot delete the last tab on a form. Use the tabs tool to get tab IDs. Requires Allow Deletes."
+msgstr "Elimina permanentemente um separador e as suas secções e campos. Não é possível eliminar o último separador de um formulário. Use a ferramenta tabs para obter os ID de separador. Requer Permitir eliminações."
+
+msgid "Permanently delete a section and its fields. Cannot delete the last section on a tab. Use the sections tool to get section IDs. Requires Allow Deletes."
+msgstr "Elimina permanentemente uma secção e os seus campos. Não é possível eliminar a última secção de um separador. Use a ferramenta sections para obter os ID de secção. Requer Permitir eliminações."
+
+msgid "Delete an action by row_id (preferred), index, or unique label_match. Cannot delete the last email, message, or database action. Requires Allow Deletes."
+msgstr "Elimina uma ação por row_id (preferido), index ou label_match único. Não é possível eliminar a última ação de email, mensagem ou base de dados. Requer Permitir eliminações."
+
+msgid "Delete a conditional by row_id (preferred), index, or unique label_match. Use the conditionals tool first. Requires Allow Deletes."
+msgstr "Elimina um condicional por row_id (preferido), index ou label_match único. Use primeiro a ferramenta conditionals. Requer Permitir eliminações."
+
+msgid "Use this tool to delete a field from a form. Requires Allow Deletes."
+msgstr "Use esta ferramenta para eliminar um campo de um formulário. Requer Permitir eliminações."
+
+msgid "If enabled, AI clients can delete forms, styles, and form structure (tabs, sections, fields, actions, and conditionals)."
+msgstr "Se estiver ativado, os clientes de IA podem eliminar formulários, estilos e a estrutura do formulário (separadores, secções, campos, ações e condicionais)."
+
+msgid "If enabled, AI clients can delete forms and form structure (tabs, sections, fields, actions, and conditionals)."
+msgstr "Se estiver ativado, os clientes de IA podem eliminar formulários e a estrutura do formulário (separadores, secções, campos, ações e condicionais)."
+
+msgid "Returns a list of forms in WS Form. Each form includes folder_id and spam protection (honeypot, random text, spam threshold, and captcha field types). 0 means the form is not in a folder. Pass folder_id to list only the forms assigned to that folder. Omit folder_id to list every form. A parent folder does not include forms in its subfolders."
+msgstr "Devolve uma lista de formulários no WS Form. Cada formulário inclui folder_id e a proteção contra spam (honeypot, texto aleatório, limiar de spam e tipos de campo captcha). 0 significa que o formulário não está numa pasta. Passe folder_id para listar apenas os formulários dessa pasta. Omita folder_id para listar todos. Uma pasta principal não inclui os formulários das subpastas."
+
+msgid "Returns statistical data about a form by ID including total views, saves, submissions, and how many submission records are unread. Daily figures are included only when date_from or date_to is set. With no dates, totals are returned and daily is empty."
+msgstr "Devolve dados estatísticos de um formulário por ID, incluindo visualizações, gravações, submissões e quantos registos de submissão estão por ler. Os valores diários só são incluídos quando date_from ou date_to está definido. Sem datas, são devolvidos os totais e daily fica vazio."
+
+msgid "Lock a form by ID so it cannot be edited. Requires the lock_form capability. edit_form is not enough. Unlock is a separate action."
+msgstr "Bloqueia um formulário por ID para que não possa ser editado. Requer a capacidade lock_form. edit_form não chega. Desbloquear é uma ação à parte."
+
+msgid "Unlock a form by ID so it can be edited again. Requires the unlock_form capability. edit_form is not enough."
+msgstr "Desbloqueia um formulário por ID para que possa voltar a ser editado. Requer a capacidade unlock_form. edit_form não chega."
+
+msgid "A running MCP server process keeps the AI settings and tool list from when it started until that process is restarted."
+msgstr "Um processo de servidor MCP em execução mantém as definições de IA e a lista de ferramentas desde o arranque até esse processo ser reiniciado."
+
+msgid "Automate daily diagnostics with Atarim via MCP."
+msgstr "Automatize diagnósticos diários com o Atarim através de MCP."
+
+msgid "Learn how"
+msgstr "Saiba como"
+
+msgid "Build Without Limits"
+msgstr "Crie sem limites"
+
+msgid "Explore 65+ field types and create even more powerful forms."
+msgstr "Explore mais de 65 tipos de campo e crie formulários ainda mais poderosos."
+
+msgid "Explore Field Types"
+msgstr "Explorar tipos de campo"
+
+
+
+
+msgid "Automate More"
+msgstr "Automatize mais"
+
+msgid "Connect your forms to 120+ integrations and automate everyday tasks."
+msgstr "Ligue os seus formulários a mais de 120 integrações e automatize tarefas do dia a dia."
+
+msgid "Explore Integrations"
+msgstr "Explorar integrações"
+
+msgid "Go Beyond Show and Hide"
+msgstr "Vá além de mostrar e ocultar"
+
+msgid "Create intelligent, interactive forms with powerful IF/THEN/ELSE conditional logic. Control how your forms look, behave and respond, all without writing code."
+msgstr "Crie formulários inteligentes e interativos com uma poderosa lógica condicional IF/THEN/ELSE. Controle o aspeto, o comportamento e as respostas dos seus formulários, tudo sem escrever código."
+
+msgid "Combine unlimited conditions with AND/OR logic."
+msgstr "Combine condições ilimitadas com lógica AND/OR."
+
+msgid "Dynamically control fields, sections, tabs, values and validation."
+msgstr "Controle dinamicamente campos, secções, separadores, valores e validação."
+
+msgid "Trigger actions, calculations, integrations and custom JavaScript."
+msgstr "Acione ações, cálculos, integrações e JavaScript personalizado."
+
+msgid "Explore Conditional Logic"
+msgstr "Explorar a lógica condicional"

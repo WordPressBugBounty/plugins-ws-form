@@ -275,8 +275,18 @@
 			$id = 1;
 			foreach($options as $option) {
 
-				// Check option
-				if(!self::is_valid_option($option)) { continue; }
+				if(is_object($option)) {
+
+					$option = (array) $option;
+				}
+
+				if(
+					!is_array($option) ||
+					!isset($option['value']) ||
+					!isset($option['label'])
+				) {
+					continue;
+				}
 
 				// Build data
 				$data = array_fill(0, $column_count, '');
@@ -284,23 +294,28 @@
 				// Add value
 				if($column_index_value < $column_count) {
 
-					$data[$column_index_value] = sanitize_text_field(WS_Form_Common::get_object_property($option, 'value'));
+					$data[$column_index_value] = sanitize_text_field($option['value']);
 				}
 
 				// Add label
 				if($column_index_label < $column_count) {
 
-					$data[$column_index_label] = sanitize_text_field(WS_Form_Common::get_object_property($option, 'label'));
+					$data[$column_index_label] = sanitize_text_field($option['label']);
 				}
 
-				// Add row
-				$rows[] = array(
+				// Add row (object so property_exists can read it on save)
+				$rows[] = (object) array(
 
 					'id'		=> $id,
 					'data'		=> $data
 				);
 
 				$id++;
+			}
+
+			if((count($options) > 0) && (count($rows) === 0)) {
+
+				throw new Exception(esc_html__('Invalid options', 'ws-form'));
 			}
 
 			// Set rows
@@ -545,10 +560,15 @@
 		// Is valid - Option
 		public function is_valid_option($option) {
 
+			if(is_object($option)) {
+
+				$option = (array) $option;
+			}
+
 			return (
-				is_object($option) &&
-				isset($option->value) &&
-				isset($option->label)
+				is_array($option) &&
+				isset($option['value']) &&
+				isset($option['label'])
 			);
 		}
 	}

@@ -271,16 +271,16 @@
 		}
 
 		// Add meta data from object (Meta data is stored as an object by default to allow for JSON transfer)
-		public function db_update_from_object($meta_data_object, $lookups = false, $bypass_user_capability_check = false, $replace_meta = false) {
+		public function db_update_from_object($meta_data_object, $lookups = false, $bypass_user_capability_check = false, $replace_meta = false, $insert = false) {
 
 			// User capability check
 			WS_Form_Common::user_must('edit_form', $bypass_user_capability_check);
 
-			return self::db_update_from_array((array)$meta_data_object, $lookups, $bypass_user_capability_check, $replace_meta);
+			return self::db_update_from_array((array)$meta_data_object, $lookups, $bypass_user_capability_check, $replace_meta, $insert);
 		}
 
 		// Add meta data from array
-		public function db_update_from_array($meta_data_array, $lookups = false, $bypass_user_capability_check = false, $replace_meta = false) {
+		public function db_update_from_array($meta_data_array, $lookups = false, $bypass_user_capability_check = false, $replace_meta = false, $insert = false) {
 
 			// User capability check
 			WS_Form_Common::user_must('edit_form', $bypass_user_capability_check);
@@ -301,6 +301,8 @@
 				self::db_delete_by_object();
 			}
 
+			$insert_rows = array();
+
 			foreach($meta_data_array as $key => $value) {
 
 				// Run action for update
@@ -312,6 +314,15 @@
 
 				// Serialize arrays
 				if(is_array($value) || is_object($value)) { $value = serialize($value); }
+
+				// First write for a new group, section, or field. No unique key, so this must not run twice.
+				if($insert) {
+
+					if(!is_string($value)) { $value = ($value === null) ? '' : (string) $value; }
+
+					$insert_rows[] = array($this->parent_id, (string) $key, $value);
+					continue;
+				}
 
 				// Build meta data
 				$meta_data = array(
@@ -349,6 +360,46 @@
 
 					parent::db_throw_error(__('Unable to replace meta data', 'ws-form') . ': ' . $this->object);
 				}
+			}
+
+			if($insert) {
+
+				self::db_insert_rows($insert_rows);
+			}
+
+			return true;
+		}
+
+		// Insert all meta rows for a new parent in one query
+		public function db_insert_rows($rows) {
+
+			if(!count($rows)) { return true; }
+
+			global $wpdb;
+
+			$table_name = self::db_get_table_name();
+			$placeholders = array();
+			$values = array();
+
+			foreach($rows as $row) {
+
+				$placeholders[] = '(%d,%s,%s)';
+				$values[] = $row[0];
+				$values[] = $row[1];
+				$values[] = $row[2];
+			}
+
+			$sql = 'INSERT INTO ' . $table_name . ' (parent_id, meta_key, meta_value) VALUES ' . implode(',', $placeholders);
+
+			// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Placeholders are built above, values are passed to prepare
+			$prepared = call_user_func_array(array($wpdb, 'prepare'), array_merge(array($sql), $values));
+
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.NotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom database table
+			$insert_count = $wpdb->query($prepared);
+
+			if($insert_count === false) {
+
+				parent::db_throw_error(__('Unable to replace meta data', 'ws-form') . ': ' . $this->object);
 			}
 
 			return true;
